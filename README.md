@@ -1,0 +1,57 @@
+# Rallyman Dirt — Tabletop Simulator mod
+
+Скрипты мода для Tabletop Simulator. Работа ведётся в VS Code с расширением
+[Tabletop Simulator Lua](https://marketplace.visualstudio.com/items?itemName=rolandostar.tabletopsimulator-lua) (rolandostar, v1.1.3).
+
+## Структура
+
+```
+src/
+  global/                 Global-скрипт, разбитый на модули
+    main.lua              точка входа: onLoad, настройки, require остальных модулей
+    setup_panel.lua       панель: ввод номера тайла, Clean Table, поле импорта Rekee
+    gear_decks.lua        колоды Gear1..Gear6, кнопки Take
+    track_builder.lua     cleanTable, GetTile, input_func
+    rekee_import.lua      импорт трассы из Rekee.net (input_rekee, loadRekeeTrack)
+    hotkeys_dice.lua      хоткеи, кнопки 1-10 (numpad), броски и возврат кубиков
+    player_boxes.lua      коробки игроков, подсчёт времени
+    tile_bags.lua         фильтр мешков тайлов, сортировка
+    utils.lua             ray_scan, dashboard_snapsetup, nulfunc
+    ui.xml                XML UI Global
+  objects/                скрипты объектов
+    tile_bags/            мешки тайлов (Core, 110%, RX, Copilot, The Climb)
+    track_presets/        доски с готовыми трассами (Rally 1/7, The Climb, Auto Tour, ISGOYTRA)
+    wcc_stage_selector.lua   Mini-WRC Stage Selector by Roid
+    super_swapper.lua/.xml, table_surface.lua/.xml, damage_tokens.lua
+  lib/                    общий код для объектов
+  data/                   данные (трассы WCC в формате Rekee)
+tts-stubs/                заглушки для временной папки расширения (имя файла = объект в игре)
+save/                     копия сейва игры (.json), см. ниже
+```
+
+## Как это работает
+
+Расширение отправляет в игру только файлы из своей временной папки
+(`%TEMP%\TabletopSimulator\Tabletop Simulator Lua`). В ней лежат однострочные заглушки
+вида `require("src/global/main")`. При **Save And Play** (`Ctrl+Alt+S`) расширение
+склеивает заглушку со всеми `require`-модулями из этого репозитория и отправляет в TTS.
+При **Get Lua Scripts** (`Ctrl+Alt+L`) склейка разбирается обратно, и в temp снова
+оказывается заглушка.
+
+`require` ищется (по порядку): `~/Documents/Tabletop Simulator`, пути из настройки
+`TTSLua.includeOtherFilesPaths`, папки, открытые в workspace VS Code. Поэтому
+**папка репозитория должна быть открыта в workspace**, а имена модулей начинаются с `src/`.
+
+XML подключается так: `<Include src="src/objects/super_swapper.xml"/>`.
+
+## Первичная настройка
+
+1. В TTS открыть мод. В VS Code: File → Open Folder → этот репозиторий.
+2. `Ctrl+Alt+L` — во workspace появится папка `Tabletop Simulator Lua`.
+3. Скопировать содержимое `tts-stubs/` во временную папку с заменой файлов.
+4. File → Save Workspace As… — чтобы репозиторий и temp-папка открывались вместе.
+5. `Ctrl+Alt+S`, затем сохранить игру в TTS и скопировать сейв в `save/`.
+
+Правки делаются только в `src/`. Если в игре появляется новый объект со скриптом —
+создать модуль в `src/objects/`, а в temp-файле объекта написать заглушку
+(и добавить её в `tts-stubs/`).

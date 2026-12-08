@@ -1,3 +1,4 @@
+-- Damage tokens bag: reshuffles itself whenever a token enters or leaves.
 function onObjectEnterContainer(container, object)
     if container == self then
         self.randomize()

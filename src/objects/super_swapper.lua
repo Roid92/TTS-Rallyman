@@ -1,3 +1,4 @@
+-- Super Swapper: lets a seated player swap seats with another colour (UI in super_swapper.xml).
 function onload()
     swapcards = false --Swap cards when swapping colors?
 end
