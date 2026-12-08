@@ -30,7 +30,7 @@ function KBS_roll_die(player_color, object, pointerPosition, isKeyUp, overide)
             elseif tonumber(object.getGMNotes())<=12 then
                 value = "leader"
             elseif tonumber(object.getGMNotes())<=15 then
-                value = "break"
+                value = "brake"
             else
                 value = "boost"
             end
@@ -47,7 +47,7 @@ function KBS_roll_flat_out(player_color, object, pointerPosition, isKeyUp, overi
     if object.type == "Dice" or object.type == "Tile" then
         flat_out_Dicelist = {}
         dicelist = getObjectsWithTag("Dice")
-        breakdice = 0
+        brakedice = 0
         for x = 1, #dicelist do
             result = ray_scan(dicelist[x].getPosition(), {"TILE"})
             if result ~= nil and #result > 0 then
@@ -55,16 +55,16 @@ function KBS_roll_flat_out(player_color, object, pointerPosition, isKeyUp, overi
                 dicelist[x].randomize()
                 table.insert(flat_out_Dicelist, dicelist[x])
                 if string.find(dicelist[x].getGMNotes(), "13") or string.find(dicelist[x].getGMNotes(), "14") or string.find(dicelist[x].getGMNotes(), "15") then
-                    breakdice=breakdice+1
+                    brakedice=brakedice+1
                 end
             end
         end
-        breakdicetext=""
-        if breakdice > 0 then
-            breakdicetext = "(+ "..breakdice.." Break dice)"
+        brakedicetext=""
+        if brakedice > 0 then
+            brakedicetext = "(+ "..brakedice.." Brake dice)"
         end
         if #flat_out_Dicelist > 0 then
-            broadcastToAll(player_color .. " rolled " .. #flat_out_Dicelist - breakdice .. " [flat out] dice."..breakdicetext, broadcast_tint)
+            broadcastToAll(player_color .. " rolled " .. #flat_out_Dicelist - brakedice .. " [flat out] dice."..brakedicetext, broadcast_tint)
         end
     end
 end
@@ -161,7 +161,7 @@ function onScriptingButtonDown(index, pColor)
     elseif index == 8 then
         die = find_available_die({13,14,15} , dicelist)
         if die == nil then
-            broadcastToColor("Additional Break dice not available.", pColor, broadcast_tint)
+            broadcastToColor("Additional Brake dice not available.", pColor, broadcast_tint)
         else
             die.setPosition(pos)
         end
