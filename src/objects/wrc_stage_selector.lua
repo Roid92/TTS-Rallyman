@@ -1,7 +1,7 @@
 -- Mini-WRC Stage Selector by Roid: pick a rally and SS, load the track from Rekee data.
--- Stage data lives in src/data/wcc_stages.lua.
+-- Stage data lives in src/data/wrc_stages.lua.
 
-local STAGES = require("src/data/wcc_stages")
+local STAGES = require("src/data/wrc_stages")
 
 local curStage = 1
 local curSS = 1

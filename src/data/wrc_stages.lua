@@ -1,4 +1,4 @@
--- Mini-WRC stage data for the WCC stage selector (src/objects/wcc_stage_selector.lua).
+-- Mini-WRC stage data for the WRC stage selector (src/objects/wrc_stage_selector.lua).
 -- Each SS code is a Rekee.net export (JSON), loaded via Global loadRekeeTrack.
 
 return {

@@ -1,0 +1,8 @@
+Changelog / Bugfixes (vs. Original Workshop Script):
+
+Rekee.net Importer Fixes:
+• Fixed alternating row offset (hex grid shift): Changed the horizontal half-tile offset check from the recalculated zrow coordinate to the original yrow coordinate from the Rekee file. Rows no longer shift unevenly every other line depending on track height.
+• Fixed missing duplicate tiles: Replaced tile-name indexing (rekee_list[tilename_0]) with sequential array insertion (table.insert). Tracks with multiple copies of the same tile (e.g., two 203a straights) now spawn every tile instead of overwriting duplicates.
+• Auto-cloning for single-copy / double-sided tiles: Added automatic tile cloning in GetTile() when a track uses both sides (A and B) or more copies of a tile than exist in the physical box bag (e.g., 326A and 326B in MCO-Monte-Carlo-SS2).
+• Fixed last-tile truncation & JSON compatibility: Replaced fragile string slicing (},) with proper JSON.decode parsing (with legacy fallback), ensuring the final tile in the array is never skipped and supporting both legacy .rtg exports and modern Rekee.net JSON formats.
+• Fixed B-side state flipping & locking: Scoped takenobject locally inside GetTile() so flipped (b-side) tiles reliably lock into place with the correct rotation.

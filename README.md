@@ -1,4 +1,4 @@
-# Rallyman Dirt — Tabletop Simulator mod
+# Rallyman: DIRT — Tabletop Simulator mod
 
 Скрипты мода для Tabletop Simulator. Работа ведётся в VS Code с расширением
 [Tabletop Simulator Lua](https://marketplace.visualstudio.com/items?itemName=rolandostar.tabletopsimulator-lua) (rolandostar, v1.1.3).
@@ -21,12 +21,13 @@ src/
   objects/                скрипты объектов
     tile_bags/            мешки тайлов (Core, 110%, RX, Copilot, The Climb)
     track_presets/        доски с готовыми трассами (Rally 1/7, The Climb, Auto Tour, ISGOYTRA)
-    wcc_stage_selector.lua   Mini-WRC Stage Selector by Roid
+    wrc_stage_selector.lua   Mini-WRC Stage Selector by Roid
     super_swapper.lua/.xml, table_surface.lua/.xml, damage_tokens.lua
   lib/                    общий код для объектов
-  data/                   данные (трассы WCC в формате Rekee)
+  data/                   данные (трассы WRC в формате Rekee)
 tts-stubs/                заглушки для временной папки расширения (имя файла = объект в игре)
 save/                     копия сейва игры (.json), см. ниже
+workshop/                 тексты для Steam Workshop: описание и заметки к обновлениям
 ```
 
 ## Как это работает
@@ -43,6 +44,17 @@ save/                     копия сейва игры (.json), см. ниже
 **папка репозитория должна быть открыта в workspace**, а имена модулей начинаются с `src/`.
 
 XML подключается так: `<Include src="src/objects/super_swapper.xml"/>`.
+
+Надёжнее всего прописать путь к **корню репозитория** (папке, где лежат `src/` и `README.md`)
+в настройках VS Code — тогда поиск не зависит от того, как открыт workspace:
+
+```json
+"TTSLua.includeOtherFilesPaths": ["D:\\path\\to\\TTS-Rallyman"]
+```
+
+Если путь указывает выше или ниже корня, сборка падает с `Could not resolve module 'src/...'`
+/ `Could not catalog <Include />`, расширение всё равно отправляет в игру несклеенные заглушки,
+и в TTS появляются ошибки `attempt to call a nil value` в строке 1 каждого скрипта.
 
 ## Первичная настройка
 

@@ -1,0 +1,5 @@
+Workshop Page & Text Fixes:
+• Rewrote the Workshop description: clear sections for track building, racing, dice and game keys, plus a short changelog.
+• Fixed spelling and terminology to match the official rules (Brake dice, Loss of Control, Time cards, Second tokens).
+• Added the missing Keypad 0 (Leader dice) shortcut to the instructions.
+• Fixed in-game message typos and the game title (Rallyman: DIRT).

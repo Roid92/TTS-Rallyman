@@ -71,7 +71,7 @@ function box_update_time(obj, player_clicker_color, alt_click)
             end
         end
         if (time+second_tokens) < 0 then
-            broadcastToColor("Really? Negative time? Well 'ok' Dr. Who with your Tradis going backwards in time.", player_clicker_color, broadcast_tint)
+            broadcastToColor("Really? Negative time? Well OK, Doctor Who, with your TARDIS going backwards in time.", player_clicker_color, broadcast_tint)
         elseif (time+second_tokens) >= 0 then
             minutes = math.floor((time+second_tokens)/60)
             seconds = math.floor((time+second_tokens)%60)

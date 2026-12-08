@@ -1,0 +1,4 @@
+Added Feature: Quick WRC Championship Selector (8 Rounds, 24 Stages)
+• Built-in 8-Round Championship: Added an interactive Stage Selector panel right on the table featuring 8 championship rounds (3 special stages each, 24 stages total). Simply pick a round and stage, and click to automatically build the track on the table.
+• Track Source: All stage layouts are based on the community roadbooks from RALLYMAN Tracks & Road-Books.
+• Tile Compatibility Adjustments: A few expansion tiles missing from this Workshop mod (such as certain The Climb pieces) have been replaced with matching geometric equivalents from the available sets so every stage loads and plays seamlessly.

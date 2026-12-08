@@ -10,6 +10,7 @@ require("src/global/hotkeys_dice")
 require("src/global/player_boxes")
 require("src/global/tile_bags")
 require("src/global/utils")
+require("src/global/rate_reminder")
 
 -- onLoad function sets up the button panel, input and loads required bags
 function onLoad()
@@ -37,8 +38,9 @@ function onLoad()
     hotkey_onload()
     player_box_onload()
     randomize_decks_onload()
+    rate_reminder_onload()
 
-    printToAll("------------------------ \nRallyman Dirt (2023)\n------------------------",broadcast_tint)
+    printToAll("------------------------ \nRallyman: DIRT\n------------------------",broadcast_tint)
 end
 
 function onPlayerConnect(player)

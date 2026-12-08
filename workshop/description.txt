@@ -1,0 +1,70 @@
+Based on the original mod: https://steamcommunity.com/sharedfiles/filedetails/?id=2945002775
+All rights to the game and its assets belong to their respective owners.
+
+[h1]Rallyman: DIRT for Tabletop Simulator[/h1]
+Core game with track tiles from the 110%, RX, The Climb and Copilot Pack expansions (not all expansion tiles are included in the original mod), a Rekee.net track importer and a built-in WRC championship selector.
+
+[h2]Building a Track[/h2]
+[list]
+[*][b]Rally boards:[/b] press a green stage button (SS1, SS2...) to build the track. Each board has several states: press 1, 2, 3... or right click and pick a state to switch to another rally.
+[*][b]WRC Championship Selector:[/b] pick a round with the arrows, choose SS 1/2/3 and press LOAD.
+[*][b]Rekee.net Import:[/b] build a track on rekee.net and download it. Open the .rtg file, copy all of its contents and paste it into the Rekee.net field of the control panel.
+[*][b]Single tile:[/b] type a tile number like "205a" into the Tile No. field of the control panel and press Tab. The tile appears next to the table. Hover over it and press 1 or 2 to flip the side.
+[*][b]Clean Table:[/b] returns all tiles to their boxes.
+[/list]
+
+[h2]During the Race[/h2]
+[list]
+[*][b]Tires & Dashboard:[/b] the R6 dashboard is in the player area. Press 1-5 or right click to change tires. Other dashboards are in the player box next to the cars.
+[*][b]Take Gear:[/b] click Take above a Gear deck to take a Time card (right click for a Loss of Control). The card goes to your hand time side up.
+[*][b]Take Seconds:[/b] hover over the Second tokens bag and press 1 (or 2, 3, 4 for several tokens).
+[*][b]Update Time:[/b] the button on your player box adds up the Time cards and Second tokens in your hand. Right click to clear.
+[/list]
+
+[h2]Dice (Keypad, at the cursor position)[/h2]
+[list]
+[*]Keypad 1-6: Gear dice
+[*]Keypad 7: Coast dice
+[*]Keypad 8: Brake dice
+[*]Keypad 9: Boost die
+[*]Keypad 0: Leader dice
+[/list]
+Only dice that are not on a tile are taken.
+
+[h2]Game Keys[/h2]
+Assign them in Options > Game Keys (the suggested key is in brackets).
+[list]
+[*][b]Return (y):[/b] hover over a Time card, token (Second, debris, damage), die or dashboard to return it to its place. Dashboards go back to the player box.
+[*][b]Roll Flat Out (o):[/b] hover over a die or tile to roll all dice on tiles.
+[*][b]Roll Individual Die (i):[/b] hover over a die on a tile to roll it.
+[/list]
+
+[h2]Super Swapper[/h2]
+Quickly swap player colors. Handy when one player drives several cars.
+
+[h2]Changelog (vs. the original mod)[/h2]
+[b]Quick WRC Championship Selector (8 Rounds, 24 Stages)[/b]
+[list]
+[*]Stage Selector panel on the table: 8 championship rounds, 3 special stages each. Pick a round and stage, and the track is built automatically.
+[*]All stage layouts are based on the community roadbooks from RALLYMAN Tracks & Road-Books.
+[*]A few expansion tiles missing from this mod (such as some The Climb pieces) are replaced with geometric equivalents from the available sets.
+[/list]
+
+[b]Rekee.net Importer Fixes[/b]
+[list]
+[*]Fixed the alternating row offset: rows no longer shift unevenly depending on track height.
+[*]Tracks with several copies of the same tile (e.g. two 203a) now spawn every copy.
+[*]If a track needs both sides of a tile or more copies than the box has (e.g. 326A and 326B), the tile is cloned automatically.
+[*]The last tile is no longer skipped; both legacy .rtg and modern Rekee.net JSON formats are supported.
+[*]B-side tiles now reliably flip and lock in place with the correct rotation.
+[/list]
+
+[b]Super Swapper[/b]
+[list]
+[*]Compact single-row layout with the color order Red, Yellow, Blue, Green, Orange, Purple.
+[*]You can now swap into empty seats with no cards in hand.
+[/list]
+
+[h2]WRC Championship Score Sheet[/h2]
+Google Sheets table for the WRC championship. Make a copy and clear the data to use it (the table is in Russian, translate if needed).
+https://docs.google.com/spreadsheets/d/184aX4I2AtKKLyhTf_0BLH1sDql19LXCAszstYvuQASo/edit?gid=1414360450#gid=1414360450

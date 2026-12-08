@@ -1,0 +1,3 @@
+Super Swapper UI & Improvements:
+• Single-row compact layout: Reorganized the Super Swapper UI into a clean single horizontal row with updated color order (Red, Yellow, Blue, Green, Orange, Purple) and properly aligned background scaling.
+• Empty-seat switching: Removed the restriction preventing players from swapping into empty seats with 0 cards in hand, allowing seamless switching across multiple cars/teams.
