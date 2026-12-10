@@ -21,14 +21,10 @@ local function setup()
     run_waits(1) -- the panel waits a few frames so Global has loaded its settings
 end
 
--- Each setting is a switch: a coloured track (id = setting_<key>) with the caption ON/OFF and a
--- white knob on the right when ON, on the left when OFF.
+-- Each setting is a switch: a coloured track (id = setting_<key>) with a white knob on the right
+-- when ON, on the left when OFF. No caption.
 local function switch_xml(id)
     return self.ui_xml:match('<Panel id="' .. id .. '".-</Panel>%s*</Panel>')
-end
-
-local function toggle_text(id)
-    return switch_xml(id):match("<Text[^>]*>([^<]*)</Text>")
 end
 
 local function toggle_is_on(id)
@@ -43,8 +39,8 @@ test("panel_builds_row_per_setting", function()
     ok(self.ui_xml:find("Return dice after roll", 1, true), "label shown")
     ok(switch_xml("setting_dice_return"):find('onClick="settings_panel_toggle"', 1, true), "switch is clickable")
     ok(not self.ui_xml:find("<Toggle", 1, true), "no checkbox")
-    eq(toggle_text("setting_dice_return"), "ON")
     eq(toggle_is_on("setting_dice_return"), "true")
+    ok(not switch_xml("setting_dice_return"):find("<Text", 1, true), "no caption on the switch")
 end)
 
 test("panel_toggle_calls_global_and_redraws", function()
@@ -54,9 +50,8 @@ test("panel_toggle_calls_global_and_redraws", function()
     eq(set_calls[1].key, "dice_return")
     eq(set_calls[1].value, false)
     eq(set_calls[1].color, "Blue")
-    eq(toggle_text("setting_dice_return"), "OFF")
     eq(toggle_is_on("setting_dice_return"), "false")
-    eq(toggle_text("setting_flat_out_seconds"), "ON")
+    eq(toggle_is_on("setting_flat_out_seconds"), "true")
 end)
 
 test("panel_ignores_unknown_id", function()

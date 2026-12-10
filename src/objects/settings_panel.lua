@@ -13,17 +13,15 @@ end
 
 local function toggle_id(key) return "setting_" .. key end
 
--- A switch: coloured track with the caption ON/OFF on one side and a white knob on the other
--- (knob right = ON, left = OFF). The whole track is clickable; its children ignore the mouse.
+-- A switch: coloured track with a white knob (right = ON, left = OFF). The whole track is
+-- clickable; the knob ignores the mouse.
 local function switch_xml(setting)
     local id = toggle_id(setting.key)
     local on = setting.value
     return string.format([[
-        <Panel id="%s" onClick="settings_panel_toggle" preferredWidth="170" preferredHeight="64" color="%s">
-            <Text rectAlignment="%s" width="110" height="64" fontSize="34" fontStyle="Bold" color="#FFFFFF" raycastTarget="false">%s</Text>
+        <Panel id="%s" onClick="settings_panel_toggle" preferredWidth="120" preferredHeight="64" color="%s">
             <Panel id="%s_knob" rectAlignment="%s" width="54" height="54" offsetXY="%d 0" color="#FFFFFF" raycastTarget="false"></Panel>
         </Panel>]], id, on and ON_COLOR or OFF_COLOR,
-        on and "MiddleLeft" or "MiddleRight", on and "ON" or "OFF",
         id, on and "MiddleRight" or "MiddleLeft", on and -5 or 5)
 end
 
