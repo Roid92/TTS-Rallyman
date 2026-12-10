@@ -14,17 +14,26 @@ end
 local function toggle_id(key) return "setting_" .. key end
 
 -- A switch: coloured track with a white knob (right = ON, left = OFF). Both are XML Buttons so
--- they get the rounded corners of TTS buttons. The track takes the click; the knob, drawn on
--- top, ignores the mouse.
+-- they get the rounded corners of TTS buttons. The corner size of a TTS button is fixed, so the
+-- switch is drawn SWITCH_SCALE times smaller and scaled up: the corners grow with it.
+-- The track takes the click; the knob, drawn on top, ignores the mouse.
+local SWITCH_SCALE = 3
+local SWITCH_WIDTH, SWITCH_HEIGHT, KNOB_SIZE, KNOB_GAP = 120, 64, 54, 5 -- size on the panel
+
 local function switch_xml(setting)
     local id = toggle_id(setting.key)
     local on = setting.value
+    local k = SWITCH_SCALE
     return string.format([[
-        <Panel id="%s_switch" preferredWidth="120" preferredHeight="64" color="#00000000" raycastTarget="false">
-            <Button id="%s" onClick="settings_panel_toggle" width="120" height="64" color="%s"></Button>
-            <Button id="%s_knob" rectAlignment="%s" width="54" height="54" offsetXY="%d 0" color="#FFFFFF" raycastTarget="false"></Button>
-        </Panel>]], id, id, on and ON_COLOR or OFF_COLOR,
-        id, on and "MiddleRight" or "MiddleLeft", on and -5 or 5)
+        <Panel id="%s_switch" preferredWidth="%d" preferredHeight="%d" color="#00000000" raycastTarget="false">
+            <Panel width="%g" height="%g" scale="%d %d" color="#00000000" raycastTarget="false">
+                <Button id="%s" onClick="settings_panel_toggle" width="%g" height="%g" color="%s"></Button>
+                <Button id="%s_knob" rectAlignment="%s" width="%g" height="%g" offsetXY="%g 0" color="#FFFFFF" raycastTarget="false"></Button>
+            </Panel>
+        </Panel>]], id, SWITCH_WIDTH, SWITCH_HEIGHT,
+        SWITCH_WIDTH / k, SWITCH_HEIGHT / k, k, k,
+        id, SWITCH_WIDTH / k, SWITCH_HEIGHT / k, on and ON_COLOR or OFF_COLOR,
+        id, on and "MiddleRight" or "MiddleLeft", KNOB_SIZE / k, KNOB_SIZE / k, (on and -KNOB_GAP or KNOB_GAP) / k)
 end
 
 local function row_xml(setting)

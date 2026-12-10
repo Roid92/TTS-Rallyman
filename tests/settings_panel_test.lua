@@ -41,6 +41,7 @@ test("panel_builds_row_per_setting", function()
     ok(not self.ui_xml:find("<Toggle", 1, true), "no checkbox")
     eq(toggle_is_on("setting_dice_return"), "true")
     ok(not switch_xml("setting_dice_return"):find("<Text", 1, true), "no caption on the switch")
+    ok(switch_xml("setting_dice_return"):find('scale="3 3"', 1, true), "drawn small and scaled up for rounder corners")
 end)
 
 test("panel_toggle_calls_global_and_redraws", function()
