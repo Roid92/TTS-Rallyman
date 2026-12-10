@@ -34,7 +34,7 @@ function KBS_roll_die(player_color, object, pointerPosition, isKeyUp, overide)
             else
                 value = "boost"
             end
-            object.randomize()
+            dice_roll_group({object}, 1, nil)
             broadcastToAll(player_color .. " rolled 1 [individual] "..value.." dice.", broadcast_tint)
         end
     end
@@ -51,14 +51,13 @@ function KBS_roll_flat_out(player_color, object, pointerPosition, isKeyUp, overi
         for x = 1, #dicelist do
             result = ray_scan(dicelist[x].getPosition(), {"TILE"})
             if result ~= nil and #result > 0 then
-                dicelist[x].randomize()
-                dicelist[x].randomize()
                 table.insert(flat_out_Dicelist, dicelist[x])
                 if string.find(dicelist[x].getGMNotes(), "13") or string.find(dicelist[x].getGMNotes(), "14") or string.find(dicelist[x].getGMNotes(), "15") then
                     brakedice=brakedice+1
                 end
             end
         end
+        dice_roll_group(flat_out_Dicelist, 2, nil)
         brakedicetext=""
         if brakedice > 0 then
             brakedicetext = "(+ "..brakedice.." Brake dice)"

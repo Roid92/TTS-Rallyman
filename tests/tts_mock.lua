@@ -54,6 +54,9 @@ function last_chat() return CHAT[#CHAT] end
 MOCK_OBJECTS = {}
 local next_guid = 0
 
+-- TTS object properties that read as nil when unset (not methods).
+MOCK_PROPERTIES = {held_by_color = true, locked = true, destroyed = true, interactable = true}
+
 function mock_object(def)
     def = def or {}
     next_guid = next_guid + 1
@@ -170,6 +173,7 @@ function mock_object(def)
     setmetatable(o, {
         __index = function(_, k)
             if methods[k] then return methods[k] end
+            if MOCK_PROPERTIES[k] then return nil end -- unset property (e.g. held_by_color)
             -- Unknown API calls are recorded and return nil, so legacy code paths do not crash.
             return function(...) record(k, ...) end
         end,
