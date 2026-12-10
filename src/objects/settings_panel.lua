@@ -1,4 +1,4 @@
--- Settings panel object ("Settings", GUID 3a22c8): ON/OFF toggles for optional mod features.
+-- Settings panel object ("Settings", GUID 3a22c8): ON/OFF switches for optional mod features.
 -- The settings themselves live in the Global script (src/global/settings.lua); this object
 -- only draws one row per setting and forwards clicks to Global.
 
@@ -13,14 +13,27 @@ end
 
 local function toggle_id(key) return "setting_" .. key end
 
+-- A switch: coloured track with the caption ON/OFF on one side and a white knob on the other
+-- (knob right = ON, left = OFF). The whole track is clickable; its children ignore the mouse.
+local function switch_xml(setting)
+    local id = toggle_id(setting.key)
+    local on = setting.value
+    return string.format([[
+        <Panel id="%s" onClick="settings_panel_toggle" preferredWidth="170" preferredHeight="64" color="%s">
+            <Text rectAlignment="%s" width="110" height="64" fontSize="34" fontStyle="Bold" color="#FFFFFF" raycastTarget="false">%s</Text>
+            <Panel id="%s_knob" rectAlignment="%s" width="54" height="54" offsetXY="%d 0" color="#FFFFFF" raycastTarget="false"></Panel>
+        </Panel>]], id, on and ON_COLOR or OFF_COLOR,
+        on and "MiddleLeft" or "MiddleRight", on and "ON" or "OFF",
+        id, on and "MiddleRight" or "MiddleLeft", on and -5 or 5)
+end
+
 local function row_xml(setting)
     return string.format([[
-    <HorizontalLayout minHeight="%d" spacing="12" padding="24,24,12,12" color="#404040" childForceExpandWidth="false">
+    <HorizontalLayout minHeight="%d" spacing="12" padding="24,24,12,12" color="#404040" childAlignment="MiddleLeft" childForceExpandWidth="false" childForceExpandHeight="false">
         <Text flexibleWidth="1" fontSize="36" color="#FFFFFF" alignment="MiddleLeft">%s</Text>
-        <Toggle id="%s" isOn="%s" onValueChanged="settings_panel_toggle" minWidth="170" toggleWidth="50" toggleHeight="50" fontSize="36" fontStyle="Bold" textColor="%s">%s</Toggle>
+%s
     </HorizontalLayout>
-]], ROW_HEIGHT - 10, xml_escape(setting.label), toggle_id(setting.key), tostring(setting.value),
-        setting.value and ON_COLOR or OFF_COLOR, setting.value and "ON" or "OFF")
+]], ROW_HEIGHT - 10, xml_escape(setting.label), switch_xml(setting))
 end
 
 local function build_ui()
@@ -35,21 +48,18 @@ local function build_ui()
 </Panel>]], TITLE_HEIGHT + ROW_HEIGHT * #settings, TITLE_HEIGHT, table.concat(rows)))
 end
 
--- Redraws the panel so every toggle shows the current state (caption ON/OFF and its colour).
+-- Redraws the panel so every switch shows the current state (caption ON/OFF and its colour).
 function settings_panel_refresh()
     build_ui()
 end
 
--- XML onValueChanged handler of a Toggle: value is "True"/"False", id is "setting_<key>".
+-- XML onClick handler of a switch: id is "setting_<key>"; a click flips the setting.
 function settings_panel_toggle(player, value, id)
     local key = tostring(id or ""):match("^setting_(.+)$")
     if key == nil then return end
     for _, setting in ipairs(Global.call("settings_list") or {}) do
         if setting.key == key then
-            local new_value = not setting.value
-            if value == "True" or value == true then new_value = true end
-            if value == "False" or value == false then new_value = false end
-            Global.call("settings_set", {key = key, value = new_value, color = player.color})
+            Global.call("settings_set", {key = key, value = not setting.value, color = player.color})
             settings_panel_refresh()
             return
         end
