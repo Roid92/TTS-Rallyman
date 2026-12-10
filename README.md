@@ -67,3 +67,18 @@ XML подключается так: `<Include src="src/objects/super_swapper.xm
 Правки делаются только в `src/`. Если в игре появляется новый объект со скриптом —
 создать модуль в `src/objects/`, а в temp-файле объекта написать заглушку
 (и добавить её в `tts-stubs/`).
+
+## Тесты
+
+Код мода можно проверить без TTS: тесты запускают склеенные скрипты в Lua-машине
+[fengari](https://github.com/fengari-lua/fengari) с имитацией TTS API (`tests/tts_mock.lua`).
+
+```
+cd tests
+pnpm install
+pnpm test            # все тесты
+node run.js settings # только файлы, в имени которых есть "settings"
+```
+
+Каждый файл `tests/*_test.lua` начинается со строки `-- target: <файл из tts-stubs>` —
+этот скрипт склеивается так же, как при Save & Play, и тест вызывает его функции.
