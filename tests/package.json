@@ -7,6 +7,6 @@
   },
   "devDependencies": {
     "fengari": "^0.1.4",
-    "luabundle": "^1.6.0"
+    "luabundle": "~1.6.0"
   }
 }

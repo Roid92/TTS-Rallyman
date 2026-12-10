@@ -22,6 +22,7 @@ src/
     tile_bags/            мешки тайлов (Core, 110%, RX, Copilot, The Climb)
     track_presets/        доски с готовыми трассами (Rally 1/7, The Climb, Auto Tour, ISGOYTRA)
     wrc_stage_selector.lua   Mini-WRC Stage Selector by Roid
+    settings_panel.lua       панель настроек (объект Settings), строит UI по списку из Global
     super_swapper.lua/.xml, table_surface.lua/.xml, damage_tokens.lua
   lib/                    общий код для объектов
   data/                   данные (трассы WRC в формате Rekee)

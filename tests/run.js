@@ -20,11 +20,16 @@ function runFile(file) {
   const m = testSrc.match(/^--\s*target:\s*(.+?)\s*$/m);
   if (!m) return [{name: file, ok: false, msg: 'missing "-- target: <stub>" header'}];
   const stub = m[1];
-  const bundle = bundleString(fs.readFileSync(path.join(ROOT, 'tts-stubs', stub), 'utf8'), {
-    paths: [path.join(ROOT, '?.lua')],
-    isolate: true,
-    rootModuleName: stub,
-  });
+  let bundle;
+  try {
+    bundle = bundleString(fs.readFileSync(path.join(ROOT, 'tts-stubs', stub), 'utf8'), {
+      paths: [path.join(ROOT, '?.lua')],
+      isolate: true,
+      rootModuleName: stub,
+    });
+  } catch (err) {
+    return [{name: `${file} (bundling ${stub})`, ok: false, msg: err.message}];
+  }
 
   const L = lauxlib.luaL_newstate();
   lualib.luaL_openlibs(L);
