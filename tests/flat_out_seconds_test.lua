@@ -71,38 +71,25 @@ test("only_roller_can_click", function()
     eq(last_chat().to, "Blue")
     eq(#seconds_buttons(), 1, "still there after a wrong click")
     dice_button_click(T.surface, "Red", false)
-    eq(#calls(T.one, "takeObject"), 2)
-    eq(#calls(T.five, "takeObject"), 0)
+    eq(calls(T.one, "deal")[1][1], 2)
+    eq(#calls(T.five, "deal"), 0)
     eq(last_chat().text, "Red took 2 seconds.")
     eq(#seconds_buttons(), 0)
 end)
 
-test("tokens_go_to_roller_hand", function()
-    load_table()
-    flat_out("Green", {die({1, 1.2, 2}, 1), die({2, 1.2, 2}, 2), die({3, 1.2, 2}, 3), die({4, 1.2, 2}, 4), die({5, 1.2, 2}, 5), die({6, 1.2, 2}, 6)})
-    run_waits(1)
-    dice_button_click(T.surface, "Green", false)
-    eq(#calls(T.five, "takeObject"), 1)
-    eq(#calls(T.one, "takeObject"), 1)
-    local hand = Player.Green.getHandTransform().position
-    local p = calls(T.five, "takeObject")[1][1].position
-    eq(vec(p).x, hand.x)
-    eq(vec(p).z, hand.z)
-end)
-
-test("tokens_face_the_player_in_hand", function()
-    -- tokens are stored in the bags turned 180 around Y; in hand they must face the player
+test("tokens_dealt_to_roller_hand", function()
     load_table()
     flat_out("Green", {die({1, 1.2, 2}, 1), die({2, 1.2, 2}, 2), die({3, 1.2, 2}, 3), die({4, 1.2, 2}, 4),
         die({5, 1.2, 2}, 5), die({6, 1.2, 2}, 6), die({7, 1.2, 2}, 7), die({8, 1.2, 2}, 8), die({9, 1.2, 2}, 9)})
     run_waits(1)
     dice_button_click(T.surface, "Green", false)
-    local r5 = vec(calls(T.five, "takeObject")[1][1].rotation)
-    local r3 = vec(calls(T.three, "takeObject")[1][1].rotation)
-    local r1 = vec(calls(T.one, "takeObject")[1][1].rotation)
-    eq(r5.y, 0); eq(r5.z, 0)
-    eq(r3.y, 0); eq(r3.z, 180, "3-second token keeps its flip")
-    eq(r1.y, 0); eq(r1.z, 0)
+    -- 9 seconds = 5 + 3 + 1, dealt by the bags straight into the hand (the hand turns them)
+    for _, bag in ipairs({T.five, T.three, T.one}) do
+        local d = calls(bag, "deal")
+        eq(#d, 1)
+        eq(d[1][1], 1); eq(d[1][2], "Green")
+    end
+    eq(#calls(T.five, "takeObject"), 0)
 end)
 
 test("button_hidden_when_die_returned_with_y", function()
