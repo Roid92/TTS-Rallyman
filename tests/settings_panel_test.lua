@@ -21,14 +21,14 @@ local function setup()
     run_waits(1) -- the panel waits a few frames so Global has loaded its settings
 end
 
--- Each setting is a switch: a coloured track (id = setting_<key>) with a white knob on the right
--- when ON, on the left when OFF. No caption.
+-- Each setting is a switch: a coloured track button (id = setting_<key>, rounded like every TTS
+-- XML button) with a white knob button on the right when ON, on the left when OFF. No caption.
 local function switch_xml(id)
-    return self.ui_xml:match('<Panel id="' .. id .. '".-</Panel>%s*</Panel>')
+    return self.ui_xml:match('<Panel id="' .. id .. '_switch".-</Panel>')
 end
 
 local function toggle_is_on(id)
-    local knob = switch_xml(id):match('<Panel id="' .. id .. '_knob"[^>]*rectAlignment="(%a+)"')
+    local knob = switch_xml(id):match('<Button id="' .. id .. '_knob"[^>]*rectAlignment="(%a+)"')
     return knob == "MiddleRight" and "true" or "false"
 end
 
@@ -37,7 +37,7 @@ test("panel_builds_row_per_setting", function()
     ok(self.ui_xml:find('id="setting_dice_return"', 1, true), "dice_return row")
     ok(self.ui_xml:find('id="setting_flat_out_seconds"', 1, true), "flat_out_seconds row")
     ok(self.ui_xml:find("Return dice after roll", 1, true), "label shown")
-    ok(switch_xml("setting_dice_return"):find('onClick="settings_panel_toggle"', 1, true), "switch is clickable")
+    ok(switch_xml("setting_dice_return"):find('<Button id="setting_dice_return" onClick="settings_panel_toggle"', 1, true), "track is a clickable button")
     ok(not self.ui_xml:find("<Toggle", 1, true), "no checkbox")
     eq(toggle_is_on("setting_dice_return"), "true")
     ok(not switch_xml("setting_dice_return"):find("<Text", 1, true), "no caption on the switch")
