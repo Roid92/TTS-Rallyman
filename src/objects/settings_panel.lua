@@ -18,7 +18,7 @@ local function toggle_id(key) return "setting_" .. key end
 -- switch is drawn SWITCH_SCALE times smaller and scaled up: the corners grow with it.
 -- The track takes the click; the knob, drawn on top, ignores the mouse.
 local SWITCH_SCALE = 3
-local SWITCH_WIDTH, SWITCH_HEIGHT, KNOB_SIZE, KNOB_GAP = 120, 64, 54, 5 -- size on the panel
+local SWITCH_WIDTH, SWITCH_HEIGHT, KNOB_SIZE, KNOB_GAP = 96, 51, 42, 4.5 -- size on the panel
 
 local function switch_xml(setting)
     local id = toggle_id(setting.key)
