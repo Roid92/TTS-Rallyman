@@ -144,3 +144,21 @@ test("zero_seconds_no_button", function()
     run_waits(1)
     eq(#seconds_buttons(), 0)
 end)
+
+test("button_above_returned_dice_not_landing_spot", function()
+    load_table()
+    local far = mock_object({
+        type = "Dice", tags = {"Dice"}, gm_notes = "1", position = {1, 1.2, 2}, value = 1,
+        on_randomize = function(o)
+            o.position = vec({1, 1.2, 20}); o.resting = false
+            Wait.time(function() o.resting = true end, 0.3)
+        end,
+    })
+    far.setPositionSmooth = function() end -- in TTS the slide home takes a while
+    flat_out("Red", {far, die({3, 1.2, 6}, 2)})
+    run_waits(1)
+    local list = seconds_buttons()
+    eq(#list, 1)
+    eq(list[1].position.x, 3, "above the die that is top-most after return")
+    ok(list[1].position.z > 6 and list[1].position.z < 10, "near the returned dice")
+end)

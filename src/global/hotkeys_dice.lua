@@ -127,6 +127,7 @@ function KBS_return_obj(player_clicker_color, object, pointerPosition, isKeyUp)
 end
 
 function return_die(object)
+    dice_forget(object)
     dice_return_Pos = {{-14.19, 1.29, -19.32}, {-13.43, 1.29, -19.32}}
     value = tonumber(object.getGMNotes()) - 1
     offset = 0.76
@@ -144,6 +145,7 @@ end
 
 function onScriptingButtonDown(index, pColor)
     dice_button_hide()
+    dice_forget()
     local pos = Player[pColor].getPointerPosition()
     pos.y = 2.5
     dicelist = getObjectsWithTag("Dice")

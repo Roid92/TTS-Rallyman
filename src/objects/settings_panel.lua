@@ -38,7 +38,7 @@ end
 function settings_panel_refresh()
     for _, setting in ipairs(Global.call("settings_list") or {}) do
         local id = button_id(setting.key)
-        self.UI.setAttribute(id, "text", setting.value and "ON" or "OFF")
+        self.UI.setValue(id, setting.value and "ON" or "OFF")
         self.UI.setAttribute(id, "color", setting.value and ON_COLOR or OFF_COLOR)
     end
 end

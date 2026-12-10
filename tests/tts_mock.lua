@@ -168,6 +168,8 @@ function mock_object(def)
             o.ui_attrs[id][attr] = value
         end,
         getAttribute = function(id, attr) return (o.ui_attrs[id] or {})[attr] end,
+        setValue = function(id, value) o.ui_values = rawget(o, "ui_values") or {}; o.ui_values[id] = value end,
+        getValue = function(id) return (rawget(o, "ui_values") or {})[id] end,
     }
 
     setmetatable(o, {

@@ -22,7 +22,8 @@ local function setup()
 end
 
 local function button_text(id)
-    return (self.ui_attrs[id] or {}).text or self.ui_xml:match('id="' .. id .. '"[^>]*>([^<]*)<')
+    -- the caption of a TTS XML Button is its value (UI.setValue), not a "text" attribute
+    return (rawget(self, "ui_values") or {})[id] or self.ui_xml:match('id="' .. id .. '"[^>]*>([^<]*)<')
 end
 
 test("panel_builds_row_per_setting", function()

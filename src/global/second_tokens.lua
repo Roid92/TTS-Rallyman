@@ -53,7 +53,7 @@ end
 
 -- Callback for dice_roll_group after a Flat Out roll: offers the roller a "Take N seconds" button.
 function flat_out_seconds_on_rest(roller)
-    return function(roll_id, dice)
+    return function(roll_id, dice, positions)
         if roll_id ~= DICE_ROLL_ID then return end            -- a newer roll has started
         if not settings_get("flat_out_seconds") then return end
         local n = seconds_count(dice)
@@ -62,6 +62,7 @@ function flat_out_seconds_on_rest(roller)
             label = "Take " .. n .. " seconds",
             owner = roller,
             dice = dice,
+            positions = positions,
             on_click = function(color)
                 if second_tokens_give(color, n) then
                     broadcastToAll(color .. " took " .. n .. " seconds.", broadcast_tint)

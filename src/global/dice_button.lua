@@ -35,17 +35,20 @@ function dice_button_hide()
     end
 end
 
--- params = {label = string, owner = player colour, dice = array of dice, on_click = function(colour)}
+-- params = {label = string, owner = player colour, dice = array of dice, on_click = function(colour),
+--           positions = optional array: where each die ends up (e.g. its spot it is sliding back to)}
 function dice_button_show(params)
     dice_button_hide()
     local surface = dice_button_surface()
     if surface == nil or #params.dice == 0 then return end
 
-    local top = params.dice[1].getPosition()
-    for _, die in ipairs(params.dice) do
-        local p = die.getPosition()
-        if p.z > top.z then top = p end
+    local positions = params.positions or {}
+    local top = nil
+    for i, die in ipairs(params.dice) do
+        local p = positions[i] or (die ~= nil and die.getPosition()) or nil
+        if p and (top == nil or p.z > top.z) then top = p end
     end
+    if top == nil then return end
     local world = {top.x, surface.getPosition().y + DICE_BUTTON.height_above_surface, top.z + DICE_BUTTON.offset_z}
 
     surface.createButton({
