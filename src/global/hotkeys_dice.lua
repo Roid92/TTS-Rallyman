@@ -128,6 +128,7 @@ end
 
 function return_die(object)
     dice_forget(object)
+    dice_button_hide()
     dice_return_Pos = {{-14.19, 1.29, -19.32}, {-13.43, 1.29, -19.32}}
     value = tonumber(object.getGMNotes()) - 1
     offset = 0.76

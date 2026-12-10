@@ -3,10 +3,13 @@
 -- Rules (core rulebook p.17): one Second per Gear, Coast or Leader die used in a Flat Out roll,
 -- even if it rolled a sign and even after a Loss of Control. Brake dice give nothing.
 
-local SECOND_TOKEN_BAGS = {        -- infinite bags on the table, largest token first
-    {key = "five",  seconds = 5, guid = "50bf9b"},
-    {key = "three", seconds = 3, guid = "39ccc6"},
-    {key = "one",   seconds = 1, guid = "e331d0"},
+-- Infinite bags on the table, largest token first. The tokens are stored turned 180 around Y,
+-- so they are given an explicit rotation; flip_z keeps each token's own face (the 3s token is
+-- stored with Z = 180).
+local SECOND_TOKEN_BAGS = {
+    {key = "five",  seconds = 5, guid = "50bf9b", flip_z = 0},
+    {key = "three", seconds = 3, guid = "39ccc6", flip_z = 180},
+    {key = "one",   seconds = 1, guid = "e331d0", flip_z = 0},
 }
 
 -- Dice GM Notes: Gear 1-6, Coast 7-9, Leader 10-12 earn a Second; Brake 13-15 and Boost 16 do not.
@@ -38,13 +41,18 @@ function second_tokens_give(color, n)
     end
     local split = second_tokens_split(n)
     local hp = hand.position
+    local hand_y = hand.rotation and hand.rotation.y or 0
     local height = 0
     for _, bag_info in ipairs(SECOND_TOKEN_BAGS) do
         local bag = getObjectFromGUID(bag_info.guid)
         for _ = 1, split[bag_info.key] do
             if bag then
                 height = height + 0.3
-                bag.takeObject({position = {hp.x, hp.y + height, hp.z}, smooth = true})
+                bag.takeObject({
+                    position = {hp.x, hp.y + height, hp.z},
+                    rotation = {0, hand_y, bag_info.flip_z},
+                    smooth = true,
+                })
             end
         end
     end

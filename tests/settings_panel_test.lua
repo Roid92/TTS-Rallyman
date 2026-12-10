@@ -21,9 +21,13 @@ local function setup()
     run_waits(1) -- the panel waits a few frames so Global has loaded its settings
 end
 
-local function button_text(id)
-    -- the caption of a TTS XML Button is its value (UI.setValue), not a "text" attribute
-    return (rawget(self, "ui_values") or {})[id] or self.ui_xml:match('id="' .. id .. '"[^>]*>([^<]*)<')
+-- Each setting is a <Toggle>; its caption shows the current state.
+local function toggle_text(id)
+    return self.ui_xml:match('<Toggle id="' .. id .. '"[^>]*>([^<]*)</Toggle>')
+end
+
+local function toggle_is_on(id)
+    return self.ui_xml:match('<Toggle id="' .. id .. '"[^>]*isOn="(%a+)"')
 end
 
 test("panel_builds_row_per_setting", function()
@@ -31,22 +35,24 @@ test("panel_builds_row_per_setting", function()
     ok(self.ui_xml:find('id="setting_dice_return"', 1, true), "dice_return row")
     ok(self.ui_xml:find('id="setting_flat_out_seconds"', 1, true), "flat_out_seconds row")
     ok(self.ui_xml:find("Return dice after roll", 1, true), "label shown")
-    eq(button_text("setting_dice_return"), "ON")
+    eq(toggle_text("setting_dice_return"), "ON")
+    eq(toggle_is_on("setting_dice_return"), "true")
 end)
 
 test("panel_toggle_calls_global_and_redraws", function()
     setup()
-    settings_panel_toggle({color = "Blue"}, nil, "setting_dice_return")
+    settings_panel_toggle({color = "Blue"}, "False", "setting_dice_return")
     eq(#set_calls, 1)
     eq(set_calls[1].key, "dice_return")
     eq(set_calls[1].value, false)
     eq(set_calls[1].color, "Blue")
-    eq(button_text("setting_dice_return"), "OFF")
-    eq(button_text("setting_flat_out_seconds"), "ON")
+    eq(toggle_text("setting_dice_return"), "OFF")
+    eq(toggle_is_on("setting_dice_return"), "false")
+    eq(toggle_text("setting_flat_out_seconds"), "ON")
 end)
 
 test("panel_ignores_unknown_id", function()
     setup()
-    settings_panel_toggle({color = "Blue"}, nil, "setting_nope")
+    settings_panel_toggle({color = "Blue"}, "True", "setting_nope")
     eq(#set_calls, 0)
 end)

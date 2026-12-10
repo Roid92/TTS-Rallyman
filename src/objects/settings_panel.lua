@@ -1,4 +1,4 @@
--- Settings panel object ("Settings", GUID 3a22c8): ON/OFF switches for optional mod features.
+-- Settings panel object ("Settings", GUID 3a22c8): ON/OFF toggles for optional mod features.
 -- The settings themselves live in the Global script (src/global/settings.lua); this object
 -- only draws one row per setting and forwards clicks to Global.
 
@@ -11,15 +11,15 @@ local function xml_escape(text)
     return (tostring(text):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"):gsub('"', "&quot;"))
 end
 
-local function button_id(key) return "setting_" .. key end
+local function toggle_id(key) return "setting_" .. key end
 
 local function row_xml(setting)
     return string.format([[
     <HorizontalLayout minHeight="%d" spacing="12" padding="24,24,12,12" color="#404040" childForceExpandWidth="false">
         <Text flexibleWidth="1" fontSize="36" color="#FFFFFF" alignment="MiddleLeft">%s</Text>
-        <Button id="%s" onClick="settings_panel_toggle" minWidth="150" fontSize="36" fontStyle="Bold" textColor="#FFFFFF" color="%s">%s</Button>
+        <Toggle id="%s" isOn="%s" onValueChanged="settings_panel_toggle" minWidth="170" toggleWidth="50" toggleHeight="50" fontSize="36" fontStyle="Bold" textColor="%s">%s</Toggle>
     </HorizontalLayout>
-]], ROW_HEIGHT - 10, xml_escape(setting.label), button_id(setting.key),
+]], ROW_HEIGHT - 10, xml_escape(setting.label), toggle_id(setting.key), tostring(setting.value),
         setting.value and ON_COLOR or OFF_COLOR, setting.value and "ON" or "OFF")
 end
 
@@ -35,21 +35,21 @@ local function build_ui()
 </Panel>]], TITLE_HEIGHT + ROW_HEIGHT * #settings, TITLE_HEIGHT, table.concat(rows)))
 end
 
+-- Redraws the panel so every toggle shows the current state (caption ON/OFF and its colour).
 function settings_panel_refresh()
-    for _, setting in ipairs(Global.call("settings_list") or {}) do
-        local id = button_id(setting.key)
-        self.UI.setValue(id, setting.value and "ON" or "OFF")
-        self.UI.setAttribute(id, "color", setting.value and ON_COLOR or OFF_COLOR)
-    end
+    build_ui()
 end
 
--- XML onClick handler: id is "setting_<key>".
+-- XML onValueChanged handler of a Toggle: value is "True"/"False", id is "setting_<key>".
 function settings_panel_toggle(player, value, id)
     local key = tostring(id or ""):match("^setting_(.+)$")
     if key == nil then return end
     for _, setting in ipairs(Global.call("settings_list") or {}) do
         if setting.key == key then
-            Global.call("settings_set", {key = key, value = not setting.value, color = player.color})
+            local new_value = not setting.value
+            if value == "True" or value == true then new_value = true end
+            if value == "False" or value == false then new_value = false end
+            Global.call("settings_set", {key = key, value = new_value, color = player.color})
             settings_panel_refresh()
             return
         end
