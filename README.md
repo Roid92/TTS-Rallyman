@@ -9,11 +9,16 @@
 src/
   global/                 Global-скрипт, разбитый на модули
     main.lua              точка входа: onLoad, настройки, require остальных модулей
+    settings.lua          настройки ON/OFF (список, чтение/запись, сохранение в сейв)
     setup_panel.lua       панель: ввод номера тайла, Clean Table, поле импорта Rekee
     gear_decks.lua        колоды Gear1..Gear6, кнопки Take
     track_builder.lua     cleanTable, GetTile, input_func
     rekee_import.lua      импорт трассы из Rekee.net (input_rekee, loadRekeeTrack)
     hotkeys_dice.lua      хоткеи, кнопки 1-10 (numpad), броски и возврат кубиков
+    dice_return.lua       бросок группы кубиков и возврат на исходные места
+    dice_button.lua       кнопка на столе над кубиками (одна на всех, кликает только владелец)
+    second_tokens.lua     подсчёт секунд Flat Out, выдача жетонов 5/3/1 в руку
+    rate_reminder.lua     надпись «оцените мод» в центре стола до первого тайла
     player_boxes.lua      коробки игроков, подсчёт времени
     tile_bags.lua         фильтр мешков тайлов, сортировка
     utils.lua             ray_scan, dashboard_snapsetup, nulfunc
