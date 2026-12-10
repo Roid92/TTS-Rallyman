@@ -2,6 +2,7 @@
 -- In TTS the Global script is a stub: require("src/global/main")
 -- All modules below only define global functions; nothing runs until onLoad.
 
+require("src/global/settings")
 require("src/global/setup_panel")
 require("src/global/gear_decks")
 require("src/global/track_builder")
@@ -13,7 +14,8 @@ require("src/global/utils")
 require("src/global/rate_reminder")
 
 -- onLoad function sets up the button panel, input and loads required bags
-function onLoad()
+function onLoad(save_state)
+    settings_load(save_state)
     clean_table_right_click_overide = false --- Default is false. When true, right clicking "Clean table button" will only unlock tiles.
     scandebug = true -- Default is set to false. (When set to True, Physics.cast will be visible for testing purposes.)
     broadcast_tint = "Green" --A uniform color that can be used for "broadcastToAll messages" for uniform process.
@@ -44,4 +46,9 @@ function onLoad()
 end
 
 function onPlayerConnect(player)
+end
+
+-- Saved with the game; restored by onLoad(save_state).
+function onSave()
+    return settings_save_state()
 end

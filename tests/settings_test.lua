@@ -1,0 +1,61 @@
+-- target: Global.-1.lua
+
+local function load_table(state)
+    mock_table_setup()
+    onLoad(state or "")
+    CHAT = {}
+end
+
+test("settings_defaults_on", function()
+    load_table()
+    eq(settings_get("dice_return"), true)
+    eq(settings_get("flat_out_seconds"), true)
+end)
+
+test("settings_list_in_order_with_labels", function()
+    load_table()
+    local list = settings_list()
+    eq(#list, 2)
+    eq(list[1].key, "dice_return")
+    eq(list[1].label, "Return dice after roll")
+    eq(list[1].value, true)
+    eq(list[2].key, "flat_out_seconds")
+    eq(list[2].label, "Flat Out seconds button")
+end)
+
+test("settings_set_broadcasts_change", function()
+    load_table()
+    eq(settings_set({key = "dice_return", value = false, color = "Red"}), true)
+    eq(settings_get("dice_return"), false)
+    eq(last_chat().text, 'Red turned "Return dice after roll" OFF')
+end)
+
+test("settings_set_same_value_silent", function()
+    load_table()
+    settings_set({key = "dice_return", value = true, color = "Red"})
+    eq(#CHAT, 0)
+end)
+
+test("settings_set_unknown_key_false", function()
+    load_table()
+    eq(settings_set({key = "nope", value = true, color = "Red"}), false)
+    eq(settings_get("nope"), nil)
+end)
+
+test("settings_roundtrip_save_load", function()
+    load_table()
+    settings_set({key = "flat_out_seconds", value = false})
+    local state = onSave()
+    mock_reset()
+    load_table(state)
+    eq(settings_get("flat_out_seconds"), false)
+    eq(settings_get("dice_return"), true)
+end)
+
+test("settings_load_bad_state_uses_defaults", function()
+    load_table("not json")
+    eq(settings_get("dice_return"), true)
+    load_table('{"settings":{"dice_return":"x"}}')
+    eq(settings_get("dice_return"), true)
+    eq(settings_get("flat_out_seconds"), true)
+end)
