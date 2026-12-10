@@ -3,6 +3,7 @@
 
 function cleanTable(obj, player_clicker_color, alt_click)
     print ("Cleaning Table")
+    dice_button_hide()
     bags = getObjectsWithAllTags( {"Tile Box"})
     bag_list={}
     for b=1, #bags do

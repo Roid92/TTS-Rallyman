@@ -34,6 +34,7 @@ function KBS_roll_die(player_color, object, pointerPosition, isKeyUp, overide)
             else
                 value = "boost"
             end
+            dice_button_hide()
             dice_roll_group({object}, 1, nil)
             broadcastToAll(player_color .. " rolled 1 [individual] "..value.." dice.", broadcast_tint)
         end
@@ -57,7 +58,8 @@ function KBS_roll_flat_out(player_color, object, pointerPosition, isKeyUp, overi
                 end
             end
         end
-        dice_roll_group(flat_out_Dicelist, 2, nil)
+        dice_button_hide()
+        dice_roll_group(flat_out_Dicelist, 2, flat_out_seconds_on_rest(player_color))
         brakedicetext=""
         if brakedice > 0 then
             brakedicetext = "(+ "..brakedice.." Brake dice)"
@@ -141,6 +143,7 @@ function return_die(object)
 end
 
 function onScriptingButtonDown(index, pColor)
+    dice_button_hide()
     local pos = Player[pColor].getPointerPosition()
     pos.y = 2.5
     dicelist = getObjectsWithTag("Dice")
