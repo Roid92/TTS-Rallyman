@@ -175,3 +175,45 @@ test("dealt_to_first_hand_index", function()
     deck_take_card(T.surface, "Red", false, "Gear3")
     eq(calls(deck, "deal")[1][3], 2)
 end)
+
+test("quick_second_take_waits_for_cards", function()
+    setup()
+    MOCK_SECOND_HAND.Red = true
+    local old = gear("Gear2", false)
+    MOCK_HANDS.Red = {old}
+    local c1 = mock_object({type = "Card", tags = {"Gear3"}})
+    local c2 = mock_object({type = "Card", tags = {"Gear3"}})
+    local deck = mock_object({type = "Deck", tags = {"Gear3"}, contents = {{guid = c1.guid}, {guid = c2.guid}}})
+    MOCK_CAST = function() return {{hit_object = deck}} end
+
+    deck_take_card(T.surface, "Red", false, "Gear3")
+    run_waits(0.1)
+    deck_take_card(T.surface, "Red", false, "Gear3")      -- cards still moving
+    eq(#calls(deck, "deal"), 1, "second click refused")
+    eq(last_chat().text, "Wait: your previous Gear card is still on its way.")
+    eq(last_chat().to, "Red")
+
+    deck_take_card(T.surface, "Blue", false, "Gear3")     -- other players are not blocked
+    eq(#calls(deck, "deal"), 2)
+
+    -- TTS finishes: the old card is in hand 2, the new one in hand 1
+    MOCK_HANDS.Red = {c1}
+    MOCK_HANDS2.Red = {old}
+    run_waits(0.2)
+    deck.contents = {{guid = mock_object({type = "Card", tags = {"Gear3"}}).guid}}
+    deck_take_card(T.surface, "Red", false, "Gear3")
+    eq(#calls(deck, "deal"), 3, "allowed again once the cards arrived")
+end)
+
+test("take_lock_released_after_timeout", function()
+    setup()
+    MOCK_SECOND_HAND.Red = true
+    MOCK_HANDS.Red = {gear("Gear2", false)}      -- never updates in this test
+    local deck = gear3_deck(mock_object({type = "Card", tags = {"Gear3"}}))
+    deck_take_card(T.surface, "Red", false, "Gear3")
+    run_waits(3.5)
+    deck.contents = {{guid = mock_object({type = "Card", tags = {"Gear3"}}).guid}}
+    MOCK_HANDS.Red = {}
+    deck_take_card(T.surface, "Red", false, "Gear3")
+    eq(#calls(deck, "deal"), 2, "unlocked after 3 s even if TTS never reports the move")
+end)

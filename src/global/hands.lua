@@ -57,10 +57,11 @@ end
 
 -- Before a new Gear card: moves the previous Gear card and a used Spare Tire from hand 1 to the
 -- right edge of hand 2, keeping their side. Returns false (and tells everyone) if hand 1 holds
--- 2 or more Gear cards. Without hand 2 nothing is checked or moved.
+-- 2 or more Gear cards, else true and the list of moved cards. Without hand 2 nothing is checked
+-- or moved.
 function hands_make_room_for_gear(color)
     local hands = player_hands(color)
-    if hands == nil or hands.second == nil then return true end
+    if hands == nil or hands.second == nil then return true, {} end
 
     local gears, to_move = 0, {}
     for _, obj in ipairs(hand_objects(color, "first")) do
@@ -83,5 +84,15 @@ function hands_make_room_for_gear(color)
         obj.setPosition({x, p.y + 2, p.z})   -- no setRotation: the card keeps its side
         x = x + 0.1
     end
-    return true
+    return true, to_move
+end
+
+-- True if obj is in the colour's hand 1.
+function in_first_hand(color, obj)
+    if obj == nil then return false end
+    local guid = obj.getGUID()
+    for _, o in ipairs(hand_objects(color, "first")) do
+        if o.getGUID() == guid then return true end
+    end
+    return false
 end
