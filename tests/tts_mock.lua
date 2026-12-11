@@ -128,6 +128,7 @@ function mock_object(def)
     function methods.destruct() o.destroyed = true; mock_unregister(o) end
 
     function methods.createButton(b)
+        record("createButton", b)
         local copy = {}
         for k, v in pairs(b) do copy[k] = v end
         copy.index = #o.buttons
@@ -141,11 +142,13 @@ function mock_object(def)
         return list
     end
     function methods.removeButton(index)
+        record("removeButton", index)
         table.remove(o.buttons, index + 1)
         for i, b in ipairs(o.buttons) do b.index = i - 1 end
         return true
     end
     function methods.editButton(params)
+        record("editButton", params)
         local b = o.buttons[params.index + 1]
         for k, v in pairs(params) do b[k] = v end
         return true
