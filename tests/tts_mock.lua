@@ -55,7 +55,7 @@ MOCK_OBJECTS = {}
 local next_guid = 0
 
 -- TTS object properties that read as nil when unset (not methods).
-MOCK_PROPERTIES = {held_by_color = true, locked = true, destroyed = true, interactable = true}
+MOCK_PROPERTIES = {held_by_color = true, locked = true, destroyed = true, interactable = true, is_face_down = true}
 
 function mock_object(def)
     def = def or {}
@@ -71,6 +71,8 @@ function mock_object(def)
         type = def.type or "Generic",
         resting = def.resting ~= false,
         held_by_color = nil,
+        is_face_down = def.is_face_down,
+        quantity = def.quantity or -1,
         buttons = {},
         calls = {},          -- name -> list of argument lists
         contents = def.contents or {},
@@ -93,6 +95,7 @@ function mock_object(def)
     function methods.setName(n) o.name = n end
     function methods.getGMNotes() return o.gm_notes end
     function methods.hasTag(t) return o.tags[t] == true end
+    function methods.getQuantity() return o.quantity end
     function methods.getTags()
         local list = {}
         for t in pairs(o.tags) do list[#list + 1] = t end

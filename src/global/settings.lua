@@ -43,18 +43,35 @@ function settings_list()
     return list
 end
 
-function settings_load(save_state)
+-- Restores settings from the saved table (missing or malformed values use the defaults).
+function settings_load_table(saved)
     for _, def in ipairs(SETTINGS_DEFS) do settings_values[def.key] = def.default end
-    if type(save_state) ~= "string" or save_state == "" then return end
-    local okay, data = pcall(JSON.decode, save_state)
-    if not okay or type(data) ~= "table" or type(data.settings) ~= "table" then return end
+    if type(saved) ~= "table" then return end
     for _, def in ipairs(SETTINGS_DEFS) do
-        if type(data.settings[def.key]) == "boolean" then
-            settings_values[def.key] = data.settings[def.key]
+        if type(saved[def.key]) == "boolean" then
+            settings_values[def.key] = saved[def.key]
         end
     end
 end
 
+function settings_state()
+    return settings_values
+end
+
+-- Whole-game state string helpers (used by tests and older code paths).
+function settings_load(save_state)
+    local data = game_state_decode(save_state)
+    settings_load_table(data.settings)
+end
+
 function settings_save_state()
     return JSON.encode({settings = settings_values})
+end
+
+-- Decodes the onSave string; returns a table (empty if missing or corrupt).
+function game_state_decode(save_state)
+    if type(save_state) ~= "string" or save_state == "" then return {} end
+    local okay, data = pcall(JSON.decode, save_state)
+    if not okay or type(data) ~= "table" then return {} end
+    return data
 end

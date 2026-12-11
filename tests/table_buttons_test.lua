@@ -36,9 +36,11 @@ end
 test("surface_buttons_never_change", function()
     -- empty table on load: the rate reminder is shown
     T = mock_table_setup()
+    mock_object({name = "Red box", tags = {"Box", "Red"}, position = {-40.2, 0.9, -27.5}})
     MOCK_CAST = function() return {} end
     onLoad("")
     local snapshot = click_functions()
+    ok(snapshot:find("box_update_time_Red", 1, true), "Update Time is a table button")
     local created = #calls(T.surface, "createButton")
 
     T.tile = mock_object({type = "Tile", tags = {"Track Tile"}})
@@ -51,6 +53,8 @@ test("surface_buttons_never_change", function()
     dice_button_click(T.surface, "Red", false)
     KBS_roll_flat_out("Red", dice[1], nil, false)
     run_waits(1)
+    box_update_time_Red(T.surface, "Blue", false)
+    box_update_time_Red(T.surface, "Blue", true)
     onObjectPickUp("Red", dice[1])
     KBS_roll_flat_out("Blue", dice[1], nil, false)
     run_waits(1)

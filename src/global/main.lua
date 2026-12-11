@@ -19,7 +19,8 @@ require("src/global/rate_reminder")
 
 -- onLoad function sets up the button panel, input and loads required bags
 function onLoad(save_state)
-    settings_load(save_state)
+    local saved = game_state_decode(save_state)
+    settings_load_table(saved.settings)
     clean_table_right_click_overide = false --- Default is false. When true, right clicking "Clean table button" will only unlock tiles.
     scandebug = true -- Default is set to false. (When set to True, Physics.cast will be visible for testing purposes.)
     broadcast_tint = "Green" --A uniform color that can be used for "broadcastToAll messages" for uniform process.
@@ -43,6 +44,7 @@ function onLoad(save_state)
     gButtonPanel_buttons_onload() --Setup GButtonPanel and
     hotkey_onload()
     player_box_onload()
+    player_times_load(saved.times)
     randomize_decks_onload()
     dice_button_onload()
     rate_reminder_onload()
@@ -55,5 +57,5 @@ end
 
 -- Saved with the game; restored by onLoad(save_state).
 function onSave()
-    return settings_save_state()
+    return JSON.encode({settings = settings_state(), times = player_times_state()})
 end
