@@ -77,3 +77,12 @@ test("load_old_and_bad_state", function()
     setup("garbage")
     eq(button("box_time_display_Red").label, "-")
 end)
+
+test("negative_time_message_to_all", function()
+    setup()
+    MOCK_HANDS.Red = {mock_object({type = "Generic", name = "5 seconds"})}
+    box_update_time_Red(T.surface, "Blue", false)
+    eq(last_chat().text, "Blue updated Red's time: negative? Well OK, Doctor Who, with your TARDIS going backwards in time.")
+    eq(last_chat().to, nil, "to all players")
+    eq(button("box_time_display_Red").label, "-", "display unchanged")
+end)

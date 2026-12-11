@@ -111,7 +111,7 @@ function player_time_update(color, clicker)
         end
     end
     if (time+second_tokens) < 0 then
-        broadcastToColor("Really? Negative time? Well OK, Doctor Who, with your TARDIS going backwards in time.", clicker, broadcast_tint)
+        broadcastToAll(clicker .. " updated " .. color .. "'s time: negative? Well OK, Doctor Who, with your TARDIS going backwards in time.", broadcast_tint)
         return
     end
     minutes = math.floor((time+second_tokens)/60)
