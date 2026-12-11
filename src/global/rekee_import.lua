@@ -51,22 +51,12 @@ function input_rekee(obj, color, input, stillEditing)
             end
         end
 
-        local y_row_offset = ymax - 2
-        local x_column_offset = xmin - math.floor((xmin - xmax) / 2)
-        local xoffset = 5.4
-        local zoffset = 4.7
+        local offsets = rekee_offsets(rekee_list)
 
         -- Small delay after cleanTable so bags finish absorbing any previous tiles
         Wait.frames(function()
             for _, item in ipairs(rekee_list) do
-                local xcolumn = x_column_offset - item.xcolumn
-                local zrow = y_row_offset - item.yrow
-                local pos
-                if math.floor(item.yrow % 2) == 0 then
-                    pos = {xcolumn * xoffset, 0.87, zrow * zoffset}
-                else
-                    pos = {xcolumn * xoffset - xoffset * 0.5, 0.87, zrow * zoffset}
-                end
+                local pos = rekee_tile_position(item, offsets)
 
                 GetTile({
                     Number = item.tilename_0,
@@ -85,4 +75,37 @@ function loadRekeeTrack(params)
     local trackJson = type(params) == "table" and params.json or params
     local playerColor = type(params) == "table" and params.color or "White"
     input_rekee(nil, playerColor, trackJson, false)
+end
+
+-- Rekee hex grid -> table positions. One column is REKEE_XSTEP wide, one row REKEE_ZSTEP deep, and
+-- odd Rekee rows are shifted half a column, like the TTS hex grid of the table (alternate rows
+-- offset; 6.235 * sqrt(3) / 2 = 5.4, 6.267 * 3 / 4 = 4.7).
+local REKEE_XSTEP = 5.4
+local REKEE_ZSTEP = 4.7
+
+-- Offsets that centre the track left-right and put its bottom row near the players.
+-- y_row_offset must be even: then a tile's table row (zrow) has the same parity as its Rekee row,
+-- so the half-column shift of odd Rekee rows falls on the shifted rows of the table grid. With an
+-- odd bottom row the whole track moves one row further from the players (its shape is unchanged).
+-- tiles: list of {xcolumn =, yrow =}.
+function rekee_offsets(tiles)
+    local xmin, xmax, ymax = 1000, -1000, -1000
+    for _, t in ipairs(tiles) do
+        if t.xcolumn < xmin then xmin = t.xcolumn end
+        if t.xcolumn > xmax then xmax = t.xcolumn end
+        if t.yrow > ymax then ymax = t.yrow end
+    end
+    return {
+        x_column_offset = xmin - math.floor((xmin - xmax) / 2),
+        y_row_offset = (ymax % 2 == 0) and (ymax - 2) or (ymax - 1),
+    }
+end
+
+-- Table position {x, y, z} of a tile {xcolumn =, yrow =}.
+function rekee_tile_position(item, offsets)
+    local xcolumn = offsets.x_column_offset - item.xcolumn
+    local zrow = offsets.y_row_offset - item.yrow
+    local x = xcolumn * REKEE_XSTEP
+    if math.floor(item.yrow % 2) ~= 0 then x = x - REKEE_XSTEP * 0.5 end
+    return {x, 0.87, zrow * REKEE_ZSTEP}
 end

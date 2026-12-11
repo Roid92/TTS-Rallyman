@@ -3,6 +3,7 @@
 // Each test file starts with "-- target: <stub file in tts-stubs>". The stub is bundled with
 // luabundle exactly like the VS Code extension does on Save & Play (search path <repo>/?.lua),
 // then tts_mock.lua, the bundle and the test file are loaded into a fresh Lua state.
+// An optional "-- data: <repo path>" header line loads a Lua data file into global TEST_DATA.
 //
 // Usage: node run.js [filter]   (filter = substring of the test file name)
 
@@ -36,9 +37,16 @@ function runFile(file) {
   const chunks = [
     ['tts_mock.lua', fs.readFileSync(path.join(TESTS, 'tts_mock.lua'), 'utf8')],
     [stub, bundle],
+  ];
+  // "-- data: <repo path>" loads a Lua data file (one that returns a value) into global TEST_DATA.
+  const data = testSrc.match(/^--\s*data:\s*(.+?)\s*$/m);
+  if (data) {
+    chunks.push([data[1], 'TEST_DATA = (function(...)\n' + fs.readFileSync(path.join(ROOT, data[1]), 'utf8') + '\nend)()']);
+  }
+  chunks.push(
     [file, testSrc],
     ['runner', 'RESULTS = mock_run_tests()'],
-  ];
+  );
   for (const [name, src] of chunks) {
     if (lauxlib.luaL_loadbuffer(L, to_luastring(src), null, to_luastring('@' + name)) !== 0 ||
         lua.lua_pcall(L, 0, 0, 0) !== 0) {
