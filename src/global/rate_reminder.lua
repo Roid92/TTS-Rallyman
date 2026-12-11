@@ -33,7 +33,7 @@ function rate_reminder_onload()
         click_function = RATE_REMINDER.click_function,
         function_owner = Global,
         label          = RATE_REMINDER.label,
-        position       = surface.positionToLocal({p.x, p.y, p.z}),
+        position       = table_button_position({p.x, p.y, p.z}),
         rotation       = RATE_REMINDER.rotation,
         scale          = RATE_REMINDER.scale,
         width          = 0,

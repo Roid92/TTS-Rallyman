@@ -55,7 +55,7 @@ function dice_button_show(params)
 
     table_button_show(DICE_BUTTON.click_function, {
         label     = params.label,
-        position  = surface.positionToLocal(world),
+        position  = table_button_position(world),
         width     = DICE_BUTTON.width,
         height    = DICE_BUTTON.height,
         color     = Color.fromString(params.owner),

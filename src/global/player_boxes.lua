@@ -1,15 +1,22 @@
 -- Player boxes: Update Time buttons (on the table) and time calculation.
 -- Part of the Global script (loaded via require from src/global/main.lua).
 
--- Update Time buttons sit on the table surface just above each player box (same place as when
--- they were on the box). On the table they follow the table_buttons.lua rule: created once on
--- load, only edited afterwards. Any player may update or clear any colour's time.
+-- Update Time buttons sit on the table surface at fixed places just above each player box (where
+-- they were on the box), whether the box is there or not. They follow the table_buttons.lua rule:
+-- created once on load, only edited afterwards. Any player may update or clear any colour's time.
 
-local BOX_BUTTON_LOCAL = {           -- positions on the box (box-local), as before
-    update  = {-2.1, 0.2, 0.65},
-    display = {-2.1, 0.2, -1.5},
+-- Fixed places on the table (world X, Z), where the buttons used to be on each player box.
+-- Y is 1.1 for all. Edit here to move them.
+local TIME_BUTTONS = {
+    {color = "Red",    update = {-40.86, -25.35}, display = {-38.71, -25.35}},
+    {color = "Yellow", update = {-25.50, -25.43}, display = {-23.35, -25.43}},
+    {color = "Blue",   update = { -9.96, -25.44}, display = { -7.81, -25.44}},
+    {color = "Green",  update = {  5.24, -25.26}, display = {  7.39, -25.26}},
+    {color = "Orange", update = { 20.55, -25.46}, display = { 22.70, -25.46}},
+    {color = "Purple", update = { 36.16, -25.45}, display = { 38.31, -25.45}},
 }
-local BOX_BUTTON_SCALE = 0.0206      -- = scale 2 on the box / table surface scale 96.93
+local TIME_BUTTON_Y = 1.1
+local BOX_BUTTON_SCALE = 0.0206      -- = scale 2 the buttons had on the box / table surface scale 96.93
 
 player_times = {}                    -- colour -> {label =, tooltip =}, saved with the game
 local box_colors = {}                -- colours that have Update Time buttons
@@ -24,45 +31,42 @@ end
 
 function player_box_onload()
     box_colors = {}
-    local surface = getObjectFromGUID(TABLE_SURFACE_GUID)
-    if surface == nil then return end
-    for _, box in ipairs(getObjectsWithAllTags({"Box"})) do
-        local color = return_object_player_color(box)
-        if color ~= nil then
-            local common = {
-                function_owner = Global,
-                rotation       = {0, 0, 180},
-                scale          = {BOX_BUTTON_SCALE, BOX_BUTTON_SCALE, BOX_BUTTON_SCALE},
-                height         = 350,
-                font_size      = 150,
-                color          = color,
-                font_color     = "White",
-            }
-            local update = {}
-            for k, v in pairs(common) do update[k] = v end
-            update.click_function = "box_update_time_" .. color
-            update.label = "Update\nTime"
-            update.width = 700
-            update.position = surface.positionToLocal(box.positionToWorld(BOX_BUTTON_LOCAL.update))
-            update.tooltip = "Click to calculate " .. color .. "'s time from the cards and Second tokens in hand.\nRight click to clear."
-            table_button_add(update)
+    if getObjectFromGUID(TABLE_SURFACE_GUID) == nil then return end
+    for _, place in ipairs(TIME_BUTTONS) do
+        local color = place.color
+        local common = {
+            function_owner = Global,
+            rotation       = {0, 0, 180},
+            scale          = {BOX_BUTTON_SCALE, BOX_BUTTON_SCALE, BOX_BUTTON_SCALE},
+            height         = 350,
+            font_size      = 150,
+            color          = color,
+            font_color     = "White",
+        }
+        local update = {}
+        for k, v in pairs(common) do update[k] = v end
+        update.click_function = "box_update_time_" .. color
+        update.label = "Update\nTime"
+        update.width = 700
+        update.position = table_button_position({place.update[1], TIME_BUTTON_Y, place.update[2]})
+        update.tooltip = "Click to calculate " .. color .. "'s time from the cards and Second tokens in both hands.\nRight click to clear."
+        table_button_add(update)
 
-            local display = {}
-            for k, v in pairs(common) do display[k] = v end
-            display.click_function = "box_time_display_" .. color
-            display.label = "-"
-            display.width = 400
-            display.position = surface.positionToLocal(box.positionToWorld(BOX_BUTTON_LOCAL.display))
-            display.tooltip = ""
-            table_button_add(display)
+        local display = {}
+        for k, v in pairs(common) do display[k] = v end
+        display.click_function = "box_time_display_" .. color
+        display.label = "-"
+        display.width = 400
+        display.position = table_button_position({place.display[1], TIME_BUTTON_Y, place.display[2]})
+        display.tooltip = ""
+        table_button_add(display)
 
-            _G["box_update_time_" .. color] = function(obj, clicker, alt_click)
-                if alt_click then player_time_clear(color, clicker) else player_time_update(color, clicker) end
-            end
-            _G["box_time_display_" .. color] = function() end
-            box_colors[#box_colors + 1] = color
-            time_display_show(color)
+        _G["box_update_time_" .. color] = function(obj, clicker, alt_click)
+            if alt_click then player_time_clear(color, clicker) else player_time_update(color, clicker) end
         end
+        _G["box_time_display_" .. color] = function() end
+        box_colors[#box_colors + 1] = color
+        time_display_show(color)
     end
 end
 

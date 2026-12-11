@@ -21,7 +21,7 @@ src/
     dice_button.lua       кнопка на столе над кубиками (одна на всех, кликает только владелец)
     second_tokens.lua     подсчёт секунд Flat Out, выдача жетонов 5/3/1 в руку
     rate_reminder.lua     надпись «оцените мод» в центре стола до первого тайла
-    player_boxes.lua      кнопки Update Time (на столе у коробок), подсчёт времени по обеим рукам
+    player_boxes.lua      кнопки Update Time (постоянные места на столе над коробками), подсчёт времени по обеим рукам
     tile_bags.lua         фильтр мешков тайлов, сортировка
     utils.lua             ray_scan, dashboard_snapsetup, nulfunc
     ui.xml                XML UI Global

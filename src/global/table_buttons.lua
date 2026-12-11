@@ -29,6 +29,13 @@ function table_button_find(click_function)
     return nil
 end
 
+-- Button position on the surface for a world point. TTS object buttons mirror the local X axis
+-- relative to positionToLocal: the gear deck Take buttons use -relpos.x for the same reason.
+function table_button_position(world)
+    local p = getObjectFromGUID(TABLE_SURFACE_GUID).positionToLocal(world)
+    return {x = -p.x, y = p.y, z = p.z}
+end
+
 -- Creates a surface button (only from onLoad code). params.hidden = true creates it hidden.
 function table_button_add(params)
     local s = surface()

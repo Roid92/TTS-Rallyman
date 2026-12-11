@@ -86,3 +86,19 @@ test("negative_time_message_to_all", function()
     eq(last_chat().to, nil, "to all players")
     eq(button("box_time_display_Red").label, "-", "display unchanged")
 end)
+
+test("update_time_fixed_positions_without_boxes", function()
+    -- the buttons have fixed places on the table, one pair per colour, boxes or not
+    mock_reset()
+    T = mock_table_setup()
+    MOCK_CAST = function() return {} end
+    onLoad("")
+    for _, color in ipairs({"Red", "Yellow", "Blue", "Green", "Orange", "Purple"}) do
+        ok(button("box_update_time_" .. color), color .. " update button")
+        ok(button("box_time_display_" .. color), color .. " display")
+    end
+    local u, d = button("box_update_time_Red").position, button("box_time_display_Red").position
+    -- world (-40.86, 1.1, -25.35) and (-38.71, 1.1, -25.35): where they were on the Red box
+    eq(u.x, 40.86); eq(u.y, 1.1); eq(u.z, -25.35)
+    eq(d.x, 38.71); eq(d.z, -25.35)
+end)

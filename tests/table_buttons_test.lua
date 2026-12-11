@@ -94,3 +94,12 @@ test("reminder_hidden_from_load_when_track_on_table", function()
     ok(b, "exists even with a track on the table")
     eq(b.label, "")
 end)
+
+test("surface_button_x_is_mirrored", function()
+    -- TTS object buttons mirror the local X axis: a button at world point W needs local position
+    -- {-L.x, L.y, L.z} where L = surface.positionToLocal(W) (see the gear deck Take buttons).
+    -- The mock's positionToLocal is the identity.
+    load_table()
+    local p = table_button_position({5, 1.97, 2})
+    eq(p.x, -5); eq(p.y, 1.97); eq(p.z, 2)
+end)
