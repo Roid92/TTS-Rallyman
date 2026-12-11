@@ -89,7 +89,8 @@ grid, so a tile moved by a player snaps out of line with the rest.
 - Moving the existing hand zones.
 - Remembering each player's current gear (for a number above the car) — a later feature. It must
   be read from the contents of hand 1 whenever a hand changes (a card can be dragged into the hand
-  without Take Gear), not recorded by Take Gear. Same need as the later automatic time update.
+  without Take Gear), not recorded by Take Gear. The later automatic time update needs the same
+  detection, but for changes in either hand (1 and 2) of a player.
 - Moving Second tokens taken by hand from the bags (keys 1–4) anywhere: TTS puts them where it does.
 - Investigating why the old Update Time failed for the client.
 
