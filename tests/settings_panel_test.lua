@@ -20,7 +20,7 @@ local function setup(extra_rows, block)
         end
     end}
     self = mock_object(block or {guid = "3a22c8", name = "Settings",
-        position = {-40.368, 1.018, 33.607}, scale = {15.621, 0.293, 7.434}})
+        position = {-44.095, 1.018, 34.632}, scale = {8.0, 0.293, 3.8072}})
     onLoad()
     run_waits(1) -- the panel waits a few frames so Global has loaded its settings
 end
@@ -80,9 +80,15 @@ end)
 test("block_grows_with_settings_top_edge_kept", function()
     setup(1)   -- 3 settings: panel height 440
     local s = self.getScale()
-    ok(math.abs(s.z - 5.857 * 440 / 260) < 1e-3, "block Z scale")
-    eq(s.x, 15.621)
-    local top_before = 33.607 + 7.434 / 2
+    ok(math.abs(s.z - 5.857 * 440 / 260 * 8 / 15.621) < 1e-3, "block Z scale (width 8, like the WRC block)")
+    eq(s.x, 8.0)
+    local top_before = 34.632 + 3.8072 / 2
     ok(math.abs(self.getPosition().z + s.z / 2 - top_before) < 1e-3, "top edge kept")
     ok(math.abs(panel_scale_y() - 0.357 * 260 / 440) < 1e-3, "panel Y scale")
+end)
+
+test("depth_follows_block_width", function()
+    -- a block of any width keeps the panel undistorted: depth scales with width
+    setup(0, {guid = "3a22c8", name = "Settings", position = {0, 1, 30}, scale = {15.621, 0.293, 5.857}})
+    ok(math.abs(self.getScale().z - 5.857 * 330 / 260) < 1e-3, "full-width block (Super Swapper size)")
 end)

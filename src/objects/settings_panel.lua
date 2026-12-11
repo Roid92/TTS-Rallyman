@@ -45,15 +45,19 @@ local function row_xml(setting)
 ]], ROW_HEIGHT - 10, xml_escape(setting.label), switch_xml(setting))
 end
 
--- The block is a copy of the Super Swapper block: Z scale 5.857 holds a panel 260 high with panel
--- Y scale 0.357. For a taller panel the block's Z scale grows and the panel's Y scale shrinks by
--- the same factor, so the UI fits the block exactly. The block's top edge (far side) stays put.
-local BASE_PANEL_HEIGHT, BASE_BLOCK_SCALE_Z, BASE_PANEL_SCALE_Y = 260, 5.857, 0.357
+-- The block is a copy of the Super Swapper block: X/Z scale 15.621 x 5.857 holds a panel 660 x 260
+-- with panel scale 0.144 x 0.357. The UI scales with the block, so:
+--   - a narrower block (the save uses width 8, like the WRC block) gets a proportionally smaller
+--     depth, so the whole panel shrinks evenly instead of being squeezed sideways;
+--   - a taller panel (more settings) makes the block deeper and the panel's Y scale smaller by the
+--     same factor, so the UI still fits the block exactly.
+-- The block's top edge (far side) stays put.
+local BASE_PANEL_HEIGHT, BASE_BLOCK_SCALE_X, BASE_BLOCK_SCALE_Z, BASE_PANEL_SCALE_Y = 260, 15.621, 5.857, 0.357
 
 local function fit_block(panel_height)
     local k = panel_height / BASE_PANEL_HEIGHT
     local scale = self.getScale()
-    local new_z = BASE_BLOCK_SCALE_Z * k
+    local new_z = BASE_BLOCK_SCALE_Z * k * scale.x / BASE_BLOCK_SCALE_X
     if math.abs(scale.z - new_z) > 0.001 then
         local pos = self.getPosition()
         self.setScale({scale.x, scale.y, new_z})

@@ -95951,15 +95951,15 @@
       "GUID": "3a22c8",
       "Name": "BlockSquare",
       "Transform": {
-        "posX": -40.3677063,
+        "posX": -44.0954,
         "posY": 1.01810813,
-        "posZ": 32.8186,
+        "posZ": 34.6320,
         "rotX": 0.0004717283,
         "rotY": 0.00366082625,
         "rotZ": 0.000395298324,
-        "scaleX": 15.6207476,
+        "scaleX": 8.0000,
         "scaleY": 0.292857051,
-        "scaleZ": 7.4339
+        "scaleZ": 3.8071
       },
       "Nickname": "Settings",
       "Description": "",
