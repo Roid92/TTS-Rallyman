@@ -16,7 +16,7 @@ Core game with track tiles from the 110%, RX, The Climb and Copilot Pack expansi
 [h2]During the Race[/h2]
 [list]
 [*][b]Tires & Dashboard:[/b] the R6 dashboard is in the player area. Press 1-5 or right click to change tires. Other dashboards are in the player box next to the cars.
-[*][b]Take Gear:[/b] click Take above a Gear deck to take a Time card (right click for a Loss of Control). The card goes to your current hand, time side up.
+[*][b]Take Gear:[/b] click Take above a Gear deck to take a Time card (right click for a Loss of Control). The card is dealt straight into your current hand, time side up.
 [*][b]Take Seconds:[/b] after a Flat Out roll, click the "Take N seconds" button that appears above the dice in your color. You can also hover over a Second tokens bag and press 1 (or 2, 3, 4 for several tokens).
 [*][b]Update Time:[/b] the button above each player box adds up the Time cards and Second tokens in both hands of that color. Any player can click any color; the result is announced in chat and saved with the game. Right click to clear.
 [/list]
@@ -25,7 +25,7 @@ Core game with track tiles from the 110%, RX, The Climb and Copilot Pack expansi
 [list]
 [*][b]Current hand[/b] (front): your current Gear card, SISU, the Spare Tire card and your Second tokens.
 [*][b]Second hand[/b] (behind it): your earlier Gear cards and a used Spare Tire card.
-[*]When you take a new Gear card, the previous one (and a flipped, used Spare Tire card) moves to the second hand automatically. If your current hand holds 2 or more Gear cards, no card is dealt until you move the extra ones.
+[*]When you take a new Gear card, the previous one (and a flipped, used Spare Tire card) moves to the second hand automatically. If your current hand holds 2 or more Gear cards, no card is dealt until you move the extra ones. Quick repeated clicks on Take wait until your previous card has moved.
 [*]Tire change turn: you take no Gear card, just flip the Spare Tire card in your current hand. It moves to the second hand with your next Gear card.
 [/list]
 
