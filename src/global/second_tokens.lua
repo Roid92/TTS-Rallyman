@@ -31,8 +31,8 @@ end
 
 -- Deals n seconds of tokens into the player's hand. Returns false if the player has no hand.
 function second_tokens_give(color, n)
-    local hand = Player[color] and Player[color].getHandTransform()
-    if hand == nil then
+    local hands = player_hands(color)
+    if hands == nil then
         broadcastToColor("You have no hand to take Second tokens into.", color, broadcast_tint)
         return false
     end
@@ -41,7 +41,7 @@ function second_tokens_give(color, n)
     for _, bag_info in ipairs(SECOND_TOKEN_BAGS) do
         local bag = getObjectFromGUID(bag_info.guid)
         local count = split[bag_info.key]
-        if bag and count > 0 then bag.deal(count, color) end
+        if bag and count > 0 then bag.deal(count, color, hands.first.index) end
     end
     return true
 end

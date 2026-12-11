@@ -287,8 +287,22 @@ end
 
 ---------------------------------------------------------------- Players
 MOCK_NO_HAND = {}
-MOCK_HANDS = {}
+MOCK_HANDS = {}              -- colour -> objects in hand 1 (the zone at z = -37)
+MOCK_HANDS2 = {}             -- colour -> objects in hand 2 (the zone at z = -43)
+MOCK_SECOND_HAND = {}        -- colour -> true: the colour also has the zone at z = -43
+MOCK_HAND_ORDER_SWAPPED = {} -- colour -> true: TTS hand index 1 is the z = -43 zone
 local HAND_X = {Red = -38.8, Yellow = -23.4, Blue = -7.9, Green = 7.4, Orange = 22.8, Purple = 38.1}
+
+-- Hand zones of a colour in TTS index order.
+local function mock_hand_zones(color)
+    if MOCK_NO_HAND[color] or not HAND_X[color] then return {} end
+    local zones = {{z = -37, objects = function() return MOCK_HANDS[color] or {} end}}
+    if MOCK_SECOND_HAND[color] then
+        local second = {z = -43, objects = function() return MOCK_HANDS2[color] or {} end}
+        if MOCK_HAND_ORDER_SWAPPED[color] then table.insert(zones, 1, second) else zones[2] = second end
+    end
+    return zones
+end
 
 Player = setmetatable({
     getSpectators = function() return {} end,
@@ -297,12 +311,16 @@ Player = setmetatable({
     return {
         color = color,
         steam_name = color .. " player",
-        getHandTransform = function()
-            if MOCK_NO_HAND[color] or not HAND_X[color] then return nil end
-            return {position = vec(HAND_X[color], 3, -37), rotation = vec(0, 0, 0)}
+        getHandTransform = function(i)
+            local zone = mock_hand_zones(color)[i or 1]
+            if zone == nil then return nil end
+            return {position = vec(HAND_X[color], 3, zone.z), rotation = vec(0, 0, 0), scale = vec(15, 5, 6)}
         end,
-        getHandObjects = function() return MOCK_HANDS[color] or {} end,
-        getHandCount = function() return HAND_X[color] and 1 or 0 end,
+        getHandObjects = function(i)
+            local zone = mock_hand_zones(color)[i or 1]
+            return zone and zone.objects() or {}
+        end,
+        getHandCount = function() return #mock_hand_zones(color) end,
         getPointerPosition = function() return vec(0, 1, 0) end,
         changeColor = function() end,
     }
@@ -418,6 +436,9 @@ function mock_reset()
     MOCK_CAST = nil
     MOCK_NO_HAND = {}
     MOCK_HANDS = {}
+    MOCK_HANDS2 = {}
+    MOCK_SECOND_HAND = {}
+    MOCK_HAND_ORDER_SWAPPED = {}
 end
 
 -- Objects that the Global script expects on the table.

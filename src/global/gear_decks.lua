@@ -42,23 +42,39 @@ function deck_take_card(obj, player_clicker_color, alt_click, deck)
         broadcastToColor(player_clicker_color.." can't draw Cards.", player_clicker_color, broadcast_tint)
         return 1
     end
-    if alt_click then
-        rot = {0, 180, 180}
-    else
-        rot = {0, 180, 0}
+    local hands = player_hands(player_clicker_color)
+    if hands == nil then
+        broadcastToColor(player_clicker_color.." has no hand to take Cards into.", player_clicker_color, broadcast_tint)
+        return 1
     end
-    deck_obj = return_deck_object(deck)
-    if deck_obj== nil then
+    local deck_obj = return_deck_object(deck)
+    if deck_obj == nil then
         broadcastToColor("Deck not found.", player_clicker_color, broadcast_tint)
         return 1
-    elseif deck_obj.type == "Deck" then
-        newcard = deck_obj.dealToColorWithOffset({6.5,6.5,0}, false, player_clicker_color)
-    elseif deck_obj.type == "Card" then
-        handpos = Player[player_clicker_color].getHandTransform().position
-        deck_obj.setPosition({handpos.x+6.5, handpos.y+6.5, handpos.z})
-        newcard = deck_obj
     end
-    rot = newcard.getRotation()
+    if not hands_make_room_for_gear(player_clicker_color) then return 1 end
+
+    if deck_obj.type == "Deck" then
+        -- deal() puts the card at the right end of hand 1 but does not return it: find it by GUID.
+        local top = (deck_obj.getObjects() or {})[1]
+        deck_obj.deal(1, player_clicker_color, hands.first.index)
+        if top == nil then return 1 end
+        Wait.condition(
+            function() deck_card_taken(getObjectFromGUID(top.guid), player_clicker_color, alt_click, deck) end,
+            function() return getObjectFromGUID(top.guid) ~= nil end,  -- turn it as soon as it leaves the deck, as before
+            3,
+            function() broadcastToColor("The "..deck.." card did not arrive in your hand.", player_clicker_color, broadcast_tint) end
+        )
+    elseif deck_obj.type == "Card" then
+        local p = hands.first.position
+        deck_obj.setPosition({hand_right_edge_x(hands.first), p.y + 2, p.z})
+        deck_card_taken(deck_obj, player_clicker_color, alt_click, deck)
+    end
+end
+
+-- Turns the taken card to the side asked for (right click = Loss of Control) and tells everyone.
+function deck_card_taken(newcard, player_clicker_color, alt_click, deck)
+    local rot = newcard.getRotation()
     if alt_click then
         newcard.setRotation({rot.x, 180, 0})
         if string.find(newcard.getGMNotes(),"SISU") then

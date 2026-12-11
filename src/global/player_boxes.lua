@@ -73,7 +73,8 @@ function player_time_clear(color, clicker)
 end
 
 function player_time_update(color, clicker)
-    local hand_object = Player[color].getHandObjects(1) or {}
+    local hand_object = hand_objects(color, "first")
+    for _, obj in ipairs(hand_objects(color, "second")) do hand_object[#hand_object + 1] = obj end
     time = 0
     second_tokens = 0
     geartypes = {Gear1 = 50,Gear2=40,Gear3=30,Gear4=20,Gear5=15,Gear6=10,}
