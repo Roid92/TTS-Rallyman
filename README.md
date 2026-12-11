@@ -16,10 +16,12 @@ src/
     rekee_import.lua      импорт трассы из Rekee.net (input_rekee, loadRekeeTrack)
     hotkeys_dice.lua      хоткеи, кнопки 1-10 (numpad), броски и возврат кубиков
     dice_return.lua       бросок группы кубиков и возврат на исходные места
+    table_buttons.lua     кнопки на поверхности стола: создаются при загрузке, потом только прячутся/показываются
+    hands.lua             рука 1 / рука 2 игрока, перенос прошлых передач во вторую руку
     dice_button.lua       кнопка на столе над кубиками (одна на всех, кликает только владелец)
     second_tokens.lua     подсчёт секунд Flat Out, выдача жетонов 5/3/1 в руку
     rate_reminder.lua     надпись «оцените мод» в центре стола до первого тайла
-    player_boxes.lua      коробки игроков, подсчёт времени
+    player_boxes.lua      кнопки Update Time (на столе у коробок), подсчёт времени по обеим рукам
     tile_bags.lua         фильтр мешков тайлов, сортировка
     utils.lua             ray_scan, dashboard_snapsetup, nulfunc
     ui.xml                XML UI Global
