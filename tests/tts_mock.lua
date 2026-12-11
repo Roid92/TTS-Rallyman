@@ -173,6 +173,20 @@ function mock_object(def)
         if params.callback_function then params.callback_function(taken) end
         return taken
     end
+    -- deal(n, color, hand_index): like TTS, the top cards leave the container at once and go straight
+    -- into that hand (no flight across the table).
+    function methods.deal(n, color, hand_index)
+        record("deal", n, color, hand_index)
+        local hand = Player[color] and Player[color].getHandTransform(hand_index or 1)
+        for _ = 1, n or 1 do
+            local top = o.contents[1]
+            local card = top and top.guid and getObjectFromGUID(top.guid)
+            if not card then break end
+            table.remove(o.contents, 1)
+            if hand then card.position = vec(hand.position) end
+        end
+        return true
+    end
     function methods.putObject(obj) record("putObject", obj); return obj end
 
     o.UI = {
