@@ -94,7 +94,8 @@
   - `player_hands(color)` → `{first = {index=, position=}, second = {index=, position=} or nil}` or nil (no hand); hands sorted by XZ distance from `{0,0}`, ties by index.
   - `hand_objects(color, which)` → list (`which` = "first"/"second").
   - `is_gear_card(obj)` → type "Card" and a tag `Gear1`..`Gear6`.
-- Take Gear flow (`deck_take_card`): colour check as today → if `second` exists: count gear cards in hand 1; ≥2 → chat (Global Constraints text) and return; else move those gear cards and a face-down `Spare Tire Card` from hand 1 with `setPosition({p.x, p.y + 2, p.z})` where `p` = hand 2 position → deal: Deck → `deck.takeObject({position = {h1.x + 6.5, h1.y + 6.5, h1.z}})`, single Card → `setPosition` to the same point (hand 1 transform instead of `getHandTransform()`); then the existing rotation/SISU/messages code unchanged.
+- Take Gear flow (`deck_take_card`): colour check as today → if `second` exists: count gear cards in hand 1; ≥2 → chat (Global Constraints text) and return; else move those gear cards and a face-down `Spare Tire Card` from hand 1 to the **right edge of hand 2**: `setPosition({p.x + half - 1, p.y + 2, p.z})`, `p` = hand 2 position, `half` = hand 2 width / 2 (`getHandTransform(i).scale.x / 2`, 7.5 in the save) — the margin of 1 keeps it inside the player's own zone (neighbour zones start ~0.4 further), and TTS orders hand cards by X, so later cards end up right of earlier ones. Several cards moved at once keep their order (left to right, each 0.1 further right, still inside the margin).
+  Deal: Deck → remember the top card's GUID (`deck.getObjects()[1].guid`), `deck.deal(1, color, first.index)` (TTS puts it at the right end of hand 1), then `Wait.condition` until `getObjectFromGUID(guid)` exists and is resting → the existing rotation/SISU/messages code on that card (timeout 3 s: message the player, no error). Single Card left (no deck) → `setPosition` to `{h1.x + half - 1, h1.y + 2, h1.z}` as before, then the same code.
 - `second_tokens_give` deals with `bag.deal(count, color, first.index)`.
 - Update Time counts `hand_objects(color,"first")` + `hand_objects(color,"second")`.
 - Mock: `MOCK_HANDS[color]` stays hand 1's objects; add `MOCK_HANDS2[color]` (hand 2 objects) and `MOCK_SECOND_HAND[color] = true` (a zone at z = −43); `MOCK_HAND_ORDER_SWAPPED[color] = true` makes TTS index 1 the z = −43 zone. `getHandCount/getHandTransform(i)/getHandObjects(i)` honour these. `is_face_down` added to `MOCK_PROPERTIES` and settable via `mock_object{is_face_down = true}`.
@@ -102,11 +103,12 @@
 
 - [ ] **Step 1: Write the failing tests** in `tests/hands_test.lua`:
   - `hands_sorted_by_distance_not_index`: with `MOCK_SECOND_HAND.Red` and `MOCK_HAND_ORDER_SWAPPED.Red`, `player_hands("Red").first.position.z == -37`, `.first.index == 2`.
-  - `take_gear_moves_previous_gear`: Red hand 1 = one Gear2 card + SISU tile + face-up Spare Tire; click Take Gear3 → the Gear2 card got `setPosition` with z = −43; SISU and Spare Tire not moved; a card was taken from the Gear3 deck to x = hand1.x + 6.5.
+  - `take_gear_moves_previous_gear`: Red hand 1 = one Gear2 card + SISU tile + face-up Spare Tire; click Take Gear3 → the Gear2 card got `setPosition` with z = −43 and x = hand2.x + 6.5; SISU and Spare Tire not moved; the Gear3 deck got `deal(1, "Red", first.index)`; after `run_waits(1)` the dealt card got the usual rotation and chat `Red took a Gear3 card.`
+  - `moved_card_stays_in_own_zone`: for every colour with hand 2, the target x is within hand 2's X range and more than 0.4 from the neighbour's zone.
   - `take_gear_refuses_two_gears`: hand 1 = two gear cards → no `takeObject` on the deck, chat to all `Red: You have 2 Gear cards in your current hand. Keep only the current one there (move the others to your second hand), then take a new card.`
   - `used_spare_tire_moves`: hand 1 = Gear1 card + face-down Spare Tire → both moved to hand 2, new card dealt.
   - `moved_cards_keep_side`: moved cards have no `setRotation` calls.
-  - `take_gear_without_second_hand_as_before`: no `MOCK_SECOND_HAND` → nothing moved, card dealt to hand 1 point as today.
+  - `take_gear_without_second_hand_as_before`: no `MOCK_SECOND_HAND` → nothing moved, card dealt to hand 1 with `deal` and the usual message.
   - `update_time_counts_both_hands`: Gear1 face down in hand 1 (50 s) + Gear6 face down in hand 2 (10 s) → `1:00`.
   - `seconds_dealt_to_first_hand`: with swapped order, `deal` called with `(n, "Green", 2)`.
 - [ ] **Step 2: Run** `node tests/run.js hands` — Expected: FAIL.
