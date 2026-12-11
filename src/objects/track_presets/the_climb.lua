@@ -42,7 +42,7 @@ local SS2_TILES = {
     {Number = '905a',location = {-0.001, 0.87 , -9.402},   rotation = {0, 90, 0}},
 }
 
-function onload()
+function onLoad()
     TrackPreset.createButtons({
         {click_function = "SS1", label = "CLIMB 1", position = {0.65, 0.3, -0.2}, height = 200, width = 700, scale = {0.5, 0.5, 0.5}, font_size = 200},
         {click_function = "SS2", label = "CLIMB 2", position = {-0.3, 0.3, 0.7}, height = 200, width = 700, scale = {0.5, 0.5, 0.5}, font_size = 200},

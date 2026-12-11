@@ -1,2 +1,2 @@
--- Table surface (Dirt): not interactable, hosts the gear deck "Take" buttons created by Global.
-function onload() self.interactable = false end
+-- Table surface (Dirt): not interactable; hosts the table buttons created by Global (src/global/table_buttons.lua).
+function onLoad() self.interactable = false end

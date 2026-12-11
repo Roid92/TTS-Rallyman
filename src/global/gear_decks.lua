@@ -2,14 +2,12 @@
 -- Part of the Global script (loaded via require from src/global/main.lua).
 
 function randomize_decks_onload()
+    local tabletopsurface, deck_obj, bag
     tabletopsurface = getObjectFromGUID("c86088")
     for name, info in pairs(gear_return_positions) do
         deck_obj = return_deck_object(name)
         if deck_obj ~= nil then
             deck_obj.shuffle()
-            if deck_obj.type == "Deck" and found == false then
-                found = true
-            end
             tabletopsurface.createButton({
                 click_function = 'deck_take_card' .. name,
                 function_owner = Global,
@@ -89,6 +87,7 @@ function deck_card_taken(newcard, player_clicker_color, alt_click, deck)
 end
 
 function return_deck_object(deck)
+    local pos, deck_obj
     pos = gear_return_positions[deck].pos
     deck_obj = ray_scan({x=pos[1], y= pos[2], z=pos[3]}, {deck})[1]
     return deck_obj

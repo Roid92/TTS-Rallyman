@@ -73,6 +73,7 @@ function player_time_clear(color, clicker)
 end
 
 function player_time_update(color, clicker)
+    local time, second_tokens, geartypes, token_count, minutes, seconds, text
     local hand_object = hand_objects(color, "first")
     for _, obj in ipairs(hand_objects(color, "second")) do hand_object[#hand_object + 1] = obj end
     time = 0
@@ -139,6 +140,7 @@ function player_times_load(saved)
 end
 
 function return_object_player_color(obj)
+    local colorlist
     colorlist = {"Purple", "Orange", "Green", "Blue", "Yellow", "Red"}
     for c=1, #colorlist do
         if obj.hasTag(colorlist[c]) then

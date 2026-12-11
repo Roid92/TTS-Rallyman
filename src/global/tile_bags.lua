@@ -2,6 +2,7 @@
 -- Part of the Global script (loaded via require from src/global/main.lua).
 
 function bag_tryObjectEnter(info_table)
+    local entering_object, bag
     entering_object= info_table.entering_object
     bag=info_table.bag
     if entering_object.hasMatchingTag( bag) and entering_object.type ~= "Bag" then
@@ -12,6 +13,7 @@ function bag_tryObjectEnter(info_table)
 end
 
 function sort_tileBags()
+    local bag_list, bag, unsorted, tiles, tile_name, sortednames, pos, rot, count, tilename
     bag_list = {coreGame , onehundretten  , theclimb , rx , copilot}
     for b =1, 5 do
         bag = bag_list[b]
@@ -45,6 +47,7 @@ function sort_tileBags()
 end
 
 function sort_tileBags_callback(obj)
+    local newobj
     if obj.getStateId() == 2 then
         newobj = obj.setState(1)
     end

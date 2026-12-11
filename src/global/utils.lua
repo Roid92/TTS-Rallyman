@@ -2,6 +2,7 @@
 -- Part of the Global script (loaded via require from src/global/main.lua).
 
 function ray_scan(pos, tag_list)
+    local scan_origin, scan_objects, list, scan_found
     scan_origin = {
         x = pos.x,
         y = 0,
@@ -40,6 +41,7 @@ function ray_scan(pos, tag_list)
 end
 
 function dashboard_snapsetup(obj)
+    local statenew, snaplist, wearlist, point
     statenew= obj.getStateId()
     if statenew >= 4 then
         snaplist = {}

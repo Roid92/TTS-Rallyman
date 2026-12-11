@@ -2,6 +2,7 @@
 -- Part of the Global script (loaded via require from src/global/main.lua).
 
 function gButtonPanel_buttons_onload()
+    local gButtonPanel, input, button, input2
     -- Panel with setup buttons
     math.randomseed(os.time())
     -- get the button panel object by GUID

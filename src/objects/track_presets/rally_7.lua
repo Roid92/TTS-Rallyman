@@ -59,7 +59,7 @@ local SS3_TILES = {
     {Number = '905a',location = {5.399, 0.87 , -9.401},   rotation = {0, 90, 0}},
 }
 
-function onload()
+function onLoad()
     TrackPreset.createButtons({
         {click_function = "SS1", label = "SS1", position = {0.65, 0.3, -0.3}, scale = {0.4, 0.2, 0.4}},
         {click_function = "SS2", label = "SS2", position = {-0.45, 0.3, 0.2}, scale = {0.4, 0.2, 0.4}},

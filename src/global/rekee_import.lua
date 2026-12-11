@@ -24,8 +24,6 @@ function input_rekee(obj, color, input, stillEditing)
         cleanTable()
 
         local rekee_list = {}
-        local xmin, xmax = 1000, -1000
-        local ymin, ymax = 1000, -1000
 
         for idx, t in ipairs(tiles) do
             local raw_id = t.tuileId or t.TuileId or t.id or t.tileId
@@ -35,10 +33,6 @@ function input_rekee(obj, color, input, stillEditing)
 
             if raw_id and xcolumn and yrow then
                 local tilename_0 = string.lower(tostring(raw_id))
-                if xcolumn < xmin then xmin = xcolumn end
-                if xcolumn > xmax then xmax = xcolumn end
-                if yrow < ymin then ymin = yrow end
-                if yrow > ymax then ymax = yrow end
 
                 local rot_360 = (rot_0 - 2) * 60 + 30
 

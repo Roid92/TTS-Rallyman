@@ -17,6 +17,7 @@ function hotkey_onload()
 end
 
 function KBS_roll_die(player_color, object, pointerPosition, isKeyUp, overide)
+    local result, value
     if isKeyUp == true or roll_die == "released" then
         return 1
     end
@@ -42,6 +43,7 @@ function KBS_roll_die(player_color, object, pointerPosition, isKeyUp, overide)
 end
 
 function KBS_roll_flat_out(player_color, object, pointerPosition, isKeyUp, overide)
+    local flat_out_Dicelist, dicelist, brakedice, result, brakedicetext
     if isKeyUp == true or roll_flat_out == "released" then
         return 1
     end
@@ -71,6 +73,7 @@ function KBS_roll_flat_out(player_color, object, pointerPosition, isKeyUp, overi
 end
 
 function KBS_return_obj(player_clicker_color, object, pointerPosition, isKeyUp)
+    local color, box, pos, bag, deck_obj
     if isKeyUp == true or return_action == "released" then
         return 1
     end
@@ -127,6 +130,7 @@ function KBS_return_obj(player_clicker_color, object, pointerPosition, isKeyUp)
 end
 
 function return_die(object)
+    local dice_return_Pos, value, offset, pos, rot
     dice_forget(object)
     dice_button_hide()
     dice_return_Pos = {{-14.19, 1.29, -19.32}, {-13.43, 1.29, -19.32}}
@@ -145,6 +149,7 @@ function return_die(object)
 end
 
 function onScriptingButtonDown(index, pColor)
+    local dicelist, die
     dice_button_hide()
     dice_forget()
     local pos = Player[pColor].getPointerPosition()
@@ -187,6 +192,7 @@ function onScriptingButtonDown(index, pColor)
 end
 
 function find_available_die(die_gmnote_list , dicelist)
+    local offset, tilescan
     offset = 0.76
     for n = 1, #die_gmnote_list do
         for d=1, #dicelist do

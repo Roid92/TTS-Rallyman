@@ -2,6 +2,7 @@
 -- Part of the Global script (loaded via require from src/global/main.lua).
 
 function cleanTable(obj, player_clicker_color, alt_click)
+    local bags, bag_list, bag, tile, dicelist, debrislist
     print ("Cleaning Table")
     dice_button_hide()
     dice_forget()
@@ -42,6 +43,7 @@ end
 
 -- function to handle input of tile number
 function input_func(obj, color, input, stillEditing)
+    local Tile
     if not stillEditing then
         if string.len(input) ~= 4 then
             broadcastToColor("Enter Tile Name like 205a", color, broadcast_tint)

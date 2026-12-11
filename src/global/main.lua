@@ -23,7 +23,7 @@ function onLoad(save_state)
     local saved = game_state_decode(save_state)
     settings_load_table(saved.settings)
     clean_table_right_click_overide = false --- Default is false. When true, right clicking "Clean table button" will only unlock tiles.
-    scandebug = true -- Default is set to false. (When set to True, Physics.cast will be visible for testing purposes.)
+    scandebug = false -- When true, Physics.cast rays are drawn in game (for testing ray_scan).
     broadcast_tint = "Green" --A uniform color that can be used for "broadcastToAll messages" for uniform process.
     gear_return_positions ={ --Starting position for Gear Decks
         Gear1={pos={-5.428, 0.89, -22.83}, color = {0.259, 0.678, 0.294}, relpos= {-0.056, -0.118, 0.235}},
@@ -51,9 +51,6 @@ function onLoad(save_state)
     rate_reminder_onload()
 
     printToAll("------------------------ \nRallyman: DIRT\n------------------------",broadcast_tint)
-end
-
-function onPlayerConnect(player)
 end
 
 -- Saved with the game; restored by onLoad(save_state).

@@ -79,7 +79,7 @@ local SS4_TILES = {
     {Number = '415b',location = {-5.408, 0.87 , -9.419},   rotation = {0, 210, 0}},
 }
 
-function onload()
+function onLoad()
     TrackPreset.createButtons({
         {click_function = "all", label = "All", position = {0.3, 0.3, -0.8}},
         {click_function = "SS1", label = "Stage 1", position = {-0.9, 0.3, 0.6}, width = 800},
