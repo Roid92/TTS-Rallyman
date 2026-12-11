@@ -52,22 +52,18 @@ function deck_take_card(obj, player_clicker_color, alt_click, deck)
     end
     if not hands_make_room_for_gear(player_clicker_color) then return 1 end
 
+    -- The card goes to the right end of hand 1 (TTS orders hand cards by X). takeObject returns the
+    -- card itself, so two quick clicks on the same deck each turn their own card.
+    local p = hands.first.position
+    local target = {hand_right_edge_x(hands.first), p.y + 2, p.z}
+    local newcard
     if deck_obj.type == "Deck" then
-        -- deal() puts the card at the right end of hand 1 but does not return it: find it by GUID.
-        local top = (deck_obj.getObjects() or {})[1]
-        deck_obj.deal(1, player_clicker_color, hands.first.index)
-        if top == nil then return 1 end
-        Wait.condition(
-            function() deck_card_taken(getObjectFromGUID(top.guid), player_clicker_color, alt_click, deck) end,
-            function() return getObjectFromGUID(top.guid) ~= nil end,  -- turn it as soon as it leaves the deck, as before
-            3,
-            function() broadcastToColor("The "..deck.." card did not arrive in your hand.", player_clicker_color, broadcast_tint) end
-        )
+        newcard = deck_obj.takeObject({position = target})
     elseif deck_obj.type == "Card" then
-        local p = hands.first.position
-        deck_obj.setPosition({hand_right_edge_x(hands.first), p.y + 2, p.z})
-        deck_card_taken(deck_obj, player_clicker_color, alt_click, deck)
+        deck_obj.setPosition(target)
+        newcard = deck_obj
     end
+    if newcard ~= nil then deck_card_taken(newcard, player_clicker_color, alt_click, deck) end
 end
 
 -- Turns the taken card to the side asked for (right click = Loss of Control) and tells everyone.

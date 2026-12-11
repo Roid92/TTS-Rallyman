@@ -160,6 +160,15 @@ function mock_object(def)
     function methods.takeObject(params)
         params = params or {}
         record("takeObject", params)
+        -- a deck whose contents list GUIDs of existing mock objects hands out its top card
+        local top = o.contents[1]
+        local card = top and top.guid and getObjectFromGUID(top.guid)
+        if card then
+            table.remove(o.contents, 1)
+            card.position = vec(params.position or o.position)
+            if params.callback_function then params.callback_function(card) end
+            return card
+        end
         local taken = mock_object({name = o.contains_name or "taken", position = params.position or o.position})
         if params.callback_function then params.callback_function(taken) end
         return taken

@@ -51,10 +51,10 @@ test("take_gear_moves_previous_gear", function()
     eq(p.z, -43); ok(math.abs(p.x - (-38.8 + 6.5)) < 1e-6, "right edge of hand 2")
     eq(moved_to(sisu), nil, "SISU stays")
     eq(moved_to(tire), nil, "unused tire stays")
-    local d = calls(deck, "deal")
-    eq(#d, 1); eq(d[1][1], 1); eq(d[1][2], "Red"); eq(d[1][3], 1)
-    run_waits(1)
-    ok(#calls(new_card, "setRotation") > 0, "dealt card turned as before")
+    local d = calls(deck, "takeObject")
+    eq(#d, 1)
+    ok(math.abs(d[1][1].position[1] - (-38.8 + 6.5)) < 1e-6 and d[1][1].position[3] == -37, "to the right end of hand 1")
+    ok(#calls(new_card, "setRotation") > 0, "taken card turned as before")
     eq(last_chat().text, "Red took a Gear3 card.")
 end)
 
@@ -64,7 +64,7 @@ test("take_gear_refuses_two_gears", function()
     MOCK_HANDS.Red = {gear("Gear2", false), gear("Gear4", true)}
     local deck = gear3_deck(mock_object({type = "Card", tags = {"Gear3"}}))
     deck_take_card(T.surface, "Red", false, "Gear3")
-    eq(#calls(deck, "deal"), 0)
+    eq(#calls(deck, "takeObject"), 0)
     eq(last_chat().text, "Red: You have 2 Gear cards in your current hand. Keep only the current one there (move the others to your second hand), then take a new card.")
     eq(last_chat().to, nil, "to all players")
 end)
@@ -80,7 +80,7 @@ test("used_spare_tire_moves", function()
     eq(moved_to(old).z, -43); eq(moved_to(tire).z, -43)
     ok(moved_to(tire).x > moved_to(old).x, "kept in order, later one further right")
     ok(moved_to(tire).x <= -38.8 + 7.5 - 0.4, "inside the own zone")
-    eq(#calls(deck, "deal"), 1)
+    eq(#calls(deck, "takeObject"), 1)
 end)
 
 test("moved_cards_keep_side", function()
@@ -113,8 +113,7 @@ test("take_gear_without_second_hand_as_before", function()
     local deck = gear3_deck(mock_object({type = "Card", tags = {"Gear3"}}))
     deck_take_card(T.surface, "Red", false, "Gear3")
     eq(moved_to(old), nil, "nothing moved")
-    eq(#calls(deck, "deal"), 1, "no 2-gear check without hand 2")
-    run_waits(1)
+    eq(#calls(deck, "takeObject"), 1, "no 2-gear check without hand 2")
     eq(last_chat().text, "Red took a Gear3 card.")
 end)
 
@@ -137,4 +136,30 @@ test("seconds_dealt_to_first_hand", function()
     second_tokens_give("Green", 6)
     eq(calls(T.five, "deal")[1][3], 2)
     eq(calls(T.one, "deal")[1][3], 2)
+end)
+
+test("two_quick_takes_each_card_turned", function()
+    -- two clicks on the same deck before TTS updates the deck contents
+    setup()
+    local a = mock_object({type = "Card", tags = {"Gear3"}})
+    local b = mock_object({type = "Card", tags = {"Gear3"}})
+    local deck = mock_object({type = "Deck", tags = {"Gear3"}, contents = {{guid = a.guid}, {guid = b.guid}}})
+    MOCK_CAST = function() return {{hit_object = deck}} end
+    deck_take_card(T.surface, "Red", true, "Gear3")   -- Loss of Control
+    deck_take_card(T.surface, "Blue", false, "Gear3")
+    run_waits(4)
+    local texts = {}
+    for _, m in ipairs(CHAT) do texts[#texts + 1] = m.text end
+    local all = table.concat(texts, "|")
+    ok(all:find("Red took a Gear3 card. (LOC)", 1, true), "Red's card announced")
+    ok(all:find("Blue took a Gear3 card.", 1, true), "Blue's card announced")
+    ok(not all:find("did not arrive", 1, true), "no lost card")
+    local turned = 0
+    for _, o in ipairs(MOCK_OBJECTS) do
+        if o.hasTag("Gear3") and o.type == "Card" and #calls(o, "setRotation") > 0 then
+            eq(#calls(o, "setRotation"), 1, "each card turned once")
+            turned = turned + 1
+        end
+    end
+    eq(turned, 2, "both taken cards turned")
 end)
