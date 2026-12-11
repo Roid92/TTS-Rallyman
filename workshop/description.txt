@@ -2,7 +2,7 @@ Based on the original mod: https://steamcommunity.com/sharedfiles/filedetails/?i
 All rights to the game and its assets belong to their respective owners.
 
 [h1]Rallyman: DIRT for Tabletop Simulator[/h1]
-Core game with track tiles from the 110%, RX, The Climb and Copilot Pack expansions (not all expansion tiles are included in the original mod), a Rekee.net track importer and a built-in WRC championship selector.
+Core game with track tiles from the 110%, RX, The Climb and Copilot Pack expansions (not all expansion tiles are included in the original mod), a Rekee.net track importer, a built-in WRC championship selector, automatic dice handling, a seconds button after Flat Out, two hands per player and a Settings board.
 
 [h2]Building a Track[/h2]
 [list]
@@ -16,9 +16,17 @@ Core game with track tiles from the 110%, RX, The Climb and Copilot Pack expansi
 [h2]During the Race[/h2]
 [list]
 [*][b]Tires & Dashboard:[/b] the R6 dashboard is in the player area. Press 1-5 or right click to change tires. Other dashboards are in the player box next to the cars.
-[*][b]Take Gear:[/b] click Take above a Gear deck to take a Time card (right click for a Loss of Control). The card goes to your hand time side up.
-[*][b]Take Seconds:[/b] hover over the Second tokens bag and press 1 (or 2, 3, 4 for several tokens).
-[*][b]Update Time:[/b] the button on your player box adds up the Time cards and Second tokens in your hand. Right click to clear.
+[*][b]Take Gear:[/b] click Take above a Gear deck to take a Time card (right click for a Loss of Control). The card goes to your current hand, time side up.
+[*][b]Take Seconds:[/b] after a Flat Out roll, click the "Take N seconds" button that appears above the dice in your color. You can also hover over a Second tokens bag and press 1 (or 2, 3, 4 for several tokens).
+[*][b]Update Time:[/b] the button above each player box adds up the Time cards and Second tokens in both hands of that color. Any player can click any color; the result is announced in chat and saved with the game. Right click to clear.
+[/list]
+
+[h2]Two Hands per Player[/h2]
+[list]
+[*][b]Current hand[/b] (front): your current Gear card, SISU, the Spare Tire card and your Second tokens.
+[*][b]Second hand[/b] (behind it): your earlier Gear cards and a used Spare Tire card.
+[*]When you take a new Gear card, the previous one (and a flipped, used Spare Tire card) moves to the second hand automatically. If your current hand holds 2 or more Gear cards, no card is dealt until you move the extra ones.
+[*]Tire change turn: you take no Gear card, just flip the Spare Tire card in your current hand. It moves to the second hand with your next Gear card.
 [/list]
 
 [h2]Dice (Keypad, at the cursor position)[/h2]
@@ -35,14 +43,32 @@ Only dice that are not on a tile are taken.
 Assign them in Options > Game Keys (the suggested key is in brackets).
 [list]
 [*][b]Return (y):[/b] hover over a Time card, token (Second, debris, damage), die or dashboard to return it to its place. Dashboards go back to the player box.
-[*][b]Roll Flat Out (o):[/b] hover over a die or tile to roll all dice on tiles.
-[*][b]Roll Individual Die (i):[/b] hover over a die on a tile to roll it.
+[*][b]Roll Flat Out (o):[/b] hover over a die or tile to roll all dice on tiles. The dice go back to their spots showing the rolled faces, and a "Take N seconds" button appears for the roller (one second per Gear, Coast and Leader die; you take them even after a Loss of Control).
+[*][b]Roll Individual Die (i):[/b] hover over a die on a tile to roll it. It goes back to its spot showing the rolled face.
+[/list]
+
+[h2]Settings[/h2]
+The Settings board on the table has a switch for each optional feature. Any player can flip a switch; the change is announced in chat and saved with the game.
+[list]
+[*][b]Return dice after roll:[/b] rolled dice go back to their spots (on by default).
+[*][b]Flat Out seconds button:[/b] the "Take N seconds" button after a Flat Out roll (on by default).
 [/list]
 
 [h2]Super Swapper[/h2]
 Quickly swap player colors. Handy when one player drives several cars.
 
 [h2]Changelog (vs. the original mod)[/h2]
+[b]Settings, Dice, Two Hands and Multiplayer Fixes[/b]
+[list]
+[*]Settings board with ON/OFF switches, saved with the game.
+[*]Dice rolled with (i) and (o) go back to their spots showing the rolled faces.
+[*]"Take N seconds" button after a Flat Out roll, tokens dealt straight into your hand.
+[*]Update Time on the table: any player can update any color, announced in chat, saved with the game, counts both hands.
+[*]Second hand per player for earlier Gear cards, filled automatically when you take a new Gear card.
+[*]Tracks from Rekee.net and the WRC Championship always line up with the table grid.
+[*]Table buttons keep working for players who join after the game is loaded.
+[/list]
+
 [b]Quick WRC Championship Selector (8 Rounds, 24 Stages)[/b]
 [list]
 [*]Stage Selector panel on the table: 8 championship rounds, 3 special stages each. Pick a round and stage, and the track is built automatically.
