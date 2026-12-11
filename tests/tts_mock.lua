@@ -66,6 +66,7 @@ function mock_object(def)
         tags = {},
         position = vec(def.position or {0, 1, 0}),
         rotation = vec(def.rotation or {0, 0, 0}),
+        scale = vec(def.scale or {1, 1, 1}),
         gm_notes = def.gm_notes or "",
         value = def.value or 1,
         type = def.type or "Generic",
@@ -113,6 +114,8 @@ function mock_object(def)
         o.position = vec(p)
     end
     function methods.getRotation() return vec(o.rotation) end
+    function methods.getScale() return vec(o.scale) end
+    function methods.setScale(s) record("setScale", vec(s)); o.scale = vec(s) end
     function methods.setRotation(r) record("setRotation", vec(r)); o.rotation = vec(r) end
     function methods.getValue() return o.value end
     function methods.setValue(v) record("setValue", v); o.value = v end

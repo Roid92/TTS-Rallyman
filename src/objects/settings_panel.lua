@@ -45,16 +45,35 @@ local function row_xml(setting)
 ]], ROW_HEIGHT - 10, xml_escape(setting.label), switch_xml(setting))
 end
 
+-- The block is a copy of the Super Swapper block: Z scale 5.857 holds a panel 260 high with panel
+-- Y scale 0.357. For a taller panel the block's Z scale grows and the panel's Y scale shrinks by
+-- the same factor, so the UI fits the block exactly. The block's top edge (far side) stays put.
+local BASE_PANEL_HEIGHT, BASE_BLOCK_SCALE_Z, BASE_PANEL_SCALE_Y = 260, 5.857, 0.357
+
+local function fit_block(panel_height)
+    local k = panel_height / BASE_PANEL_HEIGHT
+    local scale = self.getScale()
+    local new_z = BASE_BLOCK_SCALE_Z * k
+    if math.abs(scale.z - new_z) > 0.001 then
+        local pos = self.getPosition()
+        self.setScale({scale.x, scale.y, new_z})
+        self.setPosition({pos.x, pos.y, pos.z + scale.z / 2 - new_z / 2})
+    end
+    return BASE_PANEL_SCALE_Y / k
+end
+
 local function build_ui()
     local settings = Global.call("settings_list") or {}
     local rows = {}
     for _, setting in ipairs(settings) do rows[#rows + 1] = row_xml(setting) end
+    local height = TITLE_HEIGHT + ROW_HEIGHT * #settings
+    local panel_scale_y = fit_block(height)
     self.UI.setXml(string.format([[
-<Panel scale="0.144,0.357" width="660" height="%d" position="0,0,-51" color="#000000">
+<Panel scale="0.144,%.4f" width="660" height="%d" position="0,0,-51" color="#000000">
 <VerticalLayout childForceExpandHeight="false" spacing="10">
     <Text minHeight="%d" fontSize="56" color="#FFFFFF">Settings</Text>
 %s</VerticalLayout>
-</Panel>]], TITLE_HEIGHT + ROW_HEIGHT * #settings, TITLE_HEIGHT, table.concat(rows)))
+</Panel>]], panel_scale_y, height, TITLE_HEIGHT, table.concat(rows)))
 end
 
 -- Redraws the panel so every switch shows the current state (caption ON/OFF and its colour).

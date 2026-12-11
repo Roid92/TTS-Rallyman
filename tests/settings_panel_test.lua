@@ -2,11 +2,14 @@
 
 local store, set_calls
 
-local function setup()
+local function setup(extra_rows, block)
     store = {
         {key = "dice_return", label = "Return dice after roll", value = true},
         {key = "flat_out_seconds", label = "Flat Out seconds button", value = true},
     }
+    for i = 1, extra_rows or 0 do
+        store[#store + 1] = {key = "extra" .. i, label = "Extra " .. i, value = false}
+    end
     set_calls = {}
     Global = {call = function(name, params)
         if name == "settings_list" then return store end
@@ -16,7 +19,8 @@ local function setup()
             return true
         end
     end}
-    self = mock_object({guid = "3a22c8", name = "Settings"})
+    self = mock_object(block or {guid = "3a22c8", name = "Settings",
+        position = {-40.368, 1.018, 33.607}, scale = {15.621, 0.293, 7.434}})
     onLoad()
     run_waits(1) -- the panel waits a few frames so Global has loaded its settings
 end
@@ -59,4 +63,26 @@ test("panel_ignores_unknown_id", function()
     setup()
     settings_panel_toggle({color = "Blue"}, "True", "setting_nope")
     eq(#set_calls, 0)
+end)
+
+-- The block is a copy of the Super Swapper block (Z scale 5.857 holds a 260-high panel). The
+-- block's Z scale grows with the panel height and the panel's Y scale shrinks by the same factor,
+-- so the UI fits the block exactly; the block's top edge stays where it is.
+local function panel_scale_y() return tonumber(self.ui_xml:match('<Panel scale="[%d.]+,([%d.]+)"')) end
+
+test("block_fits_two_settings", function()
+    setup()
+    -- the save already has the right size: nothing is changed
+    eq(#calls(self, "setScale"), 0)
+    ok(math.abs(panel_scale_y() - 0.357 * 260 / 330) < 1e-3, "panel Y scale")
+end)
+
+test("block_grows_with_settings_top_edge_kept", function()
+    setup(1)   -- 3 settings: panel height 440
+    local s = self.getScale()
+    ok(math.abs(s.z - 5.857 * 440 / 260) < 1e-3, "block Z scale")
+    eq(s.x, 15.621)
+    local top_before = 33.607 + 7.434 / 2
+    ok(math.abs(self.getPosition().z + s.z / 2 - top_before) < 1e-3, "top edge kept")
+    ok(math.abs(panel_scale_y() - 0.357 * 260 / 440) < 1e-3, "panel Y scale")
 end)
