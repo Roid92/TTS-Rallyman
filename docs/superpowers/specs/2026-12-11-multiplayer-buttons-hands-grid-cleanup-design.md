@@ -43,8 +43,10 @@ grid, so a tile moved by a player snaps out of line with the rest.
    - negative time keeps the existing TARDIS message.
    The buttons on the player boxes are removed (not created any more).
    The displayed times are saved with the game (onSave/onLoad) and restored on load.
-3. **Second hand per colour ("previous gears").** The user adds one more hand zone per colour in
-   TTS (6 zones), behind the current one (further from the table centre).
+3. **Second hand per colour ("previous gears").** One more hand zone per colour (6 zones),
+   added to the save file by script (copy of the existing HandTrigger of that colour, same X,
+   size and rotation, placed right behind it, further from the table centre). The user replaces
+   the local save with the edited one; the edit is made on the user's latest save.
    - Hand 1 = the zone of that colour closest to the table centre; hand 2 = the next one.
      Hands are told apart by distance, not by TTS hand index.
    - Hand 1 holds the current Gear card, the SISU token, the Spare Tire card and Second tokens.
@@ -59,13 +61,9 @@ grid, so a tile moved by a player snaps out of line with the rest.
      In the first two cases a face-down Spare Tire card in hand 1 also moves to hand 2.
      Cards keep the side they show. SISU, Second tokens and an unused (face-up) Spare Tire card
      stay in hand 1.
-   - Tyre change (rules: a turn spent changing the tyre takes no Gear card, so Take Gear is not
-     pressed that turn): when the player flips the Spare Tire card in hand 1 face down, the Gear
-     card from the previous turn moves from hand 1 to hand 2 at once (TTS `onObjectRotate`
-     event). The face-down Spare Tire stays in hand 1 until the next Take Gear, which moves it to
-     hand 2. Flipping it back face up does not move anything back. If the flip event does not
-     reach the script for a card in hand (to check in game), the Take Gear check above still ends
-     in the same state.
+   - Tyre change: a turn spent changing the tyre takes no Gear card, so the player only flips the
+     Spare Tire card in hand 1 face down. Nothing moves at that moment; the next Take Gear finds
+     1 Gear card + the face-down Spare Tire in hand 1 and moves both to hand 2.
    - The new Gear card arrives in hand 1 (as now). Second tokens from "Take N seconds" go to hand 1.
    - Update Time counts hand 1 + hand 2.
    - No hand 2 for a colour (zone not created): Take Gear behaves exactly as today.
@@ -88,7 +86,9 @@ grid, so a tile moved by a player snaps out of line with the rest.
 ## Non-goals
 
 - Automatic time update, time board, "Pay N seconds", keyboard alternative to the Keypad — later.
-- Moving hand zones or creating them by script; the user places the 6 new zones in TTS.
+- Moving the existing hand zones.
+- Remembering each player's current gear (for a number above the car) — a later feature; Take
+  Gear is the place where it will be recorded.
 - Moving Second tokens taken by hand from the bags (keys 1–4) anywhere: TTS puts them where it does.
 - Investigating why the old Update Time failed for the client.
 
@@ -121,7 +121,7 @@ comparing old/new call logs, like the earlier restructure.
 - Tests (fengari harness): table surface button count and order never change across a whole
   game script (load, tile placed, flat out rolls, clicks, clean table); Update Time from any
   colour, message text, save/load of the display; hand 2 moves (gear cards, face-down Spare Tire
-  stays face down, SISU/tokens/unused tire stay; 2+ Gear cards refused with the message; tyre flip moves the previous Gear card); no-hand-2 fallback; all 24 WRC stages on the
+  stays face down, SISU/tokens/unused tire stay; 2+ Gear cards refused with the message; 1 Gear + face-down tyre both move); no-hand-2 fallback; all 24 WRC stages on the
   grid and stages with even `ymax` unchanged.
 - In game, two players (host loads the save, second joins later): both can use Take Gear,
   Update Time, Take N seconds; no stuck or crooked buttons. MCO SS1 and SS2 both on the grid.
