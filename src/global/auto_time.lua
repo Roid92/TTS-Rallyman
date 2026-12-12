@@ -5,12 +5,17 @@
 -- hand zones), so the hands are checked every AUTO_TIME_INTERVAL seconds: a signature of both
 -- hands (objects, side, quantity) is compared with the last one. When it changed and the time
 -- differs from the display, the display is updated and everyone is told.
+-- A change is acted on only once the hands have stayed the same for two checks in a row, and not
+-- while the player is dragging something or Take Gear is still moving cards, so a card passing
+-- through a hand is never announced. Empty hands (time 0) leave the display alone: the stage time
+-- stays on the table after the cards are returned.
 -- Setting "auto_time" (default ON). The Update Time button keeps working either way.
 
 local AUTO_TIME_INTERVAL = 1
 local AUTO_TIME_COLORS = {"Red", "Yellow", "Blue", "Green", "Orange", "Purple"}
 
-local signatures = {}      -- colour -> last hand signature
+local seen = {}            -- colour -> hand signature at the previous check
+local acted = {}           -- colour -> hand signature the display was last checked against
 local first_check = true   -- the first check after load corrects displays silently
 local was_on = true
 
@@ -25,10 +30,29 @@ local function hand_signature(color)
     return table.concat(parts, ",")
 end
 
+-- True while the hands may be half-way through a change: the player is dragging something or
+-- Take Gear is still moving cards between the hands.
+local function hands_busy(color)
+    if gear_take_locked and gear_take_locked[color] then return true end
+    local ok, holding = pcall(function() return Player[color].getHoldingObjects() end)
+    return ok and type(holding) == "table" and #holding > 0
+end
+
 local function check_color(color, force, silent)
+    if hands_busy(color) then
+        seen[color] = nil
+        return
+    end
     local sig = hand_signature(color)
-    if not force and sig == signatures[color] then return end
-    signatures[color] = sig
+    if not force then
+        if sig ~= seen[color] then
+            seen[color] = sig      -- changed: wait one more check for it to settle
+            return
+        end
+        if sig == acted[color] then return end
+    end
+    seen[color] = sig
+    acted[color] = sig
     local total, second_tokens = player_time_compute(color)
     if total < 0 then
         if not silent then
@@ -36,9 +60,8 @@ local function check_color(color, force, silent)
         end
         return
     end
+    if total == 0 then return end  -- empty hands: keep "-" or the last stage time
     local before = player_time_display_label(color)
-    -- An empty hand keeps "-" rather than showing 0:00 for a player who never took anything.
-    if total == 0 and before == "-" then return end
     local label = player_time_set(color, total, second_tokens)
     if label ~= before and not silent then
         broadcastToAll(color .. "'s time updated automatically: " .. label, broadcast_tint)
@@ -60,7 +83,8 @@ function auto_time_tick()
 end
 
 function auto_time_onload()
-    signatures = {}
+    seen = {}
+    acted = {}
     first_check = true
     was_on = true
     Wait.time(auto_time_tick, AUTO_TIME_INTERVAL, -1)

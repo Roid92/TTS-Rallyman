@@ -18,6 +18,12 @@ local function display(color)
     end
 end
 
+-- A hand change is acted on once it has stayed the same for two checks in a row.
+local function settle()
+    auto_time_tick()
+    auto_time_tick()
+end
+
 local function gear(tag, face_down)
     return mock_object({type = "Card", tags = {tag}, is_face_down = face_down})
 end
@@ -30,22 +36,22 @@ end)
 test("auto_update_after_card_taken", function()
     setup()
     MOCK_HANDS.Red = {gear("Gear3", true)}
-    auto_time_tick()
+    settle()
     eq(display("Red"), "0:30")
     eq(last_chat().text, "Red's time updated automatically: 0:30")
     eq(last_chat().to, nil, "to all players")
     local n = #CHAT
-    auto_time_tick()
+    settle()
     eq(#CHAT, n, "nothing changed, nothing said")
 end)
 
 test("same_time_no_message", function()
     setup()
     MOCK_HANDS.Red = {gear("Gear3", true)}
-    auto_time_tick()
+    settle()
     local n = #CHAT
     MOCK_HANDS.Red = {gear("Gear3", true), mock_object({type = "Tile", name = "SISU"})}
-    auto_time_tick()
+    settle()
     eq(#CHAT, n, "hand changed but time is the same")
     eq(display("Red"), "0:30")
 end)
@@ -54,9 +60,9 @@ test("flip_in_hand_updates", function()
     setup()
     local card = gear("Gear3", true)
     MOCK_HANDS.Red = {card}
-    auto_time_tick()
+    settle()
     card.is_face_down = false          -- flipped to the Loss of Control side: 60 s
-    auto_time_tick()
+    settle()
     eq(display("Red"), "1:00")
     eq(last_chat().text, "Red's time updated automatically: 1:00")
 end)
@@ -66,7 +72,7 @@ test("both_hands_counted", function()
     MOCK_SECOND_HAND.Blue = true
     MOCK_HANDS.Blue = {gear("Gear1", true)}
     MOCK_HANDS2.Blue = {gear("Gear6", true)}
-    auto_time_tick()
+    settle()
     eq(display("Blue"), "1:00")
 end)
 
@@ -89,7 +95,7 @@ test("setting_off_then_on", function()
     settings_set({key = "auto_time", value = false})
     CHAT = {}
     MOCK_HANDS.Red = {gear("Gear3", true)}
-    auto_time_tick()
+    settle()
     eq(display("Red"), "-", "no automatic change while OFF")
     eq(#CHAT, 0)
     settings_set({key = "auto_time", value = true})
@@ -102,11 +108,11 @@ end)
 test("negative_time_auto_message", function()
     setup()
     MOCK_HANDS.Red = {mock_object({type = "Generic", name = "5 seconds"})}
-    auto_time_tick()
+    settle()
     eq(last_chat().text, "Red's time updated automatically: negative? Well OK, Doctor Who, with your TARDIS going backwards in time.")
     eq(display("Red"), "-")
     local n = #CHAT
-    auto_time_tick()
+    settle()
     eq(#CHAT, n, "said once")
 end)
 
@@ -116,13 +122,66 @@ test("button_still_works_with_auto_on", function()
     box_update_time_Red(T.surface, "Blue", false)
     eq(last_chat().text, "Blue updated Red's time: 0:30")
     local n = #CHAT
-    auto_time_tick()
+    settle()
     eq(#CHAT, n, "auto does not repeat what the button just showed")
 end)
 
 test("timer_runs_every_second", function()
     setup()
     MOCK_HANDS.Red = {gear("Gear3", true)}
-    run_waits(1.1)
+    run_waits(2.1)
     eq(display("Red"), "0:30")
+end)
+
+test("card_moving_for_one_check_not_announced", function()
+    setup()
+    local card = gear("Gear3", true)
+    MOCK_HANDS.Red = {card}
+    settle()
+    local n = #CHAT
+    MOCK_HANDS.Red = {}                -- picked up / flying for a moment
+    auto_time_tick()
+    MOCK_HANDS.Red = {card}            -- back in the hand
+    settle()
+    eq(#CHAT, n, "nothing said about a hand that was only passing through")
+    eq(display("Red"), "0:30")
+end)
+
+test("waits_while_player_holds_something", function()
+    setup()
+    MOCK_HANDS.Red = {gear("Gear3", true)}
+    MOCK_HOLDING.Red = {gear("Gear1", true)}   -- dragging a card around the hand
+    settle()
+    auto_time_tick()
+    eq(display("Red"), "-", "no update while dragging")
+    MOCK_HOLDING.Red = {}
+    settle()
+    eq(display("Red"), "0:30")
+end)
+
+test("waits_while_gear_is_being_taken", function()
+    setup()
+    MOCK_HANDS.Red = {gear("Gear3", true)}
+    gear_take_locked.Red = true
+    settle()
+    auto_time_tick()
+    eq(display("Red"), "-", "no update while Take Gear is moving cards")
+    gear_take_locked.Red = nil
+    settle()
+    eq(display("Red"), "0:30")
+end)
+
+test("empty_hands_keep_last_time", function()
+    setup()
+    MOCK_HANDS.Red = {gear("Gear3", true)}
+    settle()
+    local n = #CHAT
+    MOCK_HANDS.Red = {}                -- cards returned at the end of the stage
+    settle()
+    eq(display("Red"), "0:30", "stage time stays on the table")
+    eq(#CHAT, n)
+    MOCK_HANDS.Red = {gear("Gear1", true)}   -- next stage starts
+    settle()
+    eq(display("Red"), "0:50")
+    eq(last_chat().text, "Red's time updated automatically: 0:50")
 end)

@@ -30,3 +30,7 @@ coverage unknown. (c) Events + polling — more code for the same guarantee. Int
 (user's choice over 3 s; cost is a few hand lookups per second).
 
 **Non-goals.** Removing the Update Time button; time board UI; current-gear tracking.
+
+## Changes after the final review
+- A hand change is acted on only after it stays the same for two checks in a row, and never while the player is dragging something or Take Gear is still moving cards (no announcements of half-moved hands).
+- Empty hands (time 0) leave the display as it is: "-" stays "-", and the last stage time stays on the table after the cards are returned.

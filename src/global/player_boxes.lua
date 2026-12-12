@@ -80,8 +80,10 @@ end
 -- Returns total seconds (may be negative) and the Second tokens part (<= 0).
 function player_time_compute(color)
     local time, second_tokens, geartypes, token_count
-    local hand_object = hand_objects(color, "first")
-    for _, obj in ipairs(hand_objects(color, "second")) do hand_object[#hand_object + 1] = obj end
+    local hand_object = {}
+    for _, which in ipairs({"first", "second"}) do
+        for _, obj in ipairs(hand_objects(color, which)) do hand_object[#hand_object + 1] = obj end
+    end
     time = 0
     second_tokens = 0
     geartypes = {Gear1 = 50,Gear2=40,Gear3=30,Gear4=20,Gear5=15,Gear6=10,}

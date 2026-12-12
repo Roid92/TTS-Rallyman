@@ -324,6 +324,7 @@ MOCK_NO_HAND = {}
 MOCK_HANDS = {}              -- colour -> objects in hand 1 (the zone at z = -37)
 MOCK_HANDS2 = {}             -- colour -> objects in hand 2 (the zone at z = -43)
 MOCK_SECOND_HAND = {}        -- colour -> true: the colour also has the zone at z = -43
+MOCK_HOLDING = {}            -- colour -> objects the player is holding (dragging)
 MOCK_HAND_ORDER_SWAPPED = {} -- colour -> true: TTS hand index 1 is the z = -43 zone
 local HAND_X = {Red = -38.8, Yellow = -23.4, Blue = -7.9, Green = 7.4, Orange = 22.8, Purple = 38.1}
 
@@ -355,6 +356,7 @@ Player = setmetatable({
             return zone and zone.objects() or {}
         end,
         getHandCount = function() return #mock_hand_zones(color) end,
+        getHoldingObjects = function() return MOCK_HOLDING[color] or {} end,
         getPointerPosition = function() return vec(0, 1, 0) end,
         changeColor = function() end,
     }
@@ -472,6 +474,7 @@ function mock_reset()
     MOCK_HANDS = {}
     MOCK_HANDS2 = {}
     MOCK_SECOND_HAND = {}
+    MOCK_HOLDING = {}
     MOCK_HAND_ORDER_SWAPPED = {}
 end
 
