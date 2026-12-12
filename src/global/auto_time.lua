@@ -7,8 +7,8 @@
 -- differs from the display, the display is updated and everyone is told.
 -- A change is acted on only once the hands have stayed the same for two checks in a row, and not
 -- while the player is dragging something or Take Gear is still moving cards, so a card passing
--- through a hand is never announced. Empty hands (time 0) leave the display alone: the stage time
--- stays on the table after the cards are returned.
+-- through a hand is never announced. Empty hands reset the time to 0:00 (a display that was never
+-- set keeps "-"). A negative time is announced only when the hands hold a Gear card.
 -- Setting "auto_time" (default ON). The Update Time button keeps working either way.
 
 local AUTO_TIME_INTERVAL = 1
@@ -38,6 +38,15 @@ local function hands_busy(color)
     return ok and type(holding) == "table" and #holding > 0
 end
 
+local function holds_gear_card(color)
+    for _, which in ipairs({"first", "second"}) do
+        for _, obj in ipairs(hand_objects(color, which)) do
+            if is_gear_card(obj) then return true end
+        end
+    end
+    return false
+end
+
 local function check_color(color, force, silent)
     if hands_busy(color) then
         seen[color] = nil
@@ -54,14 +63,16 @@ local function check_color(color, force, silent)
     seen[color] = sig
     acted[color] = sig
     local total, second_tokens = player_time_compute(color)
+    local before = player_time_display_label(color)
     if total < 0 then
-        if not silent then
+        -- Seconds taken before the first Gear card of a stage are normal: say nothing then.
+        if not silent and holds_gear_card(color) then
             broadcastToAll(color .. "'s time updated automatically: " .. TARDIS_TEXT, broadcast_tint)
         end
         return
     end
-    if total == 0 then return end  -- empty hands: keep "-" or the last stage time
-    local before = player_time_display_label(color)
+    -- Empty hands reset the time to 0:00; a display that was never set keeps "-".
+    if total == 0 and before == "-" then return end
     local label = player_time_set(color, total, second_tokens)
     if label ~= before and not silent then
         broadcastToAll(color .. "'s time updated automatically: " .. label, broadcast_tint)

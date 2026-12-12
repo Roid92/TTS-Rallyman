@@ -107,13 +107,21 @@ end)
 
 test("negative_time_auto_message", function()
     setup()
-    MOCK_HANDS.Red = {mock_object({type = "Generic", name = "5 seconds"})}
+    MOCK_HANDS.Red = {gear("Gear6", true), mock_object({type = "Generic", name = "5 seconds", quantity = 3})}
     settle()
     eq(last_chat().text, "Red's time updated automatically: negative? Well OK, Doctor Who, with your TARDIS going backwards in time.")
     eq(display("Red"), "-")
     local n = #CHAT
     settle()
     eq(#CHAT, n, "said once")
+end)
+
+test("negative_without_gear_cards_is_silent", function()
+    setup()
+    MOCK_HANDS.Red = {mock_object({type = "Generic", name = "5 seconds"})}   -- seconds before the first Gear card
+    settle()
+    eq(#CHAT, 0, "no TARDIS message without a Gear card")
+    eq(display("Red"), "-")
 end)
 
 test("button_still_works_with_auto_on", function()
@@ -171,17 +179,20 @@ test("waits_while_gear_is_being_taken", function()
     eq(display("Red"), "0:30")
 end)
 
-test("empty_hands_keep_last_time", function()
+test("empty_hands_reset_to_zero", function()
     setup()
     MOCK_HANDS.Red = {gear("Gear3", true)}
     settle()
-    local n = #CHAT
-    MOCK_HANDS.Red = {}                -- cards returned at the end of the stage
+    MOCK_HANDS.Red = {}                -- all cards out of the hands
     settle()
-    eq(display("Red"), "0:30", "stage time stays on the table")
-    eq(#CHAT, n)
-    MOCK_HANDS.Red = {gear("Gear1", true)}   -- next stage starts
+    eq(display("Red"), "0:00")
+    eq(last_chat().text, "Red's time updated automatically: 0:00")
+end)
+
+test("empty_hands_never_used_stay_dash", function()
+    setup()
+    MOCK_HANDS.Red = {mock_object({type = "Tile", name = "SISU"})}
     settle()
-    eq(display("Red"), "0:50")
-    eq(last_chat().text, "Red's time updated automatically: 0:50")
+    eq(display("Red"), "-")
+    eq(#CHAT, 0)
 end)

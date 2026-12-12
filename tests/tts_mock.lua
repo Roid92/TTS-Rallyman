@@ -127,7 +127,6 @@ function mock_object(def)
     function methods.positionToLocal(p) return vec(p) end
     function methods.positionToWorld(p) return vec(p) end
     function methods.getStateId() return 1 end
-    function methods.getQuantity() return -1 end
     function methods.getObjects() return o.contents end
     function methods.setLock(v) o.locked = v end
     function methods.getLock() return o.locked end
