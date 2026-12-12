@@ -15122,7 +15122,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/51a2a2dde4d5630f70dcc89f861c1b4c419cf65e/models/cars/not_painted/mini_mk2.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/0e08334af78c5665ad7df5b513f3ee01a1022255/models/cars/not_painted/mini_mk2.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -15187,7 +15187,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/51a2a2dde4d5630f70dcc89f861c1b4c419cf65e/models/cars/not_painted/renault_5_turbo.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/0e08334af78c5665ad7df5b513f3ee01a1022255/models/cars/not_painted/renault_5_turbo.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -15252,7 +15252,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/51a2a2dde4d5630f70dcc89f861c1b4c419cf65e/models/cars/not_painted/lancia_abarth_037.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/0e08334af78c5665ad7df5b513f3ee01a1022255/models/cars/not_painted/lancia_abarth_037.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -15317,7 +15317,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/51a2a2dde4d5630f70dcc89f861c1b4c419cf65e/models/cars/not_painted/alfa_romeo_giulia_sprint_gt.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/0e08334af78c5665ad7df5b513f3ee01a1022255/models/cars/not_painted/alfa_romeo_giulia_sprint_gt.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -15382,7 +15382,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/51a2a2dde4d5630f70dcc89f861c1b4c419cf65e/models/cars/not_painted/toyota_2000gt.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/0e08334af78c5665ad7df5b513f3ee01a1022255/models/cars/not_painted/toyota_2000gt.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -15447,7 +15447,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/51a2a2dde4d5630f70dcc89f861c1b4c419cf65e/models/cars/not_painted/porsche_911.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/0e08334af78c5665ad7df5b513f3ee01a1022255/models/cars/not_painted/porsche_911.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -15512,7 +15512,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/51a2a2dde4d5630f70dcc89f861c1b4c419cf65e/models/cars/not_painted/ferrari_250_gto.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/0e08334af78c5665ad7df5b513f3ee01a1022255/models/cars/not_painted/ferrari_250_gto.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -15577,7 +15577,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/51a2a2dde4d5630f70dcc89f861c1b4c419cf65e/models/cars/not_painted/aston_martin_vantage_2019.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/0e08334af78c5665ad7df5b513f3ee01a1022255/models/cars/not_painted/aston_martin_vantage_2019.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -15642,7 +15642,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/51a2a2dde4d5630f70dcc89f861c1b4c419cf65e/models/cars/not_painted/dodge_viper.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/0e08334af78c5665ad7df5b513f3ee01a1022255/models/cars/not_painted/dodge_viper.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -15707,7 +15707,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/51a2a2dde4d5630f70dcc89f861c1b4c419cf65e/models/cars/not_painted/mitsubishi_lancer_evolution.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/0e08334af78c5665ad7df5b513f3ee01a1022255/models/cars/not_painted/mitsubishi_lancer_evolution.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -15772,7 +15772,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/51a2a2dde4d5630f70dcc89f861c1b4c419cf65e/models/cars/not_painted/toyota_supra_a80.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/0e08334af78c5665ad7df5b513f3ee01a1022255/models/cars/not_painted/toyota_supra_a80.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -15837,7 +15837,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/51a2a2dde4d5630f70dcc89f861c1b4c419cf65e/models/cars/not_painted/nissan_skyline_gtr_r32.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/0e08334af78c5665ad7df5b513f3ee01a1022255/models/cars/not_painted/nissan_skyline_gtr_r32.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -15902,7 +15902,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/51a2a2dde4d5630f70dcc89f861c1b4c419cf65e/models/cars/not_painted/aston_martin_db5.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/0e08334af78c5665ad7df5b513f3ee01a1022255/models/cars/not_painted/aston_martin_db5.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -15967,7 +15967,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/51a2a2dde4d5630f70dcc89f861c1b4c419cf65e/models/cars/not_painted/ford_gt_2017.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/0e08334af78c5665ad7df5b513f3ee01a1022255/models/cars/not_painted/ford_gt_2017.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -16032,7 +16032,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/51a2a2dde4d5630f70dcc89f861c1b4c419cf65e/models/cars/not_painted/ford_mustang_2015.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/0e08334af78c5665ad7df5b513f3ee01a1022255/models/cars/not_painted/ford_mustang_2015.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -16097,7 +16097,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/51a2a2dde4d5630f70dcc89f861c1b4c419cf65e/models/cars/not_painted/bentley_continental_gt3.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/0e08334af78c5665ad7df5b513f3ee01a1022255/models/cars/not_painted/bentley_continental_gt3.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
