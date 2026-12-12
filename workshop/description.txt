@@ -18,7 +18,7 @@ Core game with track tiles from the 110%, RX, The Climb and Copilot Pack expansi
 [*][b]Tires & Dashboard:[/b] the R6 dashboard is in the player area. Press 1-5 or right click to change tires. Other dashboards are in the player box next to the cars.
 [*][b]Take Gear:[/b] click Take above a Gear deck to take a Time card (right click for a Loss of Control). The card is dealt straight into your current hand, time side up.
 [*][b]Take Seconds:[/b] after a Flat Out roll, click the "Take N seconds" button that appears above the dice in your color. You can also hover over a Second tokens bag and press 1 (or 2, 3, 4 for several tokens).
-[*][b]Update Time:[/b] the button above each player box adds up the Time cards and Second tokens in both hands of that color. Any player can click any color; the result is announced in chat and saved with the game. Right click to clear.
+[*][b]Update Time:[/b] the button above each player box adds up the Time cards and Second tokens in both hands of that color. Any player can click any color; the result is announced in chat and saved with the game. Right click to clear. With "Auto time update" on, the time also updates by itself whenever the cards or tokens in a hand change, including a card flipped in the hand.
 [/list]
 
 [h2]Two Hands per Player[/h2]
@@ -52,12 +52,17 @@ The Settings board on the table has a switch for each optional feature. Any play
 [list]
 [*][b]Return dice after roll:[/b] rolled dice go back to their spots (on by default).
 [*][b]Flat Out seconds button:[/b] the "Take N seconds" button after a Flat Out roll (on by default).
+[*][b]Auto time update:[/b] player times update by themselves when their hands change, announced in chat (on by default).
 [/list]
 
 [h2]Super Swapper[/h2]
 Quickly swap player colors. Handy when one player drives several cars.
 
 [h2]Changelog (vs. the original mod)[/h2]
+[b]Auto Time Update[/b]
+[list]
+[*]Player times update by themselves when the cards or tokens in a hand change, announced in chat. Can be turned off in Settings.
+[/list]
 [b]Settings, Dice, Two Hands and Multiplayer Fixes[/b]
 [list]
 [*]Settings board with ON/OFF switches, saved with the game.
