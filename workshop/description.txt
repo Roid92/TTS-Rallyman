@@ -2,7 +2,7 @@ Based on the original mod: https://steamcommunity.com/sharedfiles/filedetails/?i
 All rights to the game and its assets belong to their respective owners.
 
 [h1]Rallyman: DIRT for Tabletop Simulator[/h1]
-Core game with track tiles from the 110%, RX, The Climb and Copilot Pack expansions (not all expansion tiles are included in the original mod), a Rekee.net track importer, a built-in WRC championship selector, automatic dice handling, a seconds button after Flat Out, two hands per player and a Settings board.
+Core game with track tiles from the 110%, RX, The Climb and Copilot Pack expansions (not all expansion tiles are included in the original mod), a Rekee.net track importer, a built-in WRC championship selector, automatic dice handling, a seconds button after Flat Out, two hands per player, a garage of 16 cars for every player and a Settings board.
 
 [h2]Building a Track[/h2]
 [list]
@@ -13,9 +13,12 @@ Core game with track tiles from the 110%, RX, The Climb and Copilot Pack expansi
 [*][b]Clean Table:[/b] returns all tiles to their boxes.
 [/list]
 
+[h2]Cars and Garages[/h2]
+Every player has a garage in their color, with its door towards their hand. It is a bag with 16 cars painted in that color, in alphabetical order: Alfa Romeo Giulia Sprint GT, Aston Martin DB5, Aston Martin Vantage, Bentley Continental GT3, Dodge Viper, Ferrari 250 GTO, Ford GT, Ford Mustang, Lancia Abarth 037, Mini Mk II, Mitsubishi Lancer Evolution, Nissan Skyline GT-R R32, Porsche 911, Renault 5 Turbo, Toyota 2000GT and Toyota Supra. Take out the cars you drive. All cars share one scale based on their real lengths.
+
 [h2]During the Race[/h2]
 [list]
-[*][b]Tires & Dashboard:[/b] the R6 dashboard is in the player area. Press 1-5 or right click to change tires. Other dashboards are in the player box next to the cars.
+[*][b]Tires & Dashboard:[/b] the R6 dashboard is in the player area. Press 1-5 or right click to change tires. Other dashboards are in the player box next to the garage.
 [*][b]Take Gear:[/b] click Take above a Gear deck to take a Time card (right click for a Loss of Control). The card is dealt straight into your current hand, time side up.
 [*][b]Take Seconds:[/b] after a Flat Out roll, click the "Take N seconds" button that appears above the dice in your color. You can also hover over a Second tokens bag and press 1 (or 2, 3, 4 for several tokens).
 [*][b]Update Time:[/b] the button above each player box adds up the Time cards and Second tokens in both hands of that color. Any player can click any color; the result is announced in chat and saved with the game. Right click to clear. With "Auto time update" on, the time also updates by itself whenever the cards or tokens in a hand change, including a card flipped in the hand.
@@ -59,13 +62,14 @@ The Settings board on the table has a switch for each optional feature. Any play
 Quickly swap player colors. Handy when one player drives several cars.
 
 [h2]Changelog (vs. the original mod)[/h2]
-[b]Auto Time Update, Negative Times, White Messages[/b]
+[b]Auto Time Update, Cars and Garages, Negative Times, White Messages (Dec 12, 2026)[/b]
 [list]
 [*]Player times update by themselves when the cards or tokens in a hand change, announced in chat. Can be turned off in Settings.
+[*]A garage in each player's color with 16 cars painted in that color replaces the old car figures; all cars share one scale based on their real lengths.
 [*]Negative times are shown on the time display.
 [*]All script messages on screen are white.
 [/list]
-[b]Settings, Dice, Two Hands and Multiplayer Fixes[/b]
+[b]Settings, Dice, Two Hands and Multiplayer Fixes (Dec 12, 2026)[/b]
 [list]
 [*]Settings board with ON/OFF switches, saved with the game.
 [*]Dice rolled with (i) and (o) go back to their spots showing the rolled faces.
@@ -76,14 +80,14 @@ Quickly swap player colors. Handy when one player drives several cars.
 [*]Table buttons keep working for players who join after the game is loaded.
 [/list]
 
-[b]Quick WRC Championship Selector (8 Rounds, 24 Stages)[/b]
+[b]Quick WRC Championship Selector, 8 Rounds, 24 Stages (Dec 6, 2026)[/b]
 [list]
 [*]Stage Selector panel on the table: 8 championship rounds, 3 special stages each. Pick a round and stage, and the track is built automatically.
 [*]All stage layouts are based on the community roadbooks from RALLYMAN Tracks & Road-Books.
 [*]A few expansion tiles missing from this mod (such as some The Climb pieces) are replaced with geometric equivalents from the available sets.
 [/list]
 
-[b]Rekee.net Importer Fixes[/b]
+[b]Rekee.net Importer Fixes (Dec 6, 2026)[/b]
 [list]
 [*]Fixed the alternating row offset: rows no longer shift unevenly depending on track height.
 [*]Tracks with several copies of the same tile (e.g. two 203a) now spawn every copy.
@@ -92,7 +96,7 @@ Quickly swap player colors. Handy when one player drives several cars.
 [*]B-side tiles now reliably flip and lock in place with the correct rotation.
 [/list]
 
-[b]Super Swapper[/b]
+[b]Super Swapper (Dec 6, 2026)[/b]
 [list]
 [*]Compact single-row layout with the color order Red, Yellow, Blue, Green, Orange, Purple.
 [*]You can now swap into empty seats with no cards in hand.
