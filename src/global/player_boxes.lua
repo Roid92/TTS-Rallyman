@@ -76,8 +76,10 @@ function player_time_clear(color, clicker)
     broadcastToAll(clicker .. " cleared " .. color .. "'s time.", broadcast_tint)
 end
 
-function player_time_update(color, clicker)
-    local time, second_tokens, geartypes, token_count, minutes, seconds, text
+-- Time of a colour from the cards and Second tokens in both of its hands.
+-- Returns total seconds (may be negative) and the Second tokens part (<= 0).
+function player_time_compute(color)
+    local time, second_tokens, geartypes, token_count
     local hand_object = hand_objects(color, "first")
     for _, obj in ipairs(hand_objects(color, "second")) do hand_object[#hand_object + 1] = obj end
     time = 0
@@ -114,16 +116,36 @@ function player_time_update(color, clicker)
             end
         end
     end
-    if (time+second_tokens) < 0 then
-        broadcastToAll(clicker .. " updated " .. color .. "'s time: negative? Well OK, Doctor Who, with your TARDIS going backwards in time.", broadcast_tint)
+    return time + second_tokens, second_tokens
+end
+
+local function time_label(total)
+    return math.floor(total / 60) .. ":" .. string.format("%02d", math.floor(total % 60))
+end
+
+-- What the colour's display shows now ("-" when cleared or never set).
+function player_time_display_label(color)
+    local t = player_times[color]
+    return t and t.label or "-"
+end
+
+-- Shows a computed time on the colour's display (and keeps it for saving). Returns the label.
+function player_time_set(color, total, second_tokens)
+    local label = time_label(total)
+    player_times[color] = {label = label, tooltip = "Accrued time =" .. label .. "\n(includes Seconds tokens: " .. second_tokens .. ")"}
+    time_display_show(color)
+    return label
+end
+
+TARDIS_TEXT = "negative? Well OK, Doctor Who, with your TARDIS going backwards in time."
+
+function player_time_update(color, clicker)
+    local total, second_tokens = player_time_compute(color)
+    if total < 0 then
+        broadcastToAll(clicker .. " updated " .. color .. "'s time: " .. TARDIS_TEXT, broadcast_tint)
         return
     end
-    minutes = math.floor((time+second_tokens)/60)
-    seconds = math.floor((time+second_tokens)%60)
-    local label = minutes..":"..string.format("%02d",seconds)
-    text = "Accrued time =".. label.."\n(includes Seconds tokens: "..second_tokens..")"
-    player_times[color] = {label = label, tooltip = text}
-    time_display_show(color)
+    local label = player_time_set(color, total, second_tokens)
     broadcastToAll(clicker .. " updated " .. color .. "'s time: " .. label, broadcast_tint)
 end
 

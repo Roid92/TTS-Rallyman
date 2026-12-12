@@ -274,7 +274,10 @@ end
 
 Wait = {
     frames = function(fn, n) return add_wait({due = MOCK_TIME + (n or 1) / 60, fn = fn}) end,
-    time = function(fn, s) return add_wait({due = MOCK_TIME + (s or 0), fn = fn}) end,
+    -- repetitions: like TTS, -1 = forever, n = n times in total (default 1)
+    time = function(fn, s, repetitions)
+        return add_wait({due = MOCK_TIME + (s or 0), fn = fn, interval = s or 0, reps = repetitions or 1})
+    end,
     condition = function(fn, cond, timeout, timeout_fn)
         return add_wait({fn = fn, cond = cond, timeout = timeout, timeout_fn = timeout_fn})
     end,
@@ -299,7 +302,12 @@ function run_waits(seconds)
                     fire, fn = true, w.fn
                 end
                 if fire then
-                    table.remove(WAITS, i)
+                    if w.reps and w.reps ~= 1 then
+                        w.due = w.due + math.max(w.interval, 0.05)   -- repeating timer stays queued
+                        if w.reps > 1 then w.reps = w.reps - 1 end
+                    else
+                        table.remove(WAITS, i)
+                    end
                     if fn then fn() end
                     progressed = true
                     break

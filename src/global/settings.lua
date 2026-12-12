@@ -7,6 +7,7 @@
 SETTINGS_DEFS = {
     {key = "dice_return",      label = "Return dice after roll",  default = true},
     {key = "flat_out_seconds", label = "Flat Out seconds button", default = true},
+    {key = "auto_time",        label = "Auto time update",        default = true},
 }
 
 local settings_values = {}
