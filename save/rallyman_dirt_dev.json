@@ -15577,7 +15577,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/main/models/cars/not_painted/aston_martin_vantage_2019.obj?v=2",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/main/models/cars/not_painted/aston_martin_vantage_2019.obj?v=3",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
