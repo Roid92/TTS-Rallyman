@@ -59,9 +59,11 @@ The Settings board on the table has a switch for each optional feature. Any play
 Quickly swap player colors. Handy when one player drives several cars.
 
 [h2]Changelog (vs. the original mod)[/h2]
-[b]Auto Time Update[/b]
+[b]Auto Time Update, Negative Times, White Messages[/b]
 [list]
 [*]Player times update by themselves when the cards or tokens in a hand change, announced in chat. Can be turned off in Settings.
+[*]Negative times are shown on the time display.
+[*]All script messages on screen are white.
 [/list]
 [b]Settings, Dice, Two Hands and Multiplayer Fixes[/b]
 [list]

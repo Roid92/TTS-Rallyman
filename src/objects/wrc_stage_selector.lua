@@ -66,9 +66,9 @@ function loadSelectedTrack(player)
     local st = STAGES[curStage]
     local sub = st.ss[curSS]
     if sub.code == nil or string.len(sub.code) < 20 then
-        broadcastToAll("Code for " .. st.name .. " (" .. sub.title .. ") is empty!", "Red")
+        broadcastToAll("Code for " .. st.name .. " (" .. sub.title .. ") is empty!", "White")
         return
     end
-    broadcastToAll("Loading: " .. st.name .. " - " .. sub.title, "Green")
+    broadcastToAll("Loading: " .. st.name .. " - " .. sub.title, "White")
     Global.call("loadRekeeTrack", { json = sub.code, color = player.color })
 end

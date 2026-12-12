@@ -25,7 +25,7 @@ function onLoad(save_state)
     settings_load_table(saved.settings)
     clean_table_right_click_overide = false --- Default is false. When true, right clicking "Clean table button" will only unlock tiles.
     scandebug = false -- When true, Physics.cast rays are drawn in game (for testing ray_scan).
-    broadcast_tint = "Green" --A uniform color that can be used for "broadcastToAll messages" for uniform process.
+    broadcast_tint = "White" -- the colour of every on-screen message from the scripts
     gear_return_positions ={ --Starting position for Gear Decks
         Gear1={pos={-5.428, 0.89, -22.83}, color = {0.259, 0.678, 0.294}, relpos= {-0.056, -0.118, 0.235}},
         Gear2={pos={-3.117, 0.89, -22.83}, color = {0.753, 0.843, 0.192}, relpos= {-0.033, -0.147, 0.235}},

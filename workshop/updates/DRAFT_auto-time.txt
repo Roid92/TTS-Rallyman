@@ -1,2 +1,4 @@
-New Feature: Auto Time Update
+New Feature: Auto Time Update, Negative Times, White Messages
 • Auto Time Update: Player times now update by themselves. About once a second the mod checks both hands of every color; when a Time card, Gear card or Second token is taken, played, removed or flipped, that player's time on the table is updated and everyone sees it in chat ("Red's time updated automatically: 2:31"). If nothing changed in the time, nothing is announced. Cards being dragged or still on their way into a hand are not announced. Can be turned off in Settings ("Auto time update", on by default). The Update Time button works as before.
+• Negative Times: A negative time (Second tokens worth more than the cards) is now shown on the display, e.g. "-0:05". Update Time still answers with the TARDIS message; the automatic update says it only when the hands hold at least one Gear card, so seconds taken before your first Gear card stay quiet.
+• White Messages: All script messages on screen are now white.

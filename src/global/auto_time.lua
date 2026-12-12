@@ -8,7 +8,7 @@
 -- A change is acted on only once the hands have stayed the same for two checks in a row, and not
 -- while the player is dragging something or Take Gear is still moving cards, so a card passing
 -- through a hand is never announced. Empty hands reset the time to 0:00 (a display that was never
--- set keeps "-"). A negative time is announced only when the hands hold a Gear card.
+-- set keeps "-"). A negative time is shown on the display; it is announced (TARDIS) only when the hands hold a Gear card.
 -- Setting "auto_time" (default ON). The Update Time button keeps working either way.
 
 local AUTO_TIME_INTERVAL = 1
@@ -64,18 +64,15 @@ local function check_color(color, force, silent)
     acted[color] = sig
     local total, second_tokens = player_time_compute(color)
     local before = player_time_display_label(color)
-    if total < 0 then
-        -- Seconds taken before the first Gear card of a stage are normal: say nothing then.
-        if not silent and holds_gear_card(color) then
-            broadcastToAll(color .. "'s time updated automatically: " .. TARDIS_TEXT, broadcast_tint)
-        end
-        return
-    end
     -- Empty hands reset the time to 0:00; a display that was never set keeps "-".
     if total == 0 and before == "-" then return end
     local label = player_time_set(color, total, second_tokens)
-    if label ~= before and not silent then
+    if label == before or silent then return end
+    if total >= 0 then
         broadcastToAll(color .. "'s time updated automatically: " .. label, broadcast_tint)
+    elseif holds_gear_card(color) then
+        -- Seconds taken before the first Gear card of a stage are normal: only the display shows them.
+        broadcastToAll(color .. "'s time updated automatically: " .. TARDIS_TEXT, broadcast_tint)
     end
 end
 

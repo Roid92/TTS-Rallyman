@@ -122,7 +122,9 @@ function player_time_compute(color)
 end
 
 local function time_label(total)
-    return math.floor(total / 60) .. ":" .. string.format("%02d", math.floor(total % 60))
+    local sign = total < 0 and "-" or ""
+    total = math.abs(total)
+    return sign .. math.floor(total / 60) .. ":" .. string.format("%02d", math.floor(total % 60))
 end
 
 -- What the colour's display shows now ("-" when cleared or never set).
@@ -143,12 +145,8 @@ TARDIS_TEXT = "negative? Well OK, Doctor Who, with your TARDIS going backwards i
 
 function player_time_update(color, clicker)
     local total, second_tokens = player_time_compute(color)
-    if total < 0 then
-        broadcastToAll(clicker .. " updated " .. color .. "'s time: " .. TARDIS_TEXT, broadcast_tint)
-        return
-    end
     local label = player_time_set(color, total, second_tokens)
-    broadcastToAll(clicker .. " updated " .. color .. "'s time: " .. label, broadcast_tint)
+    broadcastToAll(clicker .. " updated " .. color .. "'s time: " .. (total < 0 and TARDIS_TEXT or label), broadcast_tint)
 end
 
 function player_times_state()

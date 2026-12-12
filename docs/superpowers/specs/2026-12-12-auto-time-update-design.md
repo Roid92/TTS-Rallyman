@@ -35,3 +35,5 @@ coverage unknown. (c) Events + polling — more code for the same guarantee. Int
 - A hand change is acted on only after it stays the same for two checks in a row, and never while the player is dragging something or Take Gear is still moving cards (no announcements of half-moved hands).
 - Empty hands reset the display to 0:00 with a message; a display that was never set ("-") stays "-". (User's decision.)
 - A negative time is announced (TARDIS) only when the hands hold at least one Gear card; Second tokens taken before the first Gear card are silent. (User's decision.)
+- Negative times are shown on the display ("-0:05"). The button still announces the TARDIS text; the automatic update announces it only with a Gear card in hand, otherwise it only updates the display. (User's decision.)
+- All script messages on screen are white. (User's decision.)

@@ -40,6 +40,7 @@ test("auto_update_after_card_taken", function()
     eq(display("Red"), "0:30")
     eq(last_chat().text, "Red's time updated automatically: 0:30")
     eq(last_chat().to, nil, "to all players")
+    eq(last_chat().color, "White")
     local n = #CHAT
     settle()
     eq(#CHAT, n, "nothing changed, nothing said")
@@ -110,7 +111,8 @@ test("negative_time_auto_message", function()
     MOCK_HANDS.Red = {gear("Gear6", true), mock_object({type = "Generic", name = "5 seconds", quantity = 3})}
     settle()
     eq(last_chat().text, "Red's time updated automatically: negative? Well OK, Doctor Who, with your TARDIS going backwards in time.")
-    eq(display("Red"), "-")
+    eq(last_chat().color, "White")
+    eq(display("Red"), "-0:05")
     local n = #CHAT
     settle()
     eq(#CHAT, n, "said once")
@@ -121,7 +123,7 @@ test("negative_without_gear_cards_is_silent", function()
     MOCK_HANDS.Red = {mock_object({type = "Generic", name = "5 seconds"})}   -- seconds before the first Gear card
     settle()
     eq(#CHAT, 0, "no TARDIS message without a Gear card")
-    eq(display("Red"), "-")
+    eq(display("Red"), "-0:05", "negative time still shown")
 end)
 
 test("button_still_works_with_auto_on", function()
