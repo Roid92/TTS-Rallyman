@@ -15,6 +15,7 @@ require("src/global/second_tokens")
 require("src/global/dice_button")
 require("src/global/hotkeys_dice")
 require("src/global/player_boxes")
+require("src/global/stage_times")
 require("src/global/tile_bags")
 require("src/global/utils")
 require("src/global/rate_reminder")
@@ -45,6 +46,7 @@ function onLoad(save_state)
     single_tile_spawn_pos = {-37.80, 5, 0} -- default tile spawn location for signle tiles.
     gButtonPanel_buttons_onload() --Setup GButtonPanel and
     hotkey_onload()
+    stage_times_onload() -- before the time displays: they refresh the panel once its UI has loaded
     player_box_onload()
     player_times_load(saved.times)
     auto_time_onload()

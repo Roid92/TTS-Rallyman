@@ -23,9 +23,10 @@ src/
     second_tokens.lua     подсчёт секунд Flat Out, выдача жетонов 5/3/1 в руку
     rate_reminder.lua     надпись «оцените мод» в центре стола до первого тайла
     player_boxes.lua      кнопки Update Time (постоянные места на столе над коробками), подсчёт времени по обеим рукам
+    stage_times.lua       панель «Times» на экране: времена всех цветов по местам и поле для копирования в таблицу чемпионата
     tile_bags.lua         фильтр мешков тайлов, сортировка
     utils.lua             ray_scan, dashboard_snapsetup, nulfunc
-    ui.xml                XML UI Global
+    ui.xml                XML UI Global (кнопка и панель «Times»)
   objects/                скрипты объектов
     tile_bags/            мешки тайлов (Core, 110%, RX, Copilot, The Climb)
     track_presets/        доски с готовыми трассами (Rally 1/7, The Climb, Auto Tour, ISGOYTRA)

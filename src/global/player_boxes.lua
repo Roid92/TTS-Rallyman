@@ -27,6 +27,7 @@ local function time_display_show(color)
         label = t and t.label or "-",
         tooltip = t and t.tooltip or "",
     })
+    stage_times_refresh()
 end
 
 function player_box_onload()
@@ -121,7 +122,7 @@ function player_time_compute(color)
     return time + second_tokens, second_tokens
 end
 
-local function time_label(total)
+function time_label(total)
     local sign = total < 0 and "-" or ""
     total = math.abs(total)
     return sign .. math.floor(total / 60) .. ":" .. string.format("%02d", math.floor(total % 60))

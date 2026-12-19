@@ -324,6 +324,7 @@ MOCK_HANDS = {}              -- colour -> objects in hand 1 (the zone at z = -37
 MOCK_HANDS2 = {}             -- colour -> objects in hand 2 (the zone at z = -43)
 MOCK_SECOND_HAND = {}        -- colour -> true: the colour also has the zone at z = -43
 MOCK_HOLDING = {}            -- colour -> objects the player is holding (dragging)
+MOCK_PLAYERS = {}            -- connected players: {steam_id =, color =}; Grey = spectator
 MOCK_HAND_ORDER_SWAPPED = {} -- colour -> true: TTS hand index 1 is the z = -43 zone
 local HAND_X = {Red = -38.8, Yellow = -23.4, Blue = -7.9, Green = 7.4, Orange = 22.8, Purple = 38.1}
 
@@ -339,8 +340,16 @@ local function mock_hand_zones(color)
 end
 
 Player = setmetatable({
-    getSpectators = function() return {} end,
-    getPlayers = function() return {} end,
+    getSpectators = function()
+        local r = {}
+        for _, p in ipairs(MOCK_PLAYERS) do if p.color == "Grey" then r[#r + 1] = p end end
+        return r
+    end,
+    getPlayers = function()
+        local r = {}
+        for _, p in ipairs(MOCK_PLAYERS) do if p.color ~= "Grey" then r[#r + 1] = p end end
+        return r
+    end,
 }, {__index = function(_, color)
     return {
         color = color,
@@ -462,8 +471,26 @@ Global = setmetatable({}, {__index = function(_, k)
 end})
 self = Global
 
+-- The Global XML UI (the global UI table of the Global script).
+MOCK_UI = {attrs = {}, values = {}}
+UI = {
+    loading = false,
+    setXml = function(x) MOCK_UI.xml = x end,
+    getXml = function() return MOCK_UI.xml end,
+    setAttribute = function(id, attr, value)
+        MOCK_UI.attrs[id] = MOCK_UI.attrs[id] or {}
+        MOCK_UI.attrs[id][attr] = value
+    end,
+    getAttribute = function(id, attr) return (MOCK_UI.attrs[id] or {})[attr] end,
+    setValue = function(id, value) MOCK_UI.values[id] = value end,
+    getValue = function(id) return MOCK_UI.values[id] end,
+}
+
 ---------------------------------------------------------------- table setup
 function mock_reset()
+    MOCK_UI = {attrs = {}, values = {}}
+    UI.loading = false
+    MOCK_PLAYERS = {}
     MOCK_OBJECTS = {}
     CHAT = {}
     WAITS = {}
