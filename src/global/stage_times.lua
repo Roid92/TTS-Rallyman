@@ -66,6 +66,7 @@ local COLOR_HEX = {Red = "#DA1A18", Yellow = "#E7E52C", Blue = "#1F87FF",
                    Green = "#31B32B", Orange = "#F4641D", Purple = "#A020F0"}
 local ui_ready = false     -- Global UI is not ready during onLoad: refreshes wait for it
 local opened = {}          -- steam_id -> true: players who have the panel open
+local copy_opened = {}     -- steam_id -> true: players who also have the copy window open
 
 -- Writes the current times into the panel. Called whenever a time display changes.
 function stage_times_refresh()
@@ -86,13 +87,13 @@ function stage_times_refresh()
     UI.setAttribute("stage_times_copy", "text", stage_times_copy_text(player_times))
 end
 
--- Colours where the players who opened the panel sit now. XML visibility only knows colours, so
--- it is recomputed whenever someone changes seat or leaves: the panel follows the player.
-local function visible_colors()
+-- Colours where the players of a set (steam_id -> true) sit now. XML visibility only knows
+-- colours, so it is recomputed whenever someone changes seat or leaves: windows follow the player.
+local function visible_colors(set)
     local colors, seen = {}, {}
     local function add(list)
         for _, p in ipairs(list or {}) do
-            if opened[p.steam_id] and p.color and not seen[p.color] then
+            if set[p.steam_id] and p.color and not seen[p.color] then
                 seen[p.color] = true
                 colors[#colors + 1] = p.color
             end
@@ -103,22 +104,37 @@ local function visible_colors()
     return colors
 end
 
-local function show_panel()
-    if not ui_ready then return end
-    local colors = visible_colors()
+local function show_window(id, set)
+    local colors = visible_colors(set)
     if #colors == 0 then
-        UI.setAttribute("stage_times_panel", "active", false)  -- visibility "" would mean everyone
+        UI.setAttribute(id, "active", false)  -- visibility "" would mean everyone
     else
-        UI.setAttribute("stage_times_panel", "visibility", table.concat(colors, "|"))
-        UI.setAttribute("stage_times_panel", "active", true)
+        UI.setAttribute(id, "visibility", table.concat(colors, "|"))
+        UI.setAttribute(id, "active", true)
     end
 end
 
+local function show_panel()
+    if not ui_ready then return end
+    show_window("stage_times_panel", opened)
+    show_window("stage_times_copy_panel", copy_opened)
+end
+
 -- "Times" button (XML onClick): opens or closes the panel for the clicking player only.
+-- Closing it closes the player's copy window too.
 function stage_times_toggle(player)
     local id = player and player.steam_id
     if id == nil then return end
     opened[id] = not opened[id] or nil
+    if not opened[id] then copy_opened[id] = nil end
+    show_panel()
+end
+
+-- Button at the bottom of the panel (XML onClick): opens or closes the copy window above it.
+function stage_times_copy_toggle(player)
+    local id = player and player.steam_id
+    if id == nil or not opened[id] then return end
+    copy_opened[id] = not copy_opened[id] or nil
     show_panel()
 end
 
@@ -128,12 +144,16 @@ function onPlayerChangeColor()
 end
 
 function onPlayerDisconnect(player)
-    if player and player.steam_id then opened[player.steam_id] = nil end
+    if player and player.steam_id then
+        opened[player.steam_id] = nil
+        copy_opened[player.steam_id] = nil
+    end
     Wait.frames(show_panel, 1)
 end
 
 function stage_times_onload()
     opened = {}
+    copy_opened = {}
     ui_ready = false
     Wait.condition(function()
         ui_ready = true
