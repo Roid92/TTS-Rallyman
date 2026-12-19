@@ -26,9 +26,9 @@
 
 <!-- Times panel: title, ranked rows, and at the bottom the button for the copy window. -->
 <Panel id="stage_times_panel" active="false"
-    rectAlignment="LowerRight" offsetXY="-14 70" width="300" height="280" color="#00000001">
-    <Button class="stage_times_border" width="100" height="93.333" scale="3 3"/>
-    <Button raycastTarget="false" width="99.333" height="92.667" scale="3 3" color="#1A1412EB"></Button>
+    rectAlignment="LowerRight" offsetXY="-14 70" width="360" height="280" color="#00000001">
+    <Button class="stage_times_border" width="120" height="93.333" scale="3 3"/>
+    <Button raycastTarget="false" width="119.333" height="92.667" scale="3 3" color="#1A1412EB"></Button>
     <VerticalLayout childForceExpandHeight="false" spacing="4" padding="16 14 10 56">
         <Text preferredHeight="32" fontSize="22" fontStyle="Bold" color="#F0F0F0" alignment="MiddleLeft">Stage times</Text>
         <Panel preferredHeight="1" color="#FFFFFF1F"/>
@@ -36,44 +36,50 @@
         <HorizontalLayout id="stage_times_row_1" active="false" preferredHeight="26" spacing="6" childForceExpandWidth="false">
             <Text id="stage_times_place_1" class="stage_times_cell" preferredWidth="24" color="#A89F99"/>
             <Text id="stage_times_color_1" class="stage_times_cell" preferredWidth="80" fontStyle="Bold"/>
-            <Text id="stage_times_time_1" class="stage_times_cell" preferredWidth="70" alignment="MiddleRight"/>
-            <Text id="stage_times_gap_1" class="stage_times_cell" preferredWidth="80" color="#A89F99"/>
+            <Text id="stage_times_time_1" class="stage_times_cell" preferredWidth="60" alignment="MiddleRight"/>
+            <Text id="stage_times_gap_1" class="stage_times_cell" preferredWidth="72" color="#A89F99"/>
+            <Text id="stage_times_leader_1" class="stage_times_cell" preferredWidth="72" color="#A89F99"/>
         </HorizontalLayout>
         <HorizontalLayout id="stage_times_row_2" active="false" preferredHeight="26" spacing="6" childForceExpandWidth="false">
             <Text id="stage_times_place_2" class="stage_times_cell" preferredWidth="24" color="#A89F99"/>
             <Text id="stage_times_color_2" class="stage_times_cell" preferredWidth="80" fontStyle="Bold"/>
-            <Text id="stage_times_time_2" class="stage_times_cell" preferredWidth="70" alignment="MiddleRight"/>
-            <Text id="stage_times_gap_2" class="stage_times_cell" preferredWidth="80" color="#A89F99"/>
+            <Text id="stage_times_time_2" class="stage_times_cell" preferredWidth="60" alignment="MiddleRight"/>
+            <Text id="stage_times_gap_2" class="stage_times_cell" preferredWidth="72" color="#A89F99"/>
+            <Text id="stage_times_leader_2" class="stage_times_cell" preferredWidth="72" color="#A89F99"/>
         </HorizontalLayout>
         <HorizontalLayout id="stage_times_row_3" active="false" preferredHeight="26" spacing="6" childForceExpandWidth="false">
             <Text id="stage_times_place_3" class="stage_times_cell" preferredWidth="24" color="#A89F99"/>
             <Text id="stage_times_color_3" class="stage_times_cell" preferredWidth="80" fontStyle="Bold"/>
-            <Text id="stage_times_time_3" class="stage_times_cell" preferredWidth="70" alignment="MiddleRight"/>
-            <Text id="stage_times_gap_3" class="stage_times_cell" preferredWidth="80" color="#A89F99"/>
+            <Text id="stage_times_time_3" class="stage_times_cell" preferredWidth="60" alignment="MiddleRight"/>
+            <Text id="stage_times_gap_3" class="stage_times_cell" preferredWidth="72" color="#A89F99"/>
+            <Text id="stage_times_leader_3" class="stage_times_cell" preferredWidth="72" color="#A89F99"/>
         </HorizontalLayout>
         <HorizontalLayout id="stage_times_row_4" active="false" preferredHeight="26" spacing="6" childForceExpandWidth="false">
             <Text id="stage_times_place_4" class="stage_times_cell" preferredWidth="24" color="#A89F99"/>
             <Text id="stage_times_color_4" class="stage_times_cell" preferredWidth="80" fontStyle="Bold"/>
-            <Text id="stage_times_time_4" class="stage_times_cell" preferredWidth="70" alignment="MiddleRight"/>
-            <Text id="stage_times_gap_4" class="stage_times_cell" preferredWidth="80" color="#A89F99"/>
+            <Text id="stage_times_time_4" class="stage_times_cell" preferredWidth="60" alignment="MiddleRight"/>
+            <Text id="stage_times_gap_4" class="stage_times_cell" preferredWidth="72" color="#A89F99"/>
+            <Text id="stage_times_leader_4" class="stage_times_cell" preferredWidth="72" color="#A89F99"/>
         </HorizontalLayout>
         <HorizontalLayout id="stage_times_row_5" active="false" preferredHeight="26" spacing="6" childForceExpandWidth="false">
             <Text id="stage_times_place_5" class="stage_times_cell" preferredWidth="24" color="#A89F99"/>
             <Text id="stage_times_color_5" class="stage_times_cell" preferredWidth="80" fontStyle="Bold"/>
-            <Text id="stage_times_time_5" class="stage_times_cell" preferredWidth="70" alignment="MiddleRight"/>
-            <Text id="stage_times_gap_5" class="stage_times_cell" preferredWidth="80" color="#A89F99"/>
+            <Text id="stage_times_time_5" class="stage_times_cell" preferredWidth="60" alignment="MiddleRight"/>
+            <Text id="stage_times_gap_5" class="stage_times_cell" preferredWidth="72" color="#A89F99"/>
+            <Text id="stage_times_leader_5" class="stage_times_cell" preferredWidth="72" color="#A89F99"/>
         </HorizontalLayout>
         <HorizontalLayout id="stage_times_row_6" active="false" preferredHeight="26" spacing="6" childForceExpandWidth="false">
             <Text id="stage_times_place_6" class="stage_times_cell" preferredWidth="24" color="#A89F99"/>
             <Text id="stage_times_color_6" class="stage_times_cell" preferredWidth="80" fontStyle="Bold"/>
-            <Text id="stage_times_time_6" class="stage_times_cell" preferredWidth="70" alignment="MiddleRight"/>
-            <Text id="stage_times_gap_6" class="stage_times_cell" preferredWidth="80" color="#A89F99"/>
+            <Text id="stage_times_time_6" class="stage_times_cell" preferredWidth="60" alignment="MiddleRight"/>
+            <Text id="stage_times_gap_6" class="stage_times_cell" preferredWidth="72" color="#A89F99"/>
+            <Text id="stage_times_leader_6" class="stage_times_cell" preferredWidth="72" color="#A89F99"/>
         </HorizontalLayout>
 
     </VerticalLayout>
-    <Panel rectAlignment="LowerCenter" offsetXY="0 12" width="272" height="34" color="#00000000">
-        <Button class="stage_times_border" width="90.667" height="11.333" scale="3 3"/>
-        <Button id="stage_times_copy_button" onClick="stage_times_copy_toggle" width="90" height="10.667" scale="3 3"
+    <Panel rectAlignment="LowerCenter" offsetXY="0 12" width="332" height="34" color="#00000000">
+        <Button class="stage_times_border" width="110.667" height="11.333" scale="3 3"/>
+        <Button id="stage_times_copy_button" onClick="stage_times_copy_toggle" width="110" height="10.667" scale="3 3"
             colors="#1A1412E0|#2E2420EB|#43301EF0|#1A1412E0"></Button>
         <Text raycastTarget="false" fontSize="16" color="#F0F0F0" alignment="MiddleCenter">Copy for Google Sheets</Text>
     </Panel>
@@ -81,9 +87,9 @@
 
 <!-- Copy window: opens above the Times panel. Six lines Red to Purple, H:MM:SS. -->
 <Panel id="stage_times_copy_panel" active="false"
-    rectAlignment="LowerRight" offsetXY="-14 358" width="300" height="200" color="#00000001">
-    <Button class="stage_times_border" width="100" height="66.667" scale="3 3"/>
-    <Button raycastTarget="false" width="99.333" height="66" scale="3 3" color="#1A1412EB"></Button>
+    rectAlignment="LowerRight" offsetXY="-14 358" width="360" height="200" color="#00000001">
+    <Button class="stage_times_border" width="120" height="66.667" scale="3 3"/>
+    <Button raycastTarget="false" width="119.333" height="66" scale="3 3" color="#1A1412EB"></Button>
     <VerticalLayout childForceExpandHeight="false" spacing="4" padding="14 14 12 12">
         <Text preferredHeight="22" fontSize="14" color="#A89F99" alignment="LowerLeft">Red to Purple: click, Ctrl+A, Ctrl+C</Text>
         <InputField id="stage_times_copy" readOnly="true" lineType="MultiLineNewline"

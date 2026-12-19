@@ -23,7 +23,8 @@ local function seconds_of(times, color)
 end
 
 -- Colours with a time, best first; ties keep the fixed colour order.
--- Each row: {color =, label =, gap = "(+0:14)" or nil for the first row}.
+-- Each row: {color =, label =, gap = "(+0:14)" to the row above, leader = "[+0:31]" to the
+-- first row; gap and leader are nil for the first row}.
 function stage_times_ranking(times)
     local rows = {}
     for i, color in ipairs(STAGE_TIMES_COLORS) do
@@ -37,7 +38,10 @@ function stage_times_ranking(times)
         return a.order < b.order
     end)
     for i, row in ipairs(rows) do
-        if i > 1 then row.gap = "(+" .. time_label(row.seconds - rows[i - 1].seconds) .. ")" end
+        if i > 1 then
+            row.gap = "(+" .. time_label(row.seconds - rows[i - 1].seconds) .. ")"
+            row.leader = "[+" .. time_label(row.seconds - rows[1].seconds) .. "]"
+        end
     end
     return rows
 end
@@ -81,6 +85,7 @@ function stage_times_refresh()
             UI.setAttribute("stage_times_color_" .. i, "color", COLOR_HEX[row.color])
             UI.setValue("stage_times_time_" .. i, row.label)
             UI.setValue("stage_times_gap_" .. i, row.gap or "")
+            UI.setValue("stage_times_leader_" .. i, row.leader or "")
         end
     end
     -- InputField shows its "text" attribute (UI.setValue leaves it empty in TTS)
