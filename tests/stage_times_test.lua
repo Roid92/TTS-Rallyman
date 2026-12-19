@@ -93,7 +93,7 @@ test("panel_follows_displays", function()
     eq(UI.getValue("stage_times_gap_1"), "")
     eq(row_active(1), "true")
     eq(row_active(2), "false")
-    eq(UI.getValue("stage_times_copy"), "0:00:29\n\n\n\n\n")
+    eq(UI.getAttribute("stage_times_copy", "text"), "0:00:29\n\n\n\n\n")
 
     player_time_set("Blue", 151, 0)   -- the Auto time path
     eq(UI.getValue("stage_times_color_1"), "Red")
@@ -105,7 +105,7 @@ test("panel_follows_displays", function()
     box_update_time_Red(T.surface, "Green", true)  -- right click clears
     eq(UI.getValue("stage_times_color_1"), "Blue")
     eq(row_active(2), "false")
-    eq(UI.getValue("stage_times_copy"), "\n\n0:02:31\n\n\n")
+    eq(UI.getAttribute("stage_times_copy", "text"), "\n\n0:02:31\n\n\n")
 end)
 
 test("panel_filled_after_load", function()
@@ -113,7 +113,7 @@ test("panel_filled_after_load", function()
     eq(UI.getValue("stage_times_color_1"), "Blue")
     eq(UI.getValue("stage_times_time_1"), "2:31")
     eq(row_active(1), "true")
-    eq(UI.getValue("stage_times_copy"), "\n\n0:02:31\n\n\n")
+    eq(UI.getAttribute("stage_times_copy", "text"), "\n\n0:02:31\n\n\n")
 end)
 
 test("panel_closed_after_load", function()
@@ -132,7 +132,7 @@ test("refresh_waits_for_ui_loading", function()
     UI.loading = false
     run_waits(0.1)
     eq(UI.getValue("stage_times_color_1"), "Blue")
-    eq(UI.getValue("stage_times_copy"), "\n\n0:02:31\n\n\n")
+    eq(UI.getAttribute("stage_times_copy", "text"), "\n\n0:02:31\n\n\n")
 end)
 
 local function sit(steam_id, color)

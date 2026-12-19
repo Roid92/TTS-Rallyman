@@ -82,7 +82,8 @@ function stage_times_refresh()
             UI.setValue("stage_times_gap_" .. i, row.gap or "")
         end
     end
-    UI.setValue("stage_times_copy", stage_times_copy_text(player_times))
+    -- InputField shows its "text" attribute (UI.setValue leaves it empty in TTS)
+    UI.setAttribute("stage_times_copy", "text", stage_times_copy_text(player_times))
 end
 
 -- Colours where the players who opened the panel sit now. XML visibility only knows colours, so
