@@ -1,63 +1,76 @@
 <!-- Xml UI. See documentation: https://api.tabletopsimulator.com/ui/introUI/ -->
 
 <!-- Stage times (src/global/stage_times.lua): the "Times" button (bottom right, left of the TTS
-     Notes button; the panel opens above it) opens or closes the panel for the
-     clicking player only. Rows and the copy field are filled by stage_times_refresh(). -->
+     Notes button; the panel opens above it) opens or closes the panel for the clicking player only.
+     Rows and the copy field are filled by stage_times_refresh().
+
+     Look: copies the TTS 2.0 Glass theme (dark translucent fill, thin light border, orange accent).
+     XML UI cannot read the player's theme or blur what is behind, so the fill is a bit denser.
+     Rounded corners: TTS XML Buttons have rounded corners of a fixed size, so the shapes are
+     Buttons drawn 3 times smaller and scaled up (like the switches of the Settings panel).
+     A border is a slightly larger Button behind the fill. Text sits in separate Texts on top,
+     so it is not scaled (scaled text gets blurry). -->
 <Defaults>
-    <Text class="stage_times_cell" fontSize="18" color="#FFFFFF" alignment="MiddleLeft"/>
+    <Text class="stage_times_cell" fontSize="18" color="#F0F0F0" alignment="MiddleLeft"/>
+    <Button class="stage_times_border" raycastTarget="false" color="#FFFFFF2E"/>
 </Defaults>
 
-<Button id="stage_times_button" onClick="stage_times_toggle"
-    rectAlignment="LowerRight" offsetXY="-80 14" width="90" height="46"
-    fontSize="18" fontStyle="Bold" color="#2b2b2bE6" textColor="#FFFFFF"
-    tooltip="Stage times of all players" tooltipPosition="Above">Times</Button>
+<Panel rectAlignment="LowerRight" offsetXY="-80 14" width="90" height="46" color="#00000000">
+    <Button class="stage_times_border" width="30" height="15.333" scale="3 3"/>
+    <Button id="stage_times_button" onClick="stage_times_toggle" width="29.333" height="14.667" scale="3 3"
+        colors="#1A1412E0|#2E2420EB|#43301EF0|#1A1412E0"
+        tooltip="Stage times of all players" tooltipPosition="Above"></Button>
+    <Text raycastTarget="false" fontSize="18" fontStyle="Bold" color="#F0F0F0" alignment="MiddleCenter">Times</Text>
+</Panel>
 
 <Panel id="stage_times_panel" active="false"
-    rectAlignment="LowerRight" offsetXY="-14 70" width="300" height="420"
-    color="#1e1e1eF0" padding="12 12 10 10">
-    <VerticalLayout childForceExpandHeight="false" spacing="4">
-        <Text preferredHeight="30" fontSize="22" fontStyle="Bold" color="#FFFFFF" alignment="MiddleCenter">Stage times</Text>
+    rectAlignment="LowerRight" offsetXY="-14 70" width="300" height="430" color="#00000001">
+    <Button class="stage_times_border" width="100" height="143.333" scale="3 3"/>
+    <Button raycastTarget="false" width="99.333" height="142.667" scale="3 3" color="#1A1412EB"></Button>
+    <VerticalLayout childForceExpandHeight="false" spacing="4" padding="16 14 10 14">
+        <Text preferredHeight="32" fontSize="22" fontStyle="Bold" color="#F0F0F0" alignment="MiddleLeft">Stage times</Text>
+        <Panel preferredHeight="1" color="#FFFFFF1F"/>
 
         <HorizontalLayout id="stage_times_row_1" active="false" preferredHeight="26" spacing="6" childForceExpandWidth="false">
-            <Text id="stage_times_place_1" class="stage_times_cell" preferredWidth="24"/>
+            <Text id="stage_times_place_1" class="stage_times_cell" preferredWidth="24" color="#A89F99"/>
             <Text id="stage_times_color_1" class="stage_times_cell" preferredWidth="80" fontStyle="Bold"/>
             <Text id="stage_times_time_1" class="stage_times_cell" preferredWidth="70" alignment="MiddleRight"/>
-            <Text id="stage_times_gap_1" class="stage_times_cell" preferredWidth="80" color="#BBBBBB"/>
+            <Text id="stage_times_gap_1" class="stage_times_cell" preferredWidth="80" color="#A89F99"/>
         </HorizontalLayout>
         <HorizontalLayout id="stage_times_row_2" active="false" preferredHeight="26" spacing="6" childForceExpandWidth="false">
-            <Text id="stage_times_place_2" class="stage_times_cell" preferredWidth="24"/>
+            <Text id="stage_times_place_2" class="stage_times_cell" preferredWidth="24" color="#A89F99"/>
             <Text id="stage_times_color_2" class="stage_times_cell" preferredWidth="80" fontStyle="Bold"/>
             <Text id="stage_times_time_2" class="stage_times_cell" preferredWidth="70" alignment="MiddleRight"/>
-            <Text id="stage_times_gap_2" class="stage_times_cell" preferredWidth="80" color="#BBBBBB"/>
+            <Text id="stage_times_gap_2" class="stage_times_cell" preferredWidth="80" color="#A89F99"/>
         </HorizontalLayout>
         <HorizontalLayout id="stage_times_row_3" active="false" preferredHeight="26" spacing="6" childForceExpandWidth="false">
-            <Text id="stage_times_place_3" class="stage_times_cell" preferredWidth="24"/>
+            <Text id="stage_times_place_3" class="stage_times_cell" preferredWidth="24" color="#A89F99"/>
             <Text id="stage_times_color_3" class="stage_times_cell" preferredWidth="80" fontStyle="Bold"/>
             <Text id="stage_times_time_3" class="stage_times_cell" preferredWidth="70" alignment="MiddleRight"/>
-            <Text id="stage_times_gap_3" class="stage_times_cell" preferredWidth="80" color="#BBBBBB"/>
+            <Text id="stage_times_gap_3" class="stage_times_cell" preferredWidth="80" color="#A89F99"/>
         </HorizontalLayout>
         <HorizontalLayout id="stage_times_row_4" active="false" preferredHeight="26" spacing="6" childForceExpandWidth="false">
-            <Text id="stage_times_place_4" class="stage_times_cell" preferredWidth="24"/>
+            <Text id="stage_times_place_4" class="stage_times_cell" preferredWidth="24" color="#A89F99"/>
             <Text id="stage_times_color_4" class="stage_times_cell" preferredWidth="80" fontStyle="Bold"/>
             <Text id="stage_times_time_4" class="stage_times_cell" preferredWidth="70" alignment="MiddleRight"/>
-            <Text id="stage_times_gap_4" class="stage_times_cell" preferredWidth="80" color="#BBBBBB"/>
+            <Text id="stage_times_gap_4" class="stage_times_cell" preferredWidth="80" color="#A89F99"/>
         </HorizontalLayout>
         <HorizontalLayout id="stage_times_row_5" active="false" preferredHeight="26" spacing="6" childForceExpandWidth="false">
-            <Text id="stage_times_place_5" class="stage_times_cell" preferredWidth="24"/>
+            <Text id="stage_times_place_5" class="stage_times_cell" preferredWidth="24" color="#A89F99"/>
             <Text id="stage_times_color_5" class="stage_times_cell" preferredWidth="80" fontStyle="Bold"/>
             <Text id="stage_times_time_5" class="stage_times_cell" preferredWidth="70" alignment="MiddleRight"/>
-            <Text id="stage_times_gap_5" class="stage_times_cell" preferredWidth="80" color="#BBBBBB"/>
+            <Text id="stage_times_gap_5" class="stage_times_cell" preferredWidth="80" color="#A89F99"/>
         </HorizontalLayout>
         <HorizontalLayout id="stage_times_row_6" active="false" preferredHeight="26" spacing="6" childForceExpandWidth="false">
-            <Text id="stage_times_place_6" class="stage_times_cell" preferredWidth="24"/>
+            <Text id="stage_times_place_6" class="stage_times_cell" preferredWidth="24" color="#A89F99"/>
             <Text id="stage_times_color_6" class="stage_times_cell" preferredWidth="80" fontStyle="Bold"/>
             <Text id="stage_times_time_6" class="stage_times_cell" preferredWidth="70" alignment="MiddleRight"/>
-            <Text id="stage_times_gap_6" class="stage_times_cell" preferredWidth="80" color="#BBBBBB"/>
+            <Text id="stage_times_gap_6" class="stage_times_cell" preferredWidth="80" color="#A89F99"/>
         </HorizontalLayout>
 
-        <Text preferredHeight="22" fontSize="14" color="#BBBBBB" alignment="LowerLeft">Red to Purple: click, Ctrl+A, Ctrl+C</Text>
+        <Text preferredHeight="22" fontSize="14" color="#A89F99" alignment="LowerLeft">Red to Purple: click, Ctrl+A, Ctrl+C</Text>
         <InputField id="stage_times_copy" readOnly="true" lineType="MultiLineNewline"
-            preferredHeight="150" fontSize="18" colors="#FFFFFF|#FFFFFF|#FFFFFF|#FFFFFF"
-            textColor="#000000" placeholder=" "></InputField>
+            preferredHeight="150" fontSize="18" textColor="#F0F0F0" selectionColor="#C86F1E99"
+            colors="#00000059|#00000073|#00000073|#00000059" placeholder=" "></InputField>
     </VerticalLayout>
 </Panel>
