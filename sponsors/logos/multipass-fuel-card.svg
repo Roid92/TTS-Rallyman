@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<rect x="14" y="34" width="172" height="112" rx="14" fill="#121212"/>
+<rect x="34" y="62" width="40" height="32" rx="6" fill="#d9b44a"/>
+<path d="M44,62 V94 M54,62 V94 M64,62 V94 M34,78 H74" stroke="#121212" stroke-width="2.5"/>
+<rect x="14" y="114" width="172" height="12" fill="#e0218a"/>
+<path d="M150,56 Q166,76 166,88 A16,16 0 0 1 134,88 Q134,76 150,56 Z" fill="#ffffff"/>
+<text x="204" y="102" font-size="52" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="264" lengthAdjust="spacingAndGlyphs" fill="#121212" >MULTIPASS</text>
+<text x="204" y="146" font-size="30" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#e0218a" >FUEL CARD</text>
+</svg>

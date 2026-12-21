@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<path d="M20,70 H140 M20,110 H120 M20,70 Q2,90 20,110 M140,70 Q156,90 140,110 M120,110 V70" fill="none" stroke="#d4a017" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M140,70 L176,46 V134 L140,110" fill="#d4a017"/>
+<path d="M60,70 V150" stroke="#1b1b1b" stroke-width="8" stroke-linecap="round"/>
+<circle cx="48" cy="152" r="14" fill="#1b1b1b"/>
+<text x="192" y="72.1" font-size="32" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="150" lengthAdjust="spacingAndGlyphs" fill="#d4a017" >RIKER’S</text>
+<text x="192" y="121.1" font-size="50" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#1b1b1b" >TROMBONE</text>
+<text x="192" y="152.9" font-size="28" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#d4a017" >JAZZ CLUB</text>
+</svg>

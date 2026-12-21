@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<rect x="96" y="40" width="22" height="34" rx="3" fill="#20b2aa"/>
+<rect x="40" y="70" width="110" height="22" rx="4" fill="#0b3954"/>
+<circle cx="54" cy="81" r="4" fill="#ffffff"/>
+<circle cx="68" cy="81" r="4" fill="#ffffff"/>
+<circle cx="82" cy="81" r="4" fill="#ffffff"/>
+<circle cx="96" cy="81" r="4" fill="#ffffff"/>
+<circle cx="110" cy="81" r="4" fill="#ffffff"/>
+<circle cx="124" cy="81" r="4" fill="#ffffff"/>
+<circle cx="138" cy="81" r="4" fill="#ffffff"/>
+<path d="M12,96 H170 L150,134 H32 Z" fill="#0b3954"/>
+<circle cx="46" cy="114" r="5" fill="#ffffff"/>
+<circle cx="64" cy="114" r="5" fill="#ffffff"/>
+<circle cx="82" cy="114" r="5" fill="#ffffff"/>
+<circle cx="100" cy="114" r="5" fill="#ffffff"/>
+<circle cx="118" cy="114" r="5" fill="#ffffff"/>
+<circle cx="136" cy="114" r="5" fill="#ffffff"/>
+<path d="M8,152 Q24,140 40,152 T72,152 T104,152 T136,152 T168,152" fill="none" stroke="#20b2aa" stroke-width="7" stroke-linecap="round"/>
+<text x="192" y="98.1" font-size="40" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#0b3954" >PARADISE LINER</text>
+<text x="192" y="133.1" font-size="32" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="180" lengthAdjust="spacingAndGlyphs" fill="#20b2aa" >CRUISES</text>
+</svg>

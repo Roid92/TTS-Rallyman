@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<path d="M120,56 L140,22 H174 L164,56 Z" fill="#e76f51"/>
+<rect x="132" y="56" width="14" height="18" fill="#e76f51"/>
+<rect x="14" y="70" width="152" height="90" rx="10" fill="#222222"/>
+<rect x="14" y="88" width="152" height="10" fill="#e76f51"/>
+<circle cx="84" cy="120" r="32" fill="#ffffff"/>
+<circle cx="84" cy="120" r="20" fill="#222222"/>
+<circle cx="76" cy="112" r="6" fill="#ffffff"/>
+<rect x="30" y="76" width="22" height="8" rx="2" fill="#ffffff"/>
+<text x="192" y="108.3" font-size="64" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="170" lengthAdjust="spacingAndGlyphs" fill="#222222" >SALA</text>
+<text x="192" y="141.7" font-size="30" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#e76f51" >PHOTO STUDIO</text>
+</svg>

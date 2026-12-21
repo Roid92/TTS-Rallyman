@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<rect x="152" y="80" width="14" height="40" rx="4" fill="#0b090a"/>
+<rect x="14" y="56" width="140" height="88" rx="14" fill="#0b090a"/>
+<path d="M92,64 L62,106 H84 L74,136 L110,90 H88 L100,64 Z" fill="#f4c430"/>
+<path d="M120,100 H140 M130,90 V110" stroke="#ffffff" stroke-width="5"/>
+<path d="M28,100 H44" stroke="#ffffff" stroke-width="5"/>
+<text x="192" y="105.9" font-size="62" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#0b090a" font-style="italic">ENGAGE</text>
+<text x="192" y="142.4" font-size="34" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="180" lengthAdjust="spacingAndGlyphs" fill="#f4c430" >ENERGY</text>
+</svg>

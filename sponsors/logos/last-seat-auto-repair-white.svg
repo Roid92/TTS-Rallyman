@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<path d="M44,40 Q40,30 52,28 L78,30 Q88,32 86,44 L80,108 L120,108 Q134,108 134,122 L132,140 Q130,152 116,152 L56,152 Q44,152 44,140 Z" fill="white"/>
+<rect x="96" y="44" width="16" height="104" rx="6" transform="rotate(40 104 96)" fill="white"/>
+<circle cx="138" cy="56" r="20" fill="white"/>
+<rect x="132" y="30" width="14" height="24" transform="rotate(40 139 56)" fill="black"/>
+<text x="192" y="102.8" font-size="52" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="white" >LAST SEAT</text>
+<text x="192" y="137.8" font-size="32" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="230" lengthAdjust="spacingAndGlyphs" fill="white" >AUTO REPAIR</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m)"/>
+</svg>

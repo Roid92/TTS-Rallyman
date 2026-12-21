@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<rect x="22" y="26" width="136" height="148" rx="14" fill="#2f3e46"/>
+<rect x="34" y="38" width="112" height="124" rx="8" fill="none" stroke="#74c0fc" stroke-width="4"/>
+<path d="M90,100 L90,54" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+<path d="M90,100 L130,77" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+<path d="M90,100 L130,123" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+<path d="M90,100 L90,146" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+<path d="M90,100 L50,123" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+<path d="M90,100 L50,77" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+<path d="M100,70 L90,60 L80,70" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M121,94 L125,80 L111,76" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M111,124 L125,120 L121,106" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M80,130 L90,140 L100,130" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M59,106 L55,120 L69,124" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<path d="M69,76 L55,80 L59,94" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<text x="192" y="98.1" font-size="42" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#2f3e46" >CARBON FREEZE</text>
+<text x="192" y="134.6" font-size="34" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#74c0fc" >COOLANT</text>
+</svg>

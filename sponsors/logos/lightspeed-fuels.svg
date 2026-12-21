@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<path d="M120,100 L172,100" stroke="#00b4d8" stroke-width="7" stroke-linecap="round"/>
+<path d="M116,115 L161,141" stroke="#00b4d8" stroke-width="7" stroke-linecap="round"/>
+<path d="M105,126 L131,171" stroke="#00b4d8" stroke-width="7" stroke-linecap="round"/>
+<path d="M90,130 L90,182" stroke="#00b4d8" stroke-width="7" stroke-linecap="round"/>
+<path d="M75,126 L49,171" stroke="#00b4d8" stroke-width="7" stroke-linecap="round"/>
+<path d="M64,115 L19,141" stroke="#00b4d8" stroke-width="7" stroke-linecap="round"/>
+<path d="M60,100 L8,100" stroke="#00b4d8" stroke-width="7" stroke-linecap="round"/>
+<path d="M64,85 L19,59" stroke="#00b4d8" stroke-width="7" stroke-linecap="round"/>
+<path d="M75,74 L49,29" stroke="#00b4d8" stroke-width="7" stroke-linecap="round"/>
+<path d="M90,70 L90,18" stroke="#00b4d8" stroke-width="7" stroke-linecap="round"/>
+<path d="M105,74 L131,29" stroke="#00b4d8" stroke-width="7" stroke-linecap="round"/>
+<path d="M116,85 L161,59" stroke="#00b4d8" stroke-width="7" stroke-linecap="round"/>
+<circle cx="90" cy="100" r="30" fill="#0d1b2a"/>
+<path d="M90,80 Q104,98 104,106 A14,14 0 0 1 76,106 Q76,98 90,80 Z" fill="#ffffff"/>
+<text x="192" y="101.2" font-size="50" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#0d1b2a" font-style="italic">LIGHTSPEED</text>
+<text x="192" y="137.8" font-size="34" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="140" lengthAdjust="spacingAndGlyphs" fill="#00b4d8" font-style="italic">FUELS</text>
+</svg>

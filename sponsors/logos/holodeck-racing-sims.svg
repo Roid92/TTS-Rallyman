@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<rect x="14" y="20" width="160" height="160" rx="10" fill="#000000"/>
+<path d="M46,20 V180" stroke="#ffd60a" stroke-width="3"/>
+<path d="M78,20 V180" stroke="#ffd60a" stroke-width="3"/>
+<path d="M110,20 V180" stroke="#ffd60a" stroke-width="3"/>
+<path d="M142,20 V180" stroke="#ffd60a" stroke-width="3"/>
+<path d="M14,52 H174" stroke="#ffd60a" stroke-width="3"/>
+<path d="M14,84 H174" stroke="#ffd60a" stroke-width="3"/>
+<path d="M14,116 H174" stroke="#ffd60a" stroke-width="3"/>
+<path d="M14,148 H174" stroke="#ffd60a" stroke-width="3"/>
+<circle cx="94" cy="100" r="44" fill="none" stroke="#ffffff" stroke-width="14"/>
+<path d="M50,104 H138 M94,104 V144" stroke="#ffffff" stroke-width="14"/>
+<circle cx="94" cy="104" r="14" fill="#ffffff"/>
+<text x="192" y="103.6" font-size="54" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#000000" >HOLODECK</text>
+<text x="192" y="138.5" font-size="32" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="230" lengthAdjust="spacingAndGlyphs" fill="#ffd60a" >RACING SIMS</text>
+</svg>

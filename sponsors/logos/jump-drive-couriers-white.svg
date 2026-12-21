@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<path d="M22,150 Q40,40 130,58" fill="none" stroke="white" stroke-width="8" stroke-dasharray="14 10" stroke-linecap="round"/>
+<polygon points="122,44 150,60 120,76" fill="white"/>
+<polygon points="60,108 100,90 140,108 100,126" fill="white"/>
+<polygon points="60,108 100,126 100,170 60,152" fill="white"/>
+<polygon points="140,108 100,126 100,170 140,152" fill="white"/>
+<path d="M100,126 V170 M60,108 L100,126 L140,108" stroke="black" stroke-width="3" fill="none"/>
+<path d="M80,99 L120,117" stroke="black" stroke-width="6"/>
+<text x="192" y="102.8" font-size="52" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="white" >JUMP DRIVE</text>
+<text x="192" y="137.8" font-size="32" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="200" lengthAdjust="spacingAndGlyphs" fill="white" >COURIERS</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m)"/>
+</svg>

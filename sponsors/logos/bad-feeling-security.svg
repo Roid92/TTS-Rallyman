@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<path d="M56,88 V64 Q56,28 90,28 Q124,28 124,64 V88" fill="none" stroke="#212529" stroke-width="14"/>
+<rect x="34" y="84" width="112" height="90" rx="14" fill="#212529"/>
+<rect x="82" y="102" width="16" height="40" rx="6" fill="#e63946"/>
+<circle cx="90" cy="156" r="8" fill="#e63946"/>
+<text x="192" y="100.5" font-size="48" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#212529" >BAD FEELING</text>
+<text x="192" y="137.0" font-size="34" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#e63946" >SECURITY</text>
+</svg>

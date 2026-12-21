@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<path d="M128,52 Q146,38 160,52" fill="none" stroke="#00a5cf" stroke-width="6" stroke-linecap="round"/>
+<path d="M122,38 Q148,16 172,38" fill="none" stroke="#00a5cf" stroke-width="6" stroke-linecap="round"/>
+<rect x="44" y="58" width="38" height="18" rx="4" fill="#1a1a1a"/>
+<rect x="20" y="70" width="128" height="82" rx="14" fill="#1a1a1a"/>
+<circle cx="84" cy="111" r="30" fill="#ffffff"/>
+<circle cx="84" cy="111" r="17" fill="#00a5cf"/>
+<circle cx="84" cy="111" r="7" fill="#1a1a1a"/>
+<text x="192" y="100.5" font-size="46" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#1a1a1a" >REMOTE VIEW</text>
+<text x="192" y="135.4" font-size="32" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#00a5cf" >CAMERAS</text>
+</svg>

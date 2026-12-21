@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<circle cx="88" cy="100" r="72" fill="white"/>
+<path d="M104,36 L60,110 L88,110 L74,166 L122,86 L94,86 L112,36 Z" fill="black"/>
+<text x="178" y="98" font-size="48" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="290" lengthAdjust="spacingAndGlyphs" fill="white" font-style="italic">SUPERGREEN</text>
+<rect x="178" y="110" width="290" height="9" fill="white"/>
+<text x="178" y="152" font-size="30" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="160" lengthAdjust="spacingAndGlyphs" fill="white" font-style="italic">ENERGY</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m)"/>
+</svg>

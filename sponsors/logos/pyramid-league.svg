@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<polygon points="90,40 170,176 10,176" fill="#1a1a2e"/>
+<path d="M60,92 H120 M41,124 H139 M22,156 H158" stroke="#ffffff" stroke-width="6"/>
+<circle cx="90" cy="38" r="20" fill="#e94560"/>
+<path d="M74,30 Q90,42 106,30" fill="none" stroke="#ffffff" stroke-width="4"/>
+<text x="192" y="102.8" font-size="56" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#1a1a2e" >PYRAMID</text>
+<text x="192" y="140.9" font-size="36" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="170" lengthAdjust="spacingAndGlyphs" fill="#e94560" >LEAGUE</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<path d="M90,18 L162,44 Q162,132 90,182 Q18,132 18,44 Z" fill="white"/>
+<rect x="56" y="94" width="68" height="10" fill="black"/>
+<circle cx="56" cy="99" r="20" fill="black"/>
+<circle cx="124" cy="99" r="20" fill="black"/>
+<circle cx="56" cy="99" r="7" fill="white"/>
+<circle cx="124" cy="99" r="7" fill="white"/>
+<text x="192" y="104.4" font-size="54" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="white" >SAFEAXLE</text>
+<text x="192" y="137.8" font-size="30" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="210" lengthAdjust="spacingAndGlyphs" fill="white" >INSURANCE</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m)"/>
+</svg>

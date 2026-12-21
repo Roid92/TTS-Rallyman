@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<path d="M62,70 Q30,80 26,120" fill="none" stroke="white" stroke-width="10" stroke-linecap="round"/>
+<path d="M70,64 Q40,56 30,30" fill="none" stroke="white" stroke-width="10" stroke-linecap="round"/>
+<path d="M84,56 Q80,30 98,18" fill="none" stroke="white" stroke-width="10" stroke-linecap="round"/>
+<ellipse cx="82" cy="92" rx="34" ry="42" fill="white"/>
+<path d="M70,134 Q82,150 94,134 L104,176 H60 Z" fill="white"/>
+<ellipse cx="72" cy="92" rx="5" ry="8" fill="black"/>
+<ellipse cx="94" cy="92" rx="5" ry="8" fill="black"/>
+<circle cx="146" cy="128" r="11" fill="white"/>
+<path d="M155,128 V68 L176,76" fill="none" stroke="white" stroke-width="6"/>
+<text x="192" y="102.0" font-size="54" font-family="Georgia,'Times New Roman',serif" font-weight="700" textLength="276" lengthAdjust="spacingAndGlyphs" fill="white" font-style="italic">Blue Diva</text>
+<text x="192" y="140.1" font-size="36" font-family="Georgia,'Times New Roman',serif" font-weight="700" textLength="170" lengthAdjust="spacingAndGlyphs" fill="white" >OPERA</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m)"/>
+</svg>

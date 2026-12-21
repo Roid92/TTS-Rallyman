@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<path d="M44,40 Q40,30 52,28 L78,30 Q88,32 86,44 L80,108 L120,108 Q134,108 134,122 L132,140 Q130,152 116,152 L56,152 Q44,152 44,140 Z" fill="#e9a23b"/>
+<rect x="96" y="44" width="16" height="104" rx="6" transform="rotate(40 104 96)" fill="#262626"/>
+<circle cx="138" cy="56" r="20" fill="#262626"/>
+<rect x="132" y="30" width="14" height="24" transform="rotate(40 139 56)" fill="#ffffff"/>
+<text x="192" y="102.8" font-size="52" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#262626" >LAST SEAT</text>
+<text x="192" y="137.8" font-size="32" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="230" lengthAdjust="spacingAndGlyphs" fill="#e9a23b" >AUTO REPAIR</text>
+</svg>

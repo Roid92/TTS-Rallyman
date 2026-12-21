@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<path d="M44,40 L56,28 L68,40 L80,28 L92,40 L104,28 L116,40 L128,28 L136,40 V160 L124,172 L112,160 L100,172 L88,160 L76,172 L64,160 L52,172 L44,160 Z" fill="#ffb703"/>
+<circle cx="90" cy="100" r="30" fill="#ffffff"/>
+<polygon points="90.0,78.0 94.2,95.8 112.0,100.0 94.2,104.2 90.0,122.0 85.8,104.2 68.0,100.0 85.8,95.8" fill="#023047"/>
+<polygon points="22.0,48.0 24.1,57.9 34.0,60.0 24.1,62.1 22.0,72.0 19.9,62.1 10.0,60.0 19.9,57.9" fill="#023047"/>
+<polygon points="160.0,40.0 161.8,48.2 170.0,50.0 161.8,51.8 160.0,60.0 158.2,51.8 150.0,50.0 158.2,48.2" fill="#023047"/>
+<polygon points="164.0,116.0 166.5,127.5 178.0,130.0 166.5,132.5 164.0,144.0 161.5,132.5 150.0,130.0 161.5,127.5" fill="#023047"/>
+<polygon points="18.0,131.0 19.6,138.4 27.0,140.0 19.6,141.6 18.0,149.0 16.4,141.6 9.0,140.0 16.4,138.4" fill="#023047"/>
+<text x="192" y="100.5" font-size="50" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#023047" >REPLICATOR</text>
+<text x="192" y="138.5" font-size="36" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="170" lengthAdjust="spacingAndGlyphs" fill="#ffb703" >SNACKS</text>
+</svg>

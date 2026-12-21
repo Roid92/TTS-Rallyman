@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<rect x="6" y="14" width="468" height="172" rx="10" fill="none"/>
+<path d="M68,170 Q80,118 62,74 L72,72 Q92,118 82,170 Z" fill="white"/>
+<path d="M67,70 Q42,38 10,60 Q38,70 66,80 Z" fill="white"/>
+<path d="M67,70 Q94,38 124,56 Q98,68 68,80 Z" fill="white"/>
+<path d="M67,70 Q50,30 26,24 Q46,52 68,76 Z" fill="white"/>
+<path d="M67,70 Q86,28 112,26 Q90,54 66,76 Z" fill="white"/>
+<text x="124" y="92" font-size="48" font-family="Georgia,'Times New Roman',serif" font-weight="700" textLength="334" lengthAdjust="spacingAndGlyphs" fill="white" >Island Daily</text>
+<rect x="124" y="106" width="334" height="3" fill="white"/>
+<rect x="124" y="113" width="334" height="1.5" fill="white"/>
+<text x="124" y="158" font-size="40" font-family="Georgia,'Times New Roman',serif" font-weight="700" textLength="210" lengthAdjust="spacingAndGlyphs" fill="white" >PRESS</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m)"/>
+</svg>

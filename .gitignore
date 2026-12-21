@@ -1,3 +1,4 @@
 custom_files/
 tests/node_modules/
 .pnpm-store/
+__pycache__/

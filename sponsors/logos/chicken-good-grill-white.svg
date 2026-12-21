@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<path d="M30,168 Q40,140 54,152 Q50,128 70,118 Q66,140 82,146 Q86,128 104,124 Q96,146 110,156 Q122,146 132,154 Q124,168 30,168 Z" fill="white"/>
+<ellipse cx="78" cy="72" rx="46" ry="36" transform="rotate(-35 78 72)" fill="white"/>
+<path d="M104,94 L138,128" stroke="white" stroke-width="12" stroke-linecap="round"/>
+<circle cx="140" cy="122" r="9" fill="white"/>
+<circle cx="132" cy="134" r="9" fill="white"/>
+<path d="M56,58 Q66,42 84,40" fill="none" stroke="black" stroke-width="7" stroke-linecap="round"/>
+<text x="192" y="98.9" font-size="46" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="white" >CHICKEN GOOD</text>
+<text x="192" y="137.0" font-size="36" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="130" lengthAdjust="spacingAndGlyphs" fill="white" >GRILL</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m)"/>
+</svg>

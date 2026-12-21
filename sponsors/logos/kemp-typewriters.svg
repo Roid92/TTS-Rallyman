@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<rect x="54" y="24" width="72" height="56" fill="#f5f0e6" stroke="#1f1f1f" stroke-width="5"/>
+<path d="M66,42 H112 M66,54 H104 M66,66 H110" stroke="#c8102e" stroke-width="4"/>
+<rect x="30" y="74" width="120" height="16" rx="6" fill="#1f1f1f"/>
+<path d="M24,170 L40,94 H140 L156,170 Z" fill="#1f1f1f"/>
+<circle cx="56" cy="116" r="5" fill="#f5f0e6"/>
+<circle cx="70" cy="116" r="5" fill="#f5f0e6"/>
+<circle cx="84" cy="116" r="5" fill="#f5f0e6"/>
+<circle cx="98" cy="116" r="5" fill="#f5f0e6"/>
+<circle cx="112" cy="116" r="5" fill="#f5f0e6"/>
+<circle cx="126" cy="116" r="5" fill="#f5f0e6"/>
+<circle cx="50" cy="136" r="5" fill="#f5f0e6"/>
+<circle cx="64" cy="136" r="5" fill="#f5f0e6"/>
+<circle cx="78" cy="136" r="5" fill="#f5f0e6"/>
+<circle cx="92" cy="136" r="5" fill="#f5f0e6"/>
+<circle cx="106" cy="136" r="5" fill="#f5f0e6"/>
+<circle cx="120" cy="136" r="5" fill="#f5f0e6"/>
+<circle cx="134" cy="136" r="5" fill="#f5f0e6"/>
+<rect x="62" y="150" width="56" height="8" rx="4" fill="#f5f0e6"/>
+<text x="192" y="107.5" font-size="64" font-family="Georgia,'Times New Roman',serif" font-weight="700" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#1f1f1f" >KEMP</text>
+<text x="192" y="142.4" font-size="32" font-family="Georgia,'Times New Roman',serif" font-weight="700" textLength="250" lengthAdjust="spacingAndGlyphs" fill="#c8102e" >TYPEWRITERS</text>
+</svg>

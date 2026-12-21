@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<path d="M18,100 Q95,28 172,100 Q95,172 18,100 Z" fill="white"/>
+<circle cx="95" cy="100" r="36" fill="black"/>
+<circle cx="95" cy="100" r="16" fill="white"/>
+<path d="M112,68 L116,80 L128,84 L116,88 L112,100 L108,88 L96,84 L108,80 Z" fill="black"/>
+<text x="192" y="100" font-size="46" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="272" lengthAdjust="spacingAndGlyphs" fill="white" >SPARKLY EYES</text>
+<text x="192" y="142" font-size="28" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="170" lengthAdjust="spacingAndGlyphs" fill="white" >OPTICS</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m)"/>
+</svg>

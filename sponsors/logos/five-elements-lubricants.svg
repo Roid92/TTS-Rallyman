@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<polygon points="90,10 114,34 90,58 66,34" fill="#12a5a0"/>
+<polygon points="156,76 180,100 156,124 132,100" fill="#12a5a0"/>
+<polygon points="90,142 114,166 90,190 66,166" fill="#12a5a0"/>
+<polygon points="24,76 48,100 24,124 0,100" fill="#12a5a0"/>
+<circle cx="90" cy="100" r="34" fill="#1f2326"/>
+<path d="M90,74 Q108,98 108,108 A18,18 0 0 1 72,108 Q72,98 90,74 Z" fill="#ffffff"/>
+<text x="192" y="98.9" font-size="40" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#1f2326" >FIVE ELEMENTS</text>
+<text x="192" y="132.3" font-size="30" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="230" lengthAdjust="spacingAndGlyphs" fill="#12a5a0" >LUBRICANTS</text>
+</svg>

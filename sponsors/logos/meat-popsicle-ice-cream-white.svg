@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<rect x="80" y="130" width="20" height="50" rx="8" fill="white"/>
+<path d="M50,140 V60 Q50,22 90,22 Q130,22 130,60 V140 Q120,150 110,140 Q100,152 90,140 Q80,152 70,140 Q60,150 50,140 Z" fill="white"/>
+<path d="M64,56 Q66,38 82,34" fill="none" stroke="black" stroke-width="7" stroke-linecap="round"/>
+<rect x="64" y="70" width="10" height="44" rx="5" fill="black"/>
+<text x="192" y="98.9" font-size="42" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="white" >MEAT POPSICLE</text>
+<text x="192" y="133.9" font-size="32" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="200" lengthAdjust="spacingAndGlyphs" fill="white" >ICE CREAM</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m)"/>
+</svg>

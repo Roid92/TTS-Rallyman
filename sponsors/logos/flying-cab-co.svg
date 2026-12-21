@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<path d="M48,82 Q22,58 6,70 Q22,78 16,88 Q32,88 48,100 Z" fill="#12a5a0"/>
+<path d="M132,82 Q158,58 174,70 Q158,78 164,88 Q148,88 132,100 Z" fill="#12a5a0"/>
+<rect x="46" y="68" width="88" height="40" rx="9" fill="#151515"/>
+<text x="58" y="98" font-size="26" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="64" lengthAdjust="spacingAndGlyphs" fill="#ffffff">CAB</text>
+<rect x="30" y="120" width="15" height="15" fill="#151515"/>
+<rect x="45" y="135" width="15" height="15" fill="#151515"/>
+<rect x="60" y="120" width="15" height="15" fill="#151515"/>
+<rect x="75" y="135" width="15" height="15" fill="#151515"/>
+<rect x="90" y="120" width="15" height="15" fill="#151515"/>
+<rect x="105" y="135" width="15" height="15" fill="#151515"/>
+<rect x="120" y="120" width="15" height="15" fill="#151515"/>
+<rect x="135" y="135" width="15" height="15" fill="#151515"/>
+<rect x="30" y="120" width="120" height="30" fill="none" stroke="#151515" stroke-width="3"/>
+<text x="192" y="101.2" font-size="50" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#151515" >FLYING CAB</text>
+<text x="192" y="137.8" font-size="34" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="70" lengthAdjust="spacingAndGlyphs" fill="#12a5a0" >CO.</text>
+</svg>

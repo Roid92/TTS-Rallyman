@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<circle cx="90" cy="100" r="74" fill="none" stroke="#1d3557" stroke-width="8"/>
+<polygon points="90.0,34.0 99.9,90.1 156.0,100.0 99.9,109.9 90.0,166.0 80.1,109.9 24.0,100.0 80.1,90.1" fill="#1d3557"/>
+<polygon points="118.3,71.7 100.0,100.0 118.3,128.3 90.0,110.0 61.7,128.3 80.0,100.0 61.7,71.7 90.0,90.0" fill="#48cae4"/>
+<circle cx="90" cy="100" r="7" fill="#ffffff"/>
+<text x="192" y="103.6" font-size="52" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#1d3557" >HYPERLANE</text>
+<text x="192" y="137.0" font-size="30" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="220" lengthAdjust="spacingAndGlyphs" fill="#48cae4" >NAVIGATION</text>
+</svg>

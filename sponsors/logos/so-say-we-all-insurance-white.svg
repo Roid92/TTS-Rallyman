@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<circle cx="90" cy="100" r="76" fill="white"/>
+<circle cx="90" cy="100" r="64" fill="none" stroke="black" stroke-width="3"/>
+<polygon points="54.0,82.0 58.1,94.3 71.1,94.4 60.7,102.2 64.6,114.6 54.0,107.0 43.4,114.6 47.3,102.2 36.9,94.4 49.9,94.3" fill="black"/>
+<polygon points="90.0,82.0 94.1,94.3 107.1,94.4 96.7,102.2 100.6,114.6 90.0,107.0 79.4,114.6 83.3,102.2 72.9,94.4 85.9,94.3" fill="black"/>
+<polygon points="126.0,82.0 130.1,94.3 143.1,94.4 132.7,102.2 136.6,114.6 126.0,107.0 115.4,114.6 119.3,102.2 108.9,94.4 121.9,94.3" fill="black"/>
+<rect x="44" y="128" width="92" height="7" fill="black"/>
+<rect x="44" y="64" width="92" height="7" fill="black"/>
+<text x="192" y="98.9" font-size="42" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="white" >SO SAY WE ALL</text>
+<text x="192" y="133.9" font-size="32" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="210" lengthAdjust="spacingAndGlyphs" fill="white" >INSURANCE</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m)"/>
+</svg>

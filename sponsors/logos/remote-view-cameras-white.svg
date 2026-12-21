@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<path d="M128,52 Q146,38 160,52" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/>
+<path d="M122,38 Q148,16 172,38" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/>
+<rect x="44" y="58" width="38" height="18" rx="4" fill="white"/>
+<rect x="20" y="70" width="128" height="82" rx="14" fill="white"/>
+<circle cx="84" cy="111" r="30" fill="black"/>
+<circle cx="84" cy="111" r="17" fill="white"/>
+<circle cx="84" cy="111" r="7" fill="white"/>
+<text x="192" y="100.5" font-size="46" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="white" >REMOTE VIEW</text>
+<text x="192" y="135.4" font-size="32" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="190" lengthAdjust="spacingAndGlyphs" fill="white" >CAMERAS</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m)"/>
+</svg>

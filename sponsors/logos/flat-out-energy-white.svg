@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<path d="M24,138 A70,70 0 1 1 156,138" fill="none" stroke="white" stroke-width="18" stroke-linecap="round"/>
+<path d="M136,58 A70,70 0 0 1 156,138" fill="none" stroke="white" stroke-width="18" stroke-linecap="round"/>
+<path d="M90,112 L150,64" stroke="white" stroke-width="10" stroke-linecap="round"/>
+<circle cx="90" cy="112" r="16" fill="white"/>
+<circle cx="90" cy="112" r="6" fill="black"/>
+<text x="192" y="105.1" font-size="60" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="white" font-style="italic">FLAT OUT</text>
+<text x="192" y="141.7" font-size="34" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="180" lengthAdjust="spacingAndGlyphs" fill="white" font-style="italic">ENERGY</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m)"/>
+</svg>

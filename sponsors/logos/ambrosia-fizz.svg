@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<path d="M76,20 H104 V52 Q126,66 126,96 V168 Q126,178 116,178 H64 Q54,178 54,168 V96 Q54,66 76,52 Z" fill="#2b2d42"/>
+<rect x="54" y="104" width="72" height="40" fill="#ef476f"/>
+<path d="M66,124 Q78,112 90,124 T114,124" fill="none" stroke="#ffffff" stroke-width="5"/>
+<circle cx="146" cy="120" r="8" fill="#ef476f"/>
+<circle cx="158" cy="90" r="6" fill="#ef476f"/>
+<circle cx="142" cy="62" r="10" fill="#ef476f"/>
+<circle cx="162" cy="40" r="5" fill="#ef476f"/>
+<circle cx="34" cy="80" r="7" fill="#ef476f"/>
+<circle cx="26" cy="50" r="5" fill="#ef476f"/>
+<text x="192" y="100.5" font-size="54" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#2b2d42" >AMBROSIA</text>
+<text x="192" y="141.7" font-size="40" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="120" lengthAdjust="spacingAndGlyphs" fill="#ef476f" font-style="italic">FIZZ</text>
+</svg>

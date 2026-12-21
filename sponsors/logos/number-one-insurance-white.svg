@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<path d="M56,128 L40,184 L64,170 L76,192 L90,140 Z" fill="white"/>
+<path d="M124,128 L140,184 L116,170 L104,192 L90,140 Z" fill="white"/>
+<circle cx="90" cy="86" r="70" fill="white"/>
+<circle cx="90" cy="86" r="58" fill="none" stroke="black" stroke-width="4"/>
+<text x="66" y="118" font-size="90" font-family="Georgia,'Times New Roman',serif" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" fill="black">1</text>
+<text x="192" y="102.0" font-size="50" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="white" >NUMBER ONE</text>
+<text x="192" y="137.0" font-size="32" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="210" lengthAdjust="spacingAndGlyphs" fill="white" >INSURANCE</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m)"/>
+</svg>

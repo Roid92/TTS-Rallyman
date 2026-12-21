@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<path d="M46,88 Q46,134 90,134 Q134,134 134,88" fill="none" stroke="#141414" stroke-width="8"/>
+<rect x="86" y="132" width="8" height="24" fill="#141414"/>
+<rect x="60" y="154" width="60" height="9" rx="4" fill="#141414"/>
+<rect x="62" y="24" width="56" height="92" rx="28" fill="#141414"/>
+<rect x="70" y="42" width="40" height="5" rx="2" fill="#ffffff"/>
+<rect x="70" y="54" width="40" height="5" rx="2" fill="#ffffff"/>
+<rect x="70" y="66" width="40" height="5" rx="2" fill="#ffffff"/>
+<ellipse cx="76" cy="86" rx="6" ry="4" fill="#b5179e"/>
+<ellipse cx="98" cy="92" rx="6" ry="4" fill="#b5179e"/>
+<ellipse cx="84" cy="102" rx="6" ry="4" fill="#b5179e"/>
+<ellipse cx="104" cy="78" rx="6" ry="4" fill="#b5179e"/>
+<text x="192" y="105.9" font-size="64" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="200" lengthAdjust="spacingAndGlyphs" fill="#141414" font-style="italic">RHOD</text>
+<text x="192" y="144.0" font-size="36" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="170" lengthAdjust="spacingAndGlyphs" fill="#b5179e" >RADIO</text>
+</svg>

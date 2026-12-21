@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<circle cx="84" cy="100" r="74" fill="#2b2b2b"/>
+<circle cx="84" cy="100" r="26" fill="#ffffff"/>
+<circle cx="84" cy="100" r="12" fill="#2b2b2b"/>
+<circle cx="134.0" cy="100.0" r="6" fill="#ffffff"/>
+<circle cx="119.5" cy="135.5" r="6" fill="#ffffff"/>
+<circle cx="84.0" cy="150.0" r="6" fill="#ffffff"/>
+<circle cx="48.5" cy="135.5" r="6" fill="#ffffff"/>
+<circle cx="34.0" cy="100.0" r="6" fill="#ffffff"/>
+<circle cx="48.5" cy="64.5" r="6" fill="#ffffff"/>
+<circle cx="84.0" cy="50.0" r="6" fill="#ffffff"/>
+<circle cx="119.5" cy="64.5" r="6" fill="#ffffff"/>
+<path d="M128,34 Q176,60 176,100 Q176,140 128,166 L118,148 Q152,128 152,100 Q152,72 118,52 Z" fill="#d00000" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+<text x="192" y="98.1" font-size="44" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="#2b2b2b" >GRAVELSTONE</text>
+<text x="192" y="136.2" font-size="36" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="160" lengthAdjust="spacingAndGlyphs" fill="#d00000" >BRAKES</text>
+</svg>

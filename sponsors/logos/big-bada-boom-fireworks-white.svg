@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<polygon points="90.0,20.0 101.9,55.6 130.0,30.7 122.5,67.5 159.3,60.0 134.4,88.1 170.0,100.0 134.4,111.9 159.3,140.0 122.5,132.5 130.0,169.3 101.9,144.4 90.0,180.0 78.1,144.4 50.0,169.3 57.5,132.5 20.7,140.0 45.6,111.9 10.0,100.0 45.6,88.1 20.7,60.0 57.5,67.5 50.0,30.7 78.1,55.6" fill="white"/>
+<polygon points="106.8,59.3 105.6,84.4 130.7,83.2 112.0,100.0 130.7,116.8 105.6,115.6 106.8,140.7 90.0,122.0 73.2,140.7 74.4,115.6 49.3,116.8 68.0,100.0 49.3,83.2 74.4,84.4 73.2,59.3 90.0,78.0" fill="black"/>
+<circle cx="90" cy="100" r="12" fill="white"/>
+<text x="192" y="98.9" font-size="42" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="white" >BIG BADA BOOM</text>
+<text x="192" y="133.9" font-size="32" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="220" lengthAdjust="spacingAndGlyphs" fill="white" >FIREWORKS</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m)"/>
+</svg>

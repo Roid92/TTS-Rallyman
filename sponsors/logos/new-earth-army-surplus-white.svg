@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<circle cx="90" cy="100" r="74" fill="none"/>
+<circle cx="90" cy="100" r="66" fill="none" stroke="white" stroke-width="6"/>
+<polygon points="90.0,52.0 101.8,85.8 137.6,86.5 109.0,108.2 119.4,142.5 90.0,122.0 60.6,142.5 71.0,108.2 42.4,86.5 78.2,85.8" fill="white"/>
+<text x="192" y="100.5" font-size="46" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="white" >NEW EARTH</text>
+<text x="192" y="135.4" font-size="32" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="white" >ARMY SURPLUS</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m)"/>
+</svg>

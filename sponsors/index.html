@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rallyman: DIRT — спонсоры WRC</title>
+<!--
+  The page reads wrc.md (the one source of truth) and lays it out by team and colour.
+  Logos: put sponsors/logos/<slug>.svg (or .png) — slug = name in lower case, words joined by "-",
+  e.g. "Earl Grey, Hot" -> earl-grey-hot.svg. Until a logo exists, a badge with initials is shown.
+  Liveries: sponsors/liveries/<colour>-<n>.png (red-1.png, red-2.png, ...) show under each colour.
+-->
+<style>
+  :root {
+    --bg: #15110f; --panel: #1f1a17; --panel2: #29221e; --line: #3a312b;
+    --text: #f0ebe6; --dim: #a89f99; --accent: #c86f1e;
+    --Red: #DA1A18; --Yellow: #E7E52C; --Blue: #1F87FF; --Green: #31B32B; --Orange: #F4641D; --Purple: #A020F0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 40px 24px 24px; max-width: 1200px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 32px; letter-spacing: .5px; }
+  h1 span { color: var(--accent); }
+  .lead { color: var(--dim); margin: 0; max-width: 760px; }
+  .rules { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .rules span { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--dim); }
+  main { max-width: 1200px; margin: 0 auto; padding: 0 24px 64px; }
+  nav { position: sticky; top: 0; z-index: 2; background: rgba(21,17,15,.92); backdrop-filter: blur(6px);
+        border-bottom: 1px solid var(--line); }
+  nav .in { max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; gap: 8px; flex-wrap: wrap; }
+  nav a { color: var(--text); text-decoration: none; font-size: 13px; padding: 4px 10px; border-radius: 6px;
+          border: 1px solid var(--line); background: var(--panel); }
+  nav a:hover { border-color: var(--accent); }
+  nav a i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+
+  .team { margin-top: 48px; }
+  .team > h2 { font-size: 26px; margin: 0 0 12px; display: flex; align-items: baseline; gap: 12px; }
+  .team > h2 small { font-size: 14px; color: var(--dim); font-weight: 400; }
+  .label { text-transform: uppercase; letter-spacing: 1.5px; font-size: 11px; color: var(--dim); margin: 18px 0 8px; }
+
+  .crew { margin-top: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .crew-head { display: grid; grid-template-columns: 10px 1fr; }
+  .crew-head .bar { background: var(--c); }
+  .crew-head .info { padding: 18px 22px; display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; }
+  .crew-head h3 { margin: 0; font-size: 22px; color: var(--c); }
+  .crew-head .film { color: var(--dim); font-size: 14px; }
+  .crew-head .people { grid-column: 1 / -1; font-size: 15px; }
+  .crew-head .people b { font-weight: 600; }
+  .crew-head .motto { grid-column: 1 / -1; font-style: italic; color: var(--text); opacity: .9;
+                      border-left: 3px solid var(--c); padding-left: 10px; margin-top: 4px; }
+  .crew-body { padding: 4px 22px 22px 32px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .sp { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+        display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; }
+  .sp .logo { width: 56px; height: 56px; border-radius: 10px; display: grid; place-items: center;
+              font-weight: 800; font-size: 18px; letter-spacing: .5px; color: #fff; overflow: hidden;
+              background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 45%, #000)); }
+  .sp .logo img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .sp .name { font-weight: 700; }
+  .sp .desc { color: var(--dim); font-size: 13px; line-height: 1.4; }
+  .sp .slug { color: #6f665f; font: 11px ui-monospace, monospace; }
+  /* a sponsor with a logo: the card grows and shows both versions */
+  .sp.has-logo { grid-template-columns: 1fr; grid-column: span 2; }
+  .sp.has-logo .logo { width: 100%; height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+                       background: none; border-radius: 0; }
+  .sp.has-logo .logo div { border-radius: 10px; padding: 10px; display: grid; place-items: center; aspect-ratio: 12 / 5; }
+  .sp.has-logo .logo .on-light { background: #fff; }
+  .sp.has-logo .logo .on-color { background: var(--c); }
+  .sp.has-logo .logo img { width: 100%; height: 100%; object-fit: contain; background: none; }
+
+  .liveries { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .liveries img { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+  .empty { color: #6f665f; font-size: 13px; border: 1px dashed var(--line); border-radius: 10px; padding: 14px; }
+
+  .common { --c: var(--accent); }
+
+  /* cars for the liveries: 3D previews */
+  .cars { margin-top: 32px; }
+  .cars > h2 { font-size: 26px; margin: 0 0 4px; }
+  .cars > p { color: var(--dim); margin: 0 0 14px; }
+  .car-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; }
+  .car { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .car canvas { display: block; width: 100%; height: 320px; cursor: grab; }
+  .car canvas:active { cursor: grabbing; }
+  .car .cap { padding: 12px 16px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .car .cap b { font-size: 17px; }
+  .car .cap span { color: var(--dim); font-size: 13px; }
+  footer { color: #6f665f; font-size: 12px; text-align: center; padding: 24px; }
+  .error { background: #4a1d1d; border: 1px solid #a33; padding: 16px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<nav><div class="in" id="nav"></div></nav>
+<header>
+  <h1>Rallyman: DIRT — <span>спонсоры WRC</span></h1>
+  <p class="lead" id="lead"></p>
+  <div class="rules">
+    <span>Названия вымышленные</span><span>Без табака и алкоголя</span><span>Цвет игрока на ливрее — главный</span>
+    <span>Ливрея: титульный спонсор + спонсор команды + 2–3 общие наклейки</span>
+  </div>
+</header>
+<main>
+  <section class="cars" id="cars">
+    <h2>Машины для ливрей</h2>
+    <p>Пока без раскраски. Крутить — мышью, приближать — колёсиком.</p>
+    <div class="car-grid">
+      <div class="car" data-model="models/cars/not_painted/renault_5_turbo.obj">
+        <canvas></canvas><div class="cap"><b>Renault 5 Turbo</b><span>Group B, начало 80-х · 3.66 м</span></div>
+      </div>
+      <div class="car" data-model="models/cars/not_painted/lancia_abarth_037.obj">
+        <canvas></canvas><div class="cap"><b>Lancia Abarth 037</b><span>Group B, начало 80-х · 3.92 м</span></div>
+      </div>
+    </div>
+  </section>
+  <div id="main"></div>
+</main>
+<footer>Данные: <code>sponsors/wrc.md</code> · логотипы: <code>sponsors/logos/</code> · ливреи: <code>sponsors/liveries/</code></footer>
+
+<script>
+const COLORS = ["Red", "Yellow", "Blue", "Green", "Orange", "Purple"];
+
+const slug = name => name.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const initials = name => name.replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter(Boolean)
+  .filter(w => !["of", "the", "co", "me"].includes(w.toLowerCase())).slice(0, 3).map(w => w[0]).join("").toUpperCase();
+const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+// wrc.md -> {lead, crews: {Red: {...}}, teams: [{name, sponsors, colors: [{color, film, sponsors}]}], common}
+function parse(md) {
+  const data = {crews: {}, teams: [], common: []};
+  let team = null, colour = null, list = null, section = null;
+  const lines = md.split(/\r?\n/);
+  // lead = the first paragraph after the title (it may span several lines)
+  const start = lines.findIndex((l, i) => i > 0 && l.trim() && !l.startsWith("#"));
+  const para = [];
+  for (let i = start; i >= 0 && i < lines.length && lines[i].trim(); i++) {
+    if (!/README/.test(lines[i])) para.push(lines[i].trim());   // the link to README makes no sense here
+  }
+  data.lead = para.join(" ");
+  for (const line of lines) {
+    let m;
+    if ((m = line.match(/^\|\s*(Red|Yellow|Blue|Green|Orange|Purple)\s*\|(.+)\|\s*$/))) {
+      const [teamName, pilot, nav, film, motto] = m[2].split("|").map(s => s.trim());
+      data.crews[m[1]] = {team: teamName, pilot, nav, film, motto};
+    } else if ((m = line.match(/^## (.+)$/))) {
+      section = m[1].trim(); colour = null; list = null; team = null;
+      if (/^Общие наклейки/.test(section)) list = data.common;
+      else if (!/^Экипажи/.test(section)) { team = {name: section, sponsors: [], colors: []}; data.teams.push(team); }
+    } else if ((m = line.match(/^### (Red|Yellow|Blue|Green|Orange|Purple)\s*—\s*(.+)$/)) && team) {
+      colour = {color: m[1], film: m[2].trim(), sponsors: []};
+      team.colors.push(colour); list = colour.sponsors;
+    } else if (/^\*\*Спонсоры команды/.test(line) && team) {
+      list = team.sponsors;
+    } else if ((m = line.match(/^- \*\*(.+?)\*\*\s*—\s*(.+)$/)) && list) {
+      list.push({name: m[1], desc: m[2]});
+    }
+  }
+  return data;
+}
+
+function sponsorCard(s, color) {
+  const id = slug(s.name);
+  return `<div class="sp" style="--c: var(--${color})">
+    <div class="logo" data-slug="${id}">${esc(initials(s.name))}</div>
+    <div><div class="name">${esc(s.name)}</div><div class="desc">${esc(s.desc)}</div><div class="slug">logos/${id}.svg</div></div>
+  </div>`;
+}
+
+function render(data) {
+  document.getElementById("lead").textContent = data.lead.replace(/\*\*/g, "");
+  const nav = [], out = [];
+  for (const team of data.teams) {
+    const teamColor = team.colors[0] ? team.colors[0].color : "Red";
+    out.push(`<section class="team"><h2>${esc(team.name)} <small>${team.colors.map(c => c.color).join(" · ")}</small></h2>`);
+    out.push(`<div class="label">Спонсоры команды</div><div class="grid">${team.sponsors.map(s => sponsorCard(s, teamColor)).join("")}</div>`);
+    for (const c of team.colors) {
+      const crew = data.crews[c.color] || {};
+      nav.push(`<a href="#${c.color.toLowerCase()}"><i style="background: var(--${c.color})"></i>${c.color}</a>`);
+      out.push(`<article class="crew" id="${c.color.toLowerCase()}" style="--c: var(--${c.color})">
+        <div class="crew-head"><div class="bar"></div><div class="info">
+          <h3>${c.color}</h3><div class="film">${esc(crew.film || c.film)}</div>
+          <div class="people">Пилот: <b>${esc(crew.pilot || "—")}</b> · Штурман: <b>${esc(crew.nav || "—")}</b></div>
+          ${crew.motto ? `<div class="motto">«${esc(crew.motto)}»</div>` : ""}
+        </div></div>
+        <div class="crew-body">
+          <div class="label">Титульные спонсоры</div>
+          <div class="grid">${c.sponsors.map(s => sponsorCard(s, c.color)).join("")}</div>
+          <div class="label">Ливреи</div>
+          <div class="liveries" data-color="${c.color.toLowerCase()}"><div class="empty">Пока нет — появятся здесь: liveries/${c.color.toLowerCase()}-1.png, -2.png, …</div></div>
+        </div>
+      </article>`);
+    }
+    out.push(`</section>`);
+  }
+  if (data.common.length) {
+    nav.push(`<a href="#common"><i style="background: var(--accent)"></i>Общие наклейки</a>`);
+    out.push(`<section class="team common" id="common"><h2>Общие наклейки <small>на всех машинах</small></h2>
+      <div class="grid">${data.common.map(s => sponsorCard(s, "accent")).join("")}</div></section>`);
+  }
+  nav.unshift(`<a href="#cars"><i style="background: var(--dim)"></i>Машины</a>`);
+  document.getElementById("nav").innerHTML = nav.join("");
+  document.getElementById("main").innerHTML = out.join("");
+  loadLogos();
+  loadLiveries();
+}
+
+// A logo replaces the initials badge when logos/<slug>.svg (or .png) exists: the colour version
+// on white and, if logos/<slug>-white.svg exists, the one-colour version on the team colour.
+function loadLogos() {
+  for (const box of document.querySelectorAll(".logo[data-slug]")) {
+    const id = box.dataset.slug;
+    const tryExt = exts => {
+      if (!exts.length) return;
+      const img = new Image();
+      img.onload = () => {
+        box.textContent = "";
+        box.closest(".sp").classList.add("has-logo");
+        const light = document.createElement("div");
+        light.className = "on-light";
+        light.appendChild(img);
+        box.appendChild(light);
+        const white = new Image();
+        white.onload = () => {
+          const dark = document.createElement("div");
+          dark.className = "on-color";
+          dark.appendChild(white);
+          box.appendChild(dark);
+        };
+        white.src = `logos/${id}-white.svg`;
+        white.alt = id + " (white)";
+      };
+      img.onerror = () => tryExt(exts.slice(1));
+      img.src = `logos/${id}.${exts[0]}`;
+      img.alt = id;
+    };
+    tryExt(["svg", "png"]);
+  }
+}
+
+// Liveries: liveries/<colour>-1.png, -2.png, ... until one is missing.
+function loadLiveries() {
+  for (const box of document.querySelectorAll(".liveries[data-color]")) {
+    const next = n => {
+      const img = new Image();
+      img.onload = () => { if (n === 1) box.innerHTML = ""; img.title = img.alt; box.appendChild(img); next(n + 1); };
+      img.src = `liveries/${box.dataset.color}-${n}.png`;
+      img.alt = `${box.dataset.color}-${n}`;
+    };
+    next(1);
+  }
+}
+
+fetch("wrc.md", {cache: "no-store"})
+  .then(r => { if (!r.ok) throw new Error(r.status + " " + r.statusText); return r.text(); })
+  .then(md => render(parse(md)))
+  .catch(e => { document.getElementById("main").innerHTML = `<div class="error">Не удалось загрузить wrc.md: ${esc(String(e))}</div>`; });
+</script>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+// 3D previews of the cars (OBJ from the repository's models/, served by tools/serve.py).
+import * as THREE from "three";
+import {OBJLoader} from "three/addons/loaders/OBJLoader.js";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+
+const BODY = new THREE.MeshStandardMaterial({color: 0xb9b3ad, roughness: 0.55, metalness: 0.15});
+
+function viewer(box) {
+  const canvas = box.querySelector("canvas");
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x221c19);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x3a312b, 1.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+  sun.position.set(3, 5, 4);
+  scene.add(sun);
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 100);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 1.2;
+  canvas.addEventListener("pointerdown", () => { controls.autoRotate = false; });
+
+  new OBJLoader().load(box.dataset.model, obj => {
+    obj.traverse(o => { if (o.isMesh) o.material = BODY; });
+    // centre the car on the floor and frame it
+    const bounds = new THREE.Box3().setFromObject(obj);
+    const size = bounds.getSize(new THREE.Vector3());
+    const centre = bounds.getCenter(new THREE.Vector3());
+    obj.position.sub(new THREE.Vector3(centre.x, bounds.min.y, centre.z));
+    scene.add(obj);
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(Math.max(size.x, size.z) * 0.9, 64),
+                                 new THREE.MeshStandardMaterial({color: 0x2e2622, roughness: 1}));
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.001;
+    scene.add(floor);
+    const r = Math.max(size.x, size.y, size.z);
+    camera.position.set(r * 1.3, r * 0.75, -r * 1.5);   // front three-quarter view (cars face -Z)
+    controls.target.set(0, size.y * 0.45, 0);
+    controls.update();
+  }, undefined, err => {
+    box.querySelector(".cap span").textContent = "не удалось загрузить модель";
+    console.error(err);
+  });
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio())) {
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+  }
+  renderer.setAnimationLoop(() => { resize(); controls.update(); renderer.render(scene, camera); });
+}
+
+document.querySelectorAll(".car[data-model]").forEach(viewer);
+</script>
+</body>
+</html>

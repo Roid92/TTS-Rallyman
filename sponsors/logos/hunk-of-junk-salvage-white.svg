@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<polygon points="133.5,96.6 149.8,98.7 149.8,109.3 133.5,111.4 127.6,129.4 139.6,140.8 133.4,149.3 118.9,141.5 103.6,152.6 106.6,168.8 96.6,172.0 89.5,157.2 70.5,157.2 63.4,172.0 53.4,168.8 56.4,152.6 41.1,141.5 26.6,149.3 20.4,140.8 32.4,129.4 26.5,111.4 10.2,109.3 10.2,98.7 26.5,96.6 32.4,78.6 20.4,67.2 26.6,58.7 41.1,66.5 56.4,55.4 53.4,39.2 63.4,36.0 70.5,50.8 89.5,50.8 96.6,36.0 106.6,39.2 103.6,55.4 118.9,66.5 133.4,58.7 139.6,67.2 127.6,78.6" fill="white"/>
+<circle cx="80" cy="104" r="26" fill="black"/>
+<rect x="112" y="18" width="16" height="96" rx="6" transform="rotate(35 120 66)" fill="white"/>
+<circle cx="146" cy="34" r="20" fill="white"/>
+<rect x="140" y="10" width="14" height="22" transform="rotate(35 147 34)" fill="black"/>
+<text x="192" y="99.7" font-size="46" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="white" >HUNK OF JUNK</text>
+<text x="192" y="136.2" font-size="34" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="190" lengthAdjust="spacingAndGlyphs" fill="white" >SALVAGE</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m)"/>
+</svg>

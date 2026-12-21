@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200">
+<ellipse cx="90" cy="36" rx="54" ry="13" fill="none" stroke="#00adb5" stroke-width="8"/>
+<path d="M28,134 Q22,62 90,58 Q158,58 160,120 L160,150 Q160,162 148,162 H96 Q84,162 80,150 L76,136 Z" fill="#222831"/>
+<path d="M104,92 H158 Q162,110 160,124 H112 Q100,124 100,110 Z" fill="#00adb5"/>
+<path d="M44,100 Q60,80 86,78" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<text x="192" y="109.0" font-size="70" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="200" lengthAdjust="spacingAndGlyphs" fill="#222831" >HALO</text>
+<text x="192" y="145.6" font-size="34" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#00adb5" >HELMETS</text>
+</svg>
