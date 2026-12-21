@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048" width="2048" height="2048">
+<rect x="0.0" y="0.0" width="2048.0" height="2048.0" fill="#16202a" />
+<g transform="translate(1697.0 613.9) rotate(0)"><svg x="-66.3" y="-24.3" width="132.5" height="48.7" xmlns="http://www.w3.org/2000/svg" viewBox="8 14 468.0 172">
+<defs><mask id="m13" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<path d="M70,72 Q50,42 70,24" fill="none" stroke="white" stroke-width="10" stroke-linecap="round"/>
+<path d="M110,72 Q130,42 110,24" fill="none" stroke="white" stroke-width="10" stroke-linecap="round"/>
+<ellipse cx="46" cy="86" rx="20" ry="8" transform="rotate(-20 46 86)" fill="white"/>
+<ellipse cx="134" cy="86" rx="20" ry="8" transform="rotate(20 134 86)" fill="white"/>
+<path d="M58,72 Q90,58 122,72 L114,132 Q90,162 66,132 Z" fill="white"/>
+<path d="M82,146 L90,176 L98,146 Z" fill="white"/>
+<circle cx="73" cy="96" r="11" fill="black"/>
+<circle cx="107" cy="96" r="11" fill="black"/>
+<rect x="66" y="93" width="14" height="6" rx="3" fill="white"/>
+<rect x="100" y="93" width="14" height="6" rx="3" fill="white"/>
+<text x="192" y="98.1" font-size="44" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="276" lengthAdjust="spacingAndGlyphs" fill="white" >STARING GOAT</text>
+<text x="192" y="136.2" font-size="36" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="150" lengthAdjust="spacingAndGlyphs" fill="white" >DAIRY</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m13)"/>
+</svg>
+</g>
+<g transform="translate(418.9 137.7) rotate(0)"><svg x="-101.4" y="-37.3" width="202.8" height="74.5" xmlns="http://www.w3.org/2000/svg" viewBox="8 14 468.0 172">
+<defs><mask id="m14" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<rect x="14" y="34" width="172" height="112" rx="14" fill="white"/>
+<rect x="34" y="62" width="40" height="32" rx="6" fill="black"/>
+<path d="M44,62 V94 M54,62 V94 M64,62 V94 M34,78 H74" stroke="black" stroke-width="2.5"/>
+<rect x="14" y="114" width="172" height="12" fill="black"/>
+<path d="M150,56 Q166,76 166,88 A16,16 0 0 1 134,88 Q134,76 150,56 Z" fill="black"/>
+<text x="204" y="102" font-size="52" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="264" lengthAdjust="spacingAndGlyphs" fill="white" >MULTIPASS</text>
+<text x="204" y="146" font-size="30" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="190" lengthAdjust="spacingAndGlyphs" fill="white" >FUEL CARD</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m14)"/>
+</svg>
+</g>
+<g transform="translate(943.1 662.7) rotate(0)"><svg x="-101.4" y="-37.3" width="202.8" height="74.5" xmlns="http://www.w3.org/2000/svg" viewBox="8 14 468.0 172">
+<defs><mask id="m15" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="200">
+<rect width="480" height="200" fill="black"/>
+<rect x="14" y="34" width="172" height="112" rx="14" fill="white"/>
+<rect x="34" y="62" width="40" height="32" rx="6" fill="black"/>
+<path d="M44,62 V94 M54,62 V94 M64,62 V94 M34,78 H74" stroke="black" stroke-width="2.5"/>
+<rect x="14" y="114" width="172" height="12" fill="black"/>
+<path d="M150,56 Q166,76 166,88 A16,16 0 0 1 134,88 Q134,76 150,56 Z" fill="black"/>
+<text x="204" y="102" font-size="52" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="264" lengthAdjust="spacingAndGlyphs" fill="white" >MULTIPASS</text>
+<text x="204" y="146" font-size="30" font-family="'Arial Black','Arial',sans-serif" font-weight="900" textLength="190" lengthAdjust="spacingAndGlyphs" fill="white" >FUEL CARD</text>
+</mask></defs>
+<rect width="480" height="200" fill="white" mask="url(#m15)"/>
+</svg>
+</g>
+</svg>

@@ -8,7 +8,7 @@
   The page reads wrc.md (the one source of truth) and lays it out by team and colour.
   Logos: put sponsors/logos/<slug>.svg (or .png) — slug = name in lower case, words joined by "-",
   e.g. "Earl Grey, Hot" -> earl-grey-hot.svg. Until a logo exists, a badge with initials is shown.
-  Liveries: sponsors/liveries/<colour>-<n>.png (red-1.png, red-2.png, ...) show under each colour.
+  Liveries: sponsors/liveries/liveries.json (tools/make_liveries.py): 3D cars on top, textures under each colour.
 -->
 <style>
   :root {
@@ -71,6 +71,7 @@
   .sp.has-logo .logo img { width: 100%; height: 100%; object-fit: contain; background: none; }
 
   .liveries { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .liveries a { display: block; }
   .liveries img { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #000; }
   .empty { color: #6f665f; font-size: 13px; border: 1px dashed var(--line); border-radius: 10px; padding: 14px; }
 
@@ -87,6 +88,11 @@
   .car .cap { padding: 12px 16px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
   .car .cap b { font-size: 17px; }
   .car .cap span { color: var(--dim); font-size: 13px; }
+  .downloads { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 14px; }
+  .downloads span { color: var(--dim); font-size: 13px; margin-right: 4px; }
+  .btn { color: var(--text); text-decoration: none; font-size: 13px; padding: 6px 12px; border-radius: 8px;
+         border: 1px solid var(--line); background: var(--panel); }
+  .btn:hover { border-color: var(--accent); }
   footer { color: #6f665f; font-size: 12px; text-align: center; padding: 24px; }
   .error { background: #4a1d1d; border: 1px solid #a33; padding: 16px; border-radius: 10px; }
 </style>
@@ -103,16 +109,14 @@
 </header>
 <main>
   <section class="cars" id="cars">
-    <h2>Машины для ливрей</h2>
-    <p>Пока без раскраски. Крутить — мышью, приближать — колёсиком.</p>
-    <div class="car-grid">
-      <div class="car" data-model="models/cars/not_painted/renault_5_turbo.obj">
-        <canvas></canvas><div class="cap"><b>Renault 5 Turbo</b><span>Group B, начало 80-х · 3.66 м</span></div>
-      </div>
-      <div class="car" data-model="models/cars/not_painted/lancia_abarth_037.obj">
-        <canvas></canvas><div class="cap"><b>Lancia Abarth 037</b><span>Group B, начало 80-х · 3.92 м</span></div>
-      </div>
+    <h2>Ливреи</h2>
+    <p>Renault 5 Turbo и Lancia Abarth 037. Крутить — мышью, приближать — колёсиком.</p>
+    <div class="downloads">
+      <span>Модели для развёртки в Blender (OBJ, без UV):</span>
+      <a class="btn" href="models/cars/not_painted/renault_5_turbo.obj" download>⬇ Renault 5 Turbo</a>
+      <a class="btn" href="models/cars/not_painted/lancia_abarth_037.obj" download>⬇ Lancia Abarth 037</a>
     </div>
+    <div class="car-grid" id="livery-cars"></div>
   </section>
   <div id="main"></div>
 </main>
@@ -187,7 +191,7 @@ function render(data) {
           <div class="label">Титульные спонсоры</div>
           <div class="grid">${c.sponsors.map(s => sponsorCard(s, c.color)).join("")}</div>
           <div class="label">Ливреи</div>
-          <div class="liveries" data-color="${c.color.toLowerCase()}"><div class="empty">Пока нет — появятся здесь: liveries/${c.color.toLowerCase()}-1.png, -2.png, …</div></div>
+          <div class="liveries" data-color="${c.color.toLowerCase()}"><div class="empty">Пока нет</div></div>
         </div>
       </article>`);
     }
@@ -238,17 +242,19 @@ function loadLogos() {
   }
 }
 
-// Liveries: liveries/<colour>-1.png, -2.png, ... until one is missing.
+// Liveries: liveries/liveries.json (written by tools/make_liveries.py); textures under each colour.
 function loadLiveries() {
-  for (const box of document.querySelectorAll(".liveries[data-color]")) {
-    const next = n => {
-      const img = new Image();
-      img.onload = () => { if (n === 1) box.innerHTML = ""; img.title = img.alt; box.appendChild(img); next(n + 1); };
-      img.src = `liveries/${box.dataset.color}-${n}.png`;
-      img.alt = `${box.dataset.color}-${n}`;
-    };
-    next(1);
-  }
+  fetch("liveries/liveries.json", {cache: "no-store"}).then(r => r.ok ? r.json() : []).then(list => {
+    for (const lv of list) {
+      const box = document.querySelector(`.liveries[data-color="${lv.color.toLowerCase()}"]`);
+      if (!box) continue;
+      if (box.querySelector(".empty")) box.innerHTML = "";
+      const a = document.createElement("a");
+      a.href = "#cars";
+      a.innerHTML = `<img src="${esc(lv.texture)}" alt="${esc(lv.id)}" title="${esc(lv.id + " · " + lv.car_name)}" loading="lazy">`;
+      box.appendChild(a);
+    }
+  });
 }
 
 fetch("wrc.md", {cache: "no-store"})
@@ -288,7 +294,14 @@ function viewer(box) {
   canvas.addEventListener("pointerdown", () => { controls.autoRotate = false; });
 
   new OBJLoader().load(box.dataset.model, obj => {
-    obj.traverse(o => { if (o.isMesh) o.material = BODY; });
+    let material = BODY;
+    if (box.dataset.texture) {
+      const map = new THREE.TextureLoader().load(box.dataset.texture);
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      material = new THREE.MeshStandardMaterial({map, roughness: 0.45, metalness: 0.05});
+    }
+    obj.traverse(o => { if (o.isMesh) o.material = material; });
     // centre the car on the floor and frame it
     const bounds = new THREE.Box3().setFromObject(obj);
     const size = bounds.getSize(new THREE.Vector3());
@@ -320,7 +333,22 @@ function viewer(box) {
   renderer.setAnimationLoop(() => { resize(); controls.update(); renderer.render(scene, camera); });
 }
 
-document.querySelectorAll(".car[data-model]").forEach(viewer);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+fetch("liveries/liveries.json", {cache: "no-store"}).then(r => r.ok ? r.json() : []).then(list => {
+  const grid = document.getElementById("livery-cars");
+  for (const lv of list) {
+    const box = document.createElement("div");
+    box.className = "car";
+    box.dataset.model = lv.model;
+    box.dataset.texture = lv.texture;
+    box.style.setProperty("--c", `var(--${lv.color})`);
+    box.innerHTML = `<canvas></canvas><div class="cap"><b>${esc(lv.car_name)} · <i style="font-style:normal;color:var(--c)">${esc(lv.color)}</i></b>` +
+                    `<span>${esc(lv.sponsors.join(" · "))}</span></div>`;
+    grid.appendChild(box);
+    viewer(box);
+  }
+  if (!list.length) grid.innerHTML = '<div class="empty">Пока нет ливрей — запусти tools/make_liveries.py</div>';
+});
 </script>
 </body>
 </html>

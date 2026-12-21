@@ -1,0 +1,25 @@
+[
+ {
+  "id": "red-1",
+  "color": "Red",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/livery/renault_5_turbo.obj",
+  "texture": "liveries/red-1.renault_5_turbo.png",
+  "sponsors": [
+   "Sparkly Eyes Optics",
+   "Staring Goat Dairy",
+   "Multipass Fuel Card",
+   "Hexa Maps",
+   "Gravelstone Brakes"
+  ],
+  "collage": [
+   "Cloud Burst Weather",
+   "New Earth Army Surplus",
+   "Wall Walk Climbing",
+   "Remote View Cameras",
+   "Five Elements Lubricants",
+   "Flying Cab Co."
+  ]
+ }
+]
