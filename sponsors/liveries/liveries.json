@@ -4,8 +4,8 @@
   "color": "Red",
   "car": "renault_5_turbo",
   "car_name": "Renault 5 Turbo",
-  "model": "models/cars/livery/renault_5_turbo.obj",
-  "texture": "liveries/red-1.renault_5_turbo.png",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_red_1.png",
   "sponsors": [
    "Sparkly Eyes Optics",
    "Staring Goat Dairy",
@@ -16,10 +16,467 @@
   "collage": [
    "Cloud Burst Weather",
    "New Earth Army Surplus",
+   "Wall Walk Climbing"
+  ]
+ },
+ {
+  "id": "red-2",
+  "color": "Red",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_red_2.png",
+  "sponsors": [
+   "Staring Goat Dairy",
+   "New Earth Army Surplus",
+   "Five Elements Lubricants",
+   "SixGear Transmissions",
+   "Copilot Notes"
+  ],
+  "collage": [
    "Wall Walk Climbing",
    "Remote View Cameras",
+   "Sparkly Eyes Optics"
+  ]
+ },
+ {
+  "id": "red-3",
+  "color": "Red",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_red_3.png",
+  "sponsors": [
+   "Cloud Burst Weather",
+   "Remote View Cameras",
+   "Flying Cab Co.",
+   "Gravelstone Brakes",
+   "Hexa Maps"
+  ],
+  "collage": [
+   "Sparkly Eyes Optics",
+   "Staring Goat Dairy",
+   "New Earth Army Surplus"
+  ]
+ },
+ {
+  "id": "red-4",
+  "color": "Red",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_red_4.png",
+  "sponsors": [
+   "New Earth Army Surplus",
+   "Staring Goat Dairy",
+   "Multipass Fuel Card",
+   "Copilot Notes",
+   "SixGear Transmissions"
+  ],
+  "collage": [
+   "Cloud Burst Weather",
+   "Wall Walk Climbing",
+   "Remote View Cameras"
+  ]
+ },
+ {
+  "id": "yellow-1",
+  "color": "Yellow",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_yellow_1.png",
+  "sponsors": [
+   "Supergreen Energy",
+   "Rhod Radio",
+   "Multipass Fuel Card",
+   "Hexa Maps",
+   "Gravelstone Brakes"
+  ],
+  "collage": [
+   "Big Bada Boom Fireworks",
+   "Meat Popsicle Ice Cream",
+   "Chicken Good Grill"
+  ]
+ },
+ {
+  "id": "yellow-2",
+  "color": "Yellow",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_yellow_2.png",
+  "sponsors": [
+   "Rhod Radio",
+   "Meat Popsicle Ice Cream",
    "Five Elements Lubricants",
-   "Flying Cab Co."
+   "SixGear Transmissions",
+   "Copilot Notes"
+  ],
+  "collage": [
+   "Chicken Good Grill",
+   "Paradise Liner Cruises",
+   "Blue Diva Opera"
+  ]
+ },
+ {
+  "id": "yellow-3",
+  "color": "Yellow",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_yellow_3.png",
+  "sponsors": [
+   "Big Bada Boom Fireworks",
+   "Paradise Liner Cruises",
+   "Flying Cab Co.",
+   "Gravelstone Brakes",
+   "Hexa Maps"
+  ],
+  "collage": [
+   "Blue Diva Opera",
+   "Picket Fence Construction",
+   "Supergreen Energy"
+  ]
+ },
+ {
+  "id": "yellow-4",
+  "color": "Yellow",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_yellow_4.png",
+  "sponsors": [
+   "Meat Popsicle Ice Cream",
+   "Picket Fence Construction",
+   "Multipass Fuel Card",
+   "Copilot Notes",
+   "SixGear Transmissions"
+  ],
+  "collage": [
+   "Supergreen Energy",
+   "Rhod Radio",
+   "Big Bada Boom Fireworks"
+  ]
+ },
+ {
+  "id": "blue-1",
+  "color": "Blue",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_blue_1.png",
+  "sponsors": [
+   "Island Daily Press",
+   "Kemp Typewriters",
+   "Multipass Fuel Card",
+   "Hexa Maps",
+   "Gravelstone Brakes"
+  ],
+  "collage": [
+   "Sala Photo Studio",
+   "Sanderson Island Estates",
+   "Last Seat Auto Repair"
+  ]
+ },
+ {
+  "id": "blue-2",
+  "color": "Blue",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_blue_2.png",
+  "sponsors": [
+   "Kemp Typewriters",
+   "Sanderson Island Estates",
+   "Five Elements Lubricants",
+   "SixGear Transmissions",
+   "Copilot Notes"
+  ],
+  "collage": [
+   "Last Seat Auto Repair",
+   "SafeAxle Insurance",
+   "Island Daily Press"
+  ]
+ },
+ {
+  "id": "blue-3",
+  "color": "Blue",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_blue_3.png",
+  "sponsors": [
+   "Sala Photo Studio",
+   "SafeAxle Insurance",
+   "Flying Cab Co.",
+   "Gravelstone Brakes",
+   "Hexa Maps"
+  ],
+  "collage": [
+   "Island Daily Press",
+   "Kemp Typewriters",
+   "Sanderson Island Estates"
+  ]
+ },
+ {
+  "id": "blue-4",
+  "color": "Blue",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_blue_4.png",
+  "sponsors": [
+   "Sanderson Island Estates",
+   "Kemp Typewriters",
+   "Multipass Fuel Card",
+   "Copilot Notes",
+   "SixGear Transmissions"
+  ],
+  "collage": [
+   "Sala Photo Studio",
+   "Last Seat Auto Repair",
+   "SafeAxle Insurance"
+  ]
+ },
+ {
+  "id": "green-1",
+  "color": "Green",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_green_1.png",
+  "sponsors": [
+   "Golden Toaster Appliances",
+   "So Say We All Insurance",
+   "Lightspeed Fuels",
+   "Hexa Maps",
+   "Gravelstone Brakes"
+  ],
+  "collage": [
+   "Caprica Coffee",
+   "Ambrosia Fizz",
+   "Pyramid League"
+  ]
+ },
+ {
+  "id": "green-2",
+  "color": "Green",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_green_2.png",
+  "sponsors": [
+   "So Say We All Insurance",
+   "Ambrosia Fizz",
+   "Jump Drive Couriers",
+   "SixGear Transmissions",
+   "Copilot Notes"
+  ],
+  "collage": [
+   "Pyramid League",
+   "Halo Helmets",
+   "Golden Toaster Appliances"
+  ]
+ },
+ {
+  "id": "green-3",
+  "color": "Green",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_green_3.png",
+  "sponsors": [
+   "Caprica Coffee",
+   "Halo Helmets",
+   "Hyperlane Navigation",
+   "Gravelstone Brakes",
+   "Hexa Maps"
+  ],
+  "collage": [
+   "Golden Toaster Appliances",
+   "So Say We All Insurance",
+   "Ambrosia Fizz"
+  ]
+ },
+ {
+  "id": "green-4",
+  "color": "Green",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_green_4.png",
+  "sponsors": [
+   "Ambrosia Fizz",
+   "So Say We All Insurance",
+   "Lightspeed Fuels",
+   "Copilot Notes",
+   "SixGear Transmissions"
+  ],
+  "collage": [
+   "Caprica Coffee",
+   "Pyramid League",
+   "Halo Helmets"
+  ]
+ },
+ {
+  "id": "orange-1",
+  "color": "Orange",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_orange_1.png",
+  "sponsors": [
+   "Twelve Parsec Couriers",
+   "Never Tell Me The Odds Insurance",
+   "Lightspeed Fuels",
+   "Hexa Maps",
+   "Gravelstone Brakes"
+  ],
+  "collage": [
+   "Carbon Freeze Coolant",
+   "Hunk of Junk Salvage",
+   "Sabacc Night Card Club"
+  ]
+ },
+ {
+  "id": "orange-2",
+  "color": "Orange",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_orange_2.png",
+  "sponsors": [
+   "Never Tell Me The Odds Insurance",
+   "Hunk of Junk Salvage",
+   "Jump Drive Couriers",
+   "SixGear Transmissions",
+   "Copilot Notes"
+  ],
+  "collage": [
+   "Sabacc Night Card Club",
+   "Bad Feeling Security",
+   "Fuzzball Pet Grooming"
+  ]
+ },
+ {
+  "id": "orange-3",
+  "color": "Orange",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_orange_3.png",
+  "sponsors": [
+   "Carbon Freeze Coolant",
+   "Bad Feeling Security",
+   "Hyperlane Navigation",
+   "Gravelstone Brakes",
+   "Hexa Maps"
+  ],
+  "collage": [
+   "Fuzzball Pet Grooming",
+   "Twelve Parsec Couriers",
+   "Never Tell Me The Odds Insurance"
+  ]
+ },
+ {
+  "id": "orange-4",
+  "color": "Orange",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_orange_4.png",
+  "sponsors": [
+   "Hunk of Junk Salvage",
+   "Twelve Parsec Couriers",
+   "Lightspeed Fuels",
+   "Copilot Notes",
+   "SixGear Transmissions"
+  ],
+  "collage": [
+   "Never Tell Me The Odds Insurance",
+   "Carbon Freeze Coolant",
+   "Sabacc Night Card Club"
+  ]
+ },
+ {
+  "id": "purple-1",
+  "color": "Purple",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_purple_1.png",
+  "sponsors": [
+   "Earl Grey, Hot",
+   "Make-It-So Tools",
+   "Lightspeed Fuels",
+   "Hexa Maps",
+   "Gravelstone Brakes"
+  ],
+  "collage": [
+   "Engage Energy",
+   "Number One Insurance",
+   "Ten Forward Lounge"
+  ]
+ },
+ {
+  "id": "purple-2",
+  "color": "Purple",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_purple_2.png",
+  "sponsors": [
+   "Make-It-So Tools",
+   "Number One Insurance",
+   "Jump Drive Couriers",
+   "SixGear Transmissions",
+   "Copilot Notes"
+  ],
+  "collage": [
+   "Ten Forward Lounge",
+   "Holodeck Racing Sims",
+   "Riker's Trombone Jazz Club"
+  ]
+ },
+ {
+  "id": "purple-3",
+  "color": "Purple",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_purple_3.png",
+  "sponsors": [
+   "Engage Energy",
+   "Holodeck Racing Sims",
+   "Hyperlane Navigation",
+   "Gravelstone Brakes",
+   "Hexa Maps"
+  ],
+  "collage": [
+   "Riker's Trombone Jazz Club",
+   "Replicator Snacks",
+   "Earl Grey, Hot"
+  ]
+ },
+ {
+  "id": "purple-4",
+  "color": "Purple",
+  "car": "renault_5_turbo",
+  "car_name": "Renault 5 Turbo",
+  "model": "models/cars/painted/wrc/renault_5_turbo.obj",
+  "texture": "models/cars/painted/wrc/renault_5_turbo_purple_4.png",
+  "sponsors": [
+   "Number One Insurance",
+   "Replicator Snacks",
+   "Lightspeed Fuels",
+   "Copilot Notes",
+   "SixGear Transmissions"
+  ],
+  "collage": [
+   "Earl Grey, Hot",
+   "Make-It-So Tools",
+   "Engage Energy"
   ]
  }
 ]

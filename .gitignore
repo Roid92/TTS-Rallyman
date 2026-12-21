@@ -2,3 +2,5 @@ custom_files/
 tests/node_modules/
 .pnpm-store/
 __pycache__/
+# generated livery sheets (tools/make_liveries.py)
+sponsors/liveries/*.svg

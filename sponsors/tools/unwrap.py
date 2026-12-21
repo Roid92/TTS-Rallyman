@@ -15,7 +15,7 @@ Side, top, front and back views share one scale (px per model unit), so a livery
 proportions between views. Each view is seen from outside, so text reads correctly on it:
 the right side has the front on the right, the left side has it on the left.
 
-The car models with their own UVs (made in Blender, models/cars/livery/<car>.obj) are painted by
+The car models with their own UVs (made in Blender, models/cars/painted/wrc/<car>.obj) are painted by
 tools/bake_livery.py: it uses this module's sheet layout and projection.
 """
 import math

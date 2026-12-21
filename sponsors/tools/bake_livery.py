@@ -3,7 +3,7 @@
 
 The livery is designed on a "view sheet": the car seen from the right, left, top, front and back
 (see unwrap.make_layout, the same sheet the guides are drawn on). This module takes a car model
-with UVs and materials (models/cars/livery/<car>.obj) and, for every texel of the texture, finds
+with UVs and materials (models/cars/painted/wrc/<car>.obj) and, for every texel of the texture, finds
 the point of the car it belongs to, the view that point faces (by its triangle's normal) and the
 pixel of the sheet it falls on. So the design is independent of how the islands lie in the UVs.
 
@@ -24,7 +24,7 @@ import zlib
 import unwrap
 
 ROOT = unwrap.ROOT
-MODELS = os.path.join(ROOT, "models", "cars", "livery")
+MODELS = os.path.join(ROOT, "models", "cars", "painted", "wrc")
 GUIDES = os.path.join(ROOT, "sponsors", "liveries", "guides")
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 
