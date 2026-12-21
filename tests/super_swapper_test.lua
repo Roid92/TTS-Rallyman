@@ -1,0 +1,73 @@
+-- target: Super Swapper.7de799.lua
+-- Super Swapper: a click on a colour seats the clicker there (or swaps two seated players),
+-- also when the clicker is a spectator (Grey) or the Game Master (Black).
+
+local function setup()
+    mock_reset()
+    self = mock_object({guid = "7de799", name = "Super Swapper"})
+    onLoad()
+    CHAT = {}
+end
+
+test("spectator_takes_empty_seat", function()
+    setup()
+    local anna = mock_player("1", "Grey")
+    swapPlayerRed(anna)
+    run_waits(1)
+    eq(anna.color, "Red")
+end)
+
+test("game_master_takes_empty_seat", function()
+    setup()
+    local anna = mock_player("1", "Black")
+    swapPlayerBlue(anna)
+    run_waits(1)
+    eq(anna.color, "Blue")
+end)
+
+test("seated_player_moves_to_empty_seat", function()
+    setup()
+    local anna = mock_player("1", "Green")
+    swapPlayerRed(anna)
+    run_waits(1)
+    eq(anna.color, "Red")
+end)
+
+test("seated_players_swap", function()
+    setup()
+    local anna, ben = mock_player("1", "Blue"), mock_player("2", "Red")
+    swapPlayerRed(anna)
+    run_waits(1)
+    eq(anna.color, "Red")
+    eq(ben.color, "Blue")
+end)
+
+test("spectator_cannot_take_a_taken_seat", function()
+    setup()
+    local anna, ben = mock_player("1", "Grey"), mock_player("2", "Red")
+    swapPlayerRed(anna)
+    run_waits(1)
+    eq(anna.color, "Grey")
+    eq(ben.color, "Red")
+    eq(last_chat().to, "Grey")
+    eq(last_chat().text, "Red is taken by Player 2.")
+end)
+
+test("game_master_cannot_take_a_taken_seat", function()
+    setup()
+    local anna, ben = mock_player("1", "Black"), mock_player("2", "Red")
+    swapPlayerRed(anna)
+    run_waits(1)
+    eq(anna.color, "Black")
+    eq(ben.color, "Red")
+    eq(last_chat().text, "Red is taken by Player 2.")
+end)
+
+test("own_colour_does_nothing", function()
+    setup()
+    local anna = mock_player("1", "Red")
+    swapPlayerRed(anna)
+    run_waits(1)
+    eq(anna.color, "Red")
+    eq(#CHAT, 0)
+end)

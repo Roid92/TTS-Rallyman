@@ -1,4 +1,4 @@
--- Super Swapper: lets a seated player swap seats with another colour (UI in super_swapper.xml).
+-- Super Swapper: seats the clicker on a colour or swaps two seated players (UI in super_swapper.xml).
 function onLoad()
     swapcards = false --Swap cards when swapping colors?
 end
@@ -40,65 +40,51 @@ function swapPlayerBrown(player)
     swapPlayers(player, "Brown")
 end
 
+-- a = the clicking player (any colour, also Grey spectators and the Black Game Master),
+-- bColor = the colour clicked on the panel.
+-- Free seat: the clicker just sits there. Taken seat: two seated players swap; a spectator or
+-- the GM is not allowed to push a player out of the seat (or hand them the GM seat).
 function swapPlayers(a, bColor)
-    b = Player[bColor]
-    aColor = a.color
+    local aColor = a.color
+    if aColor == bColor then return end
 
-	if aColor == "Black" or bColor == "Black" then
-        broadcastToColor("GM does not swap!", aColor)
-        return
-    end
-
-    colorPlayer = Player[bColor]
-    if colorPlayer.getHandCount() == 0 then
+    local b = Player[bColor]
+    if b.getHandCount() == 0 then
         broadcastToColor(bColor .. " seat is not available", aColor)
         return
     end
 
-    aHandObjects = a.getHandObjects()
-    bHandObjects = b.getHandObjects()
+    if not b.seated then
+        a.changeColor(bColor)
+        return
+    end
 
-    aID = a.steam_id
-    bID = b.steam_id
+    if aColor == "Grey" or aColor == "Black" then
+        broadcastToColor(bColor .. " is taken by " .. tostring(b.steam_name) .. ".", aColor)
+        return
+    end
+
+    local aID, bID = a.steam_id, b.steam_id
+    local aHandObjects = swapcards and a.getHandObjects() or {}
+    local bHandObjects = swapcards and b.getHandObjects() or {}
 
     a.changeColor("Grey")
     b.changeColor("Grey")
 
     if swapcards then
-
-        for _,obj in ipairs(aHandObjects) do
-            obj.deal(1, bColor)
-        end
-
-        local dealBtoA = function()
-                for _,obj in ipairs(bHandObjects) do
-                    obj.deal(1, aColor)
-                end
-            end
-
-        Wait.time(dealBtoA, 0.2)
-
+        for _, obj in ipairs(aHandObjects) do obj.deal(1, bColor) end
+        Wait.time(function()
+            for _, obj in ipairs(bHandObjects) do obj.deal(1, aColor) end
+        end, 0.2)
     end
 
-
-
-    local seatPlayersBack = function()
-            for _,spectator in pairs(Player.getSpectators()) do
-                if spectator.steam_id == aID then
-                    spectator.changeColor(bColor)
-                    break
-                end
-            end
-
-            for _,spectator in pairs(Player.getSpectators()) do
-                if spectator.steam_id == bID then
-                    spectator.changeColor(aColor)
-                    break
-                end
-            end
+    -- Both are spectators now: seat each on the other's colour.
+    Wait.time(function()
+        for _, spectator in pairs(Player.getSpectators()) do
+            if spectator.steam_id == aID then spectator.changeColor(bColor) end
         end
-
-    Wait.time(seatPlayersBack, 0.4)
-
-
+        for _, spectator in pairs(Player.getSpectators()) do
+            if spectator.steam_id == bID then spectator.changeColor(aColor) end
+        end
+    end, 0.4)
 end

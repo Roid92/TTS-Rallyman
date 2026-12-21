@@ -351,9 +351,13 @@ Player = setmetatable({
         return r
     end,
 }, {__index = function(_, color)
+    local seated_player
+    for _, p in ipairs(MOCK_PLAYERS) do if p.color == color then seated_player = p end end
     return {
         color = color,
-        steam_name = color .. " player",
+        seated = seated_player ~= nil,
+        steam_id = seated_player and seated_player.steam_id,
+        steam_name = seated_player and seated_player.steam_name or color .. " player",
         getHandTransform = function(i)
             local zone = mock_hand_zones(color)[i or 1]
             if zone == nil then return nil end
@@ -366,9 +370,17 @@ Player = setmetatable({
         getHandCount = function() return #mock_hand_zones(color) end,
         getHoldingObjects = function() return MOCK_HOLDING[color] or {} end,
         getPointerPosition = function() return vec(0, 1, 0) end,
-        changeColor = function() end,
+        changeColor = function(new_color) if seated_player then seated_player.changeColor(new_color) end end,
     }
 end})
+
+-- A connected player (also what Player.getPlayers/getSpectators and XML onClick hand out).
+function mock_player(steam_id, color)
+    local p = {steam_id = steam_id, steam_name = "Player " .. steam_id, color = color}
+    function p.changeColor(new_color) p.color = new_color end
+    MOCK_PLAYERS[#MOCK_PLAYERS + 1] = p
+    return p
+end
 
 ---------------------------------------------------------------- misc globals
 Color = {fromString = function(name) return {name = name} end}
