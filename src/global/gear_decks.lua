@@ -13,7 +13,9 @@ function randomize_decks_onload()
                 click_function = 'deck_take_card' .. name,
                 function_owner = Global,
                 label          = "Take\n↓ "..name.." ↓",
-                position       = {-info.relpos[1],info.relpos[2]-0.3,info.relpos[3]-0.019},
+                -- 0.0221 from the deck centre: TTS 2.0 draws buttons larger, at 0.019 the button reached
+                -- over the top of the deck and the deck took the clicks (tests/button_layout_test.lua)
+                position       = {-info.relpos[1],info.relpos[2]-0.3,info.relpos[3]-0.0221},
                 rotation       = {0,0,180},
                 scale          = {0.015,0.015,0.015},
                 width          = 700,

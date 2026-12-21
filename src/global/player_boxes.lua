@@ -48,7 +48,7 @@ function player_box_onload()
         for k, v in pairs(common) do update[k] = v end
         update.click_function = "box_update_time_" .. color
         update.label = "Update\nTime"
-        update.width = 700
+        update.width = 540                -- TTS 2.0 draws buttons larger: 700 touched the display
         update.position = table_button_position({place.update[1], TIME_BUTTON_Y, place.update[2]})
         update.tooltip = "Click to calculate " .. color .. "'s time from the cards and Second tokens in both hands.\nRight click to clear."
         table_button_add(update)
