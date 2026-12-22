@@ -95,6 +95,13 @@ COLOURS = ["Red", "Yellow", "Blue", "Green", "Orange", "Purple"]
 FENDER_PAIRS = [(0, 2), (1, 3), (2, 0), (3, 1)]
 
 
+# hand-picked changes to the generated liveries: id -> fields
+OVERRIDES = {
+    "purple-4": {"title": "rikers-trombone-jazz-club"},
+    "orange-4": {"title": "fuzzball-pet-grooming"},
+}
+
+
 def make_liveries(car):
     """4 liveries per colour. The colour's own sponsors take the big places in turn (hood + side,
     the band, then the collage on the back), the team's sponsors the rear side windows, the common
@@ -115,6 +122,7 @@ def make_liveries(car):
                         "band": band, "accent": accent,
                         "title": pick[0], "second": pick[1], "team": team[k % len(team)],
                         "stickers": [common[r], common[l]], "collage": pick[2:]})
+            out[-1].update(OVERRIDES.get(out[-1]["id"], {}))
     return out
 
 
