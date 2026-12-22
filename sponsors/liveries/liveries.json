@@ -17,7 +17,8 @@
    "Cloud Burst Weather",
    "New Earth Army Surplus",
    "Wall Walk Climbing"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nSparkly Eyes Optics\nStaring Goat Dairy\nMultipass Fuel Card\nHexa Maps\nGravelstone Brakes\nCloud Burst Weather\nNew Earth Army Surplus\nWall Walk Climbing"
  },
  {
   "id": "red-2",
@@ -37,7 +38,8 @@
    "Wall Walk Climbing",
    "Remote View Cameras",
    "Sparkly Eyes Optics"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nStaring Goat Dairy\nNew Earth Army Surplus\nFive Elements Lubricants\nSixGear Transmissions\nCopilot Notes\nWall Walk Climbing\nRemote View Cameras\nSparkly Eyes Optics"
  },
  {
   "id": "red-3",
@@ -57,7 +59,8 @@
    "Sparkly Eyes Optics",
    "Staring Goat Dairy",
    "New Earth Army Surplus"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nCloud Burst Weather\nRemote View Cameras\nFlying Cab Co.\nGravelstone Brakes\nHexa Maps\nSparkly Eyes Optics\nStaring Goat Dairy\nNew Earth Army Surplus"
  },
  {
   "id": "red-4",
@@ -77,7 +80,8 @@
    "Cloud Burst Weather",
    "Wall Walk Climbing",
    "Remote View Cameras"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nNew Earth Army Surplus\nStaring Goat Dairy\nMultipass Fuel Card\nCopilot Notes\nSixGear Transmissions\nCloud Burst Weather\nWall Walk Climbing\nRemote View Cameras"
  },
  {
   "id": "yellow-1",
@@ -97,7 +101,8 @@
    "Big Bada Boom Fireworks",
    "Meat Popsicle Ice Cream",
    "Chicken Good Grill"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nSupergreen Energy\nRhod Radio\nMultipass Fuel Card\nHexa Maps\nGravelstone Brakes\nBig Bada Boom Fireworks\nMeat Popsicle Ice Cream\nChicken Good Grill"
  },
  {
   "id": "yellow-2",
@@ -117,7 +122,8 @@
    "Chicken Good Grill",
    "Paradise Liner Cruises",
    "Blue Diva Opera"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nRhod Radio\nMeat Popsicle Ice Cream\nFive Elements Lubricants\nSixGear Transmissions\nCopilot Notes\nChicken Good Grill\nParadise Liner Cruises\nBlue Diva Opera"
  },
  {
   "id": "yellow-3",
@@ -137,7 +143,8 @@
    "Blue Diva Opera",
    "Picket Fence Construction",
    "Supergreen Energy"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nBig Bada Boom Fireworks\nParadise Liner Cruises\nFlying Cab Co.\nGravelstone Brakes\nHexa Maps\nBlue Diva Opera\nPicket Fence Construction\nSupergreen Energy"
  },
  {
   "id": "yellow-4",
@@ -157,7 +164,8 @@
    "Supergreen Energy",
    "Rhod Radio",
    "Big Bada Boom Fireworks"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nMeat Popsicle Ice Cream\nPicket Fence Construction\nMultipass Fuel Card\nCopilot Notes\nSixGear Transmissions\nSupergreen Energy\nRhod Radio\nBig Bada Boom Fireworks"
  },
  {
   "id": "blue-1",
@@ -177,7 +185,8 @@
    "Sala Photo Studio",
    "Sanderson Island Estates",
    "Last Seat Auto Repair"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nIsland Daily Press\nKemp Typewriters\nMultipass Fuel Card\nHexa Maps\nGravelstone Brakes\nSala Photo Studio\nSanderson Island Estates\nLast Seat Auto Repair"
  },
  {
   "id": "blue-2",
@@ -197,7 +206,8 @@
    "Last Seat Auto Repair",
    "SafeAxle Insurance",
    "Island Daily Press"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nKemp Typewriters\nSanderson Island Estates\nFive Elements Lubricants\nSixGear Transmissions\nCopilot Notes\nLast Seat Auto Repair\nSafeAxle Insurance\nIsland Daily Press"
  },
  {
   "id": "blue-3",
@@ -217,7 +227,8 @@
    "Island Daily Press",
    "Kemp Typewriters",
    "Sanderson Island Estates"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nSala Photo Studio\nSafeAxle Insurance\nFlying Cab Co.\nGravelstone Brakes\nHexa Maps\nIsland Daily Press\nKemp Typewriters\nSanderson Island Estates"
  },
  {
   "id": "blue-4",
@@ -237,7 +248,8 @@
    "Sala Photo Studio",
    "Last Seat Auto Repair",
    "SafeAxle Insurance"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nSanderson Island Estates\nKemp Typewriters\nMultipass Fuel Card\nCopilot Notes\nSixGear Transmissions\nSala Photo Studio\nLast Seat Auto Repair\nSafeAxle Insurance"
  },
  {
   "id": "green-1",
@@ -257,7 +269,8 @@
    "Caprica Coffee",
    "Ambrosia Fizz",
    "Pyramid League"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nGolden Toaster Appliances\nSo Say We All Insurance\nLightspeed Fuels\nHexa Maps\nGravelstone Brakes\nCaprica Coffee\nAmbrosia Fizz\nPyramid League"
  },
  {
   "id": "green-2",
@@ -277,7 +290,8 @@
    "Pyramid League",
    "Halo Helmets",
    "Golden Toaster Appliances"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nSo Say We All Insurance\nAmbrosia Fizz\nJump Drive Couriers\nSixGear Transmissions\nCopilot Notes\nPyramid League\nHalo Helmets\nGolden Toaster Appliances"
  },
  {
   "id": "green-3",
@@ -297,7 +311,8 @@
    "Golden Toaster Appliances",
    "So Say We All Insurance",
    "Ambrosia Fizz"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nCaprica Coffee\nHalo Helmets\nHyperlane Navigation\nGravelstone Brakes\nHexa Maps\nGolden Toaster Appliances\nSo Say We All Insurance\nAmbrosia Fizz"
  },
  {
   "id": "green-4",
@@ -317,7 +332,8 @@
    "Caprica Coffee",
    "Pyramid League",
    "Halo Helmets"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nAmbrosia Fizz\nSo Say We All Insurance\nLightspeed Fuels\nCopilot Notes\nSixGear Transmissions\nCaprica Coffee\nPyramid League\nHalo Helmets"
  },
  {
   "id": "orange-1",
@@ -337,7 +353,8 @@
    "Carbon Freeze Coolant",
    "Hunk of Junk Salvage",
    "Sabacc Night Card Club"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nTwelve Parsec Couriers\nNever Tell Me The Odds Insurance\nLightspeed Fuels\nHexa Maps\nGravelstone Brakes\nCarbon Freeze Coolant\nHunk of Junk Salvage\nSabacc Night Card Club"
  },
  {
   "id": "orange-2",
@@ -357,7 +374,8 @@
    "Sabacc Night Card Club",
    "Bad Feeling Security",
    "Fuzzball Pet Grooming"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nNever Tell Me The Odds Insurance\nHunk of Junk Salvage\nJump Drive Couriers\nSixGear Transmissions\nCopilot Notes\nSabacc Night Card Club\nBad Feeling Security\nFuzzball Pet Grooming"
  },
  {
   "id": "orange-3",
@@ -377,7 +395,8 @@
    "Fuzzball Pet Grooming",
    "Twelve Parsec Couriers",
    "Never Tell Me The Odds Insurance"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nCarbon Freeze Coolant\nBad Feeling Security\nHyperlane Navigation\nGravelstone Brakes\nHexa Maps\nFuzzball Pet Grooming\nTwelve Parsec Couriers\nNever Tell Me The Odds Insurance"
  },
  {
   "id": "orange-4",
@@ -397,7 +416,8 @@
    "Never Tell Me The Odds Insurance",
    "Carbon Freeze Coolant",
    "Sabacc Night Card Club"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nFuzzball Pet Grooming\nTwelve Parsec Couriers\nLightspeed Fuels\nCopilot Notes\nSixGear Transmissions\nNever Tell Me The Odds Insurance\nCarbon Freeze Coolant\nSabacc Night Card Club"
  },
  {
   "id": "purple-1",
@@ -417,7 +437,8 @@
    "Engage Energy",
    "Number One Insurance",
    "Ten Forward Lounge"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nEarl Grey, Hot\nMake-It-So Tools\nLightspeed Fuels\nHexa Maps\nGravelstone Brakes\nEngage Energy\nNumber One Insurance\nTen Forward Lounge"
  },
  {
   "id": "purple-2",
@@ -437,7 +458,8 @@
    "Ten Forward Lounge",
    "Holodeck Racing Sims",
    "Riker's Trombone Jazz Club"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nMake-It-So Tools\nNumber One Insurance\nJump Drive Couriers\nSixGear Transmissions\nCopilot Notes\nTen Forward Lounge\nHolodeck Racing Sims\nRiker's Trombone Jazz Club"
  },
  {
   "id": "purple-3",
@@ -457,7 +479,8 @@
    "Riker's Trombone Jazz Club",
    "Replicator Snacks",
    "Earl Grey, Hot"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nEngage Energy\nHolodeck Racing Sims\nHyperlane Navigation\nGravelstone Brakes\nHexa Maps\nRiker's Trombone Jazz Club\nReplicator Snacks\nEarl Grey, Hot"
  },
  {
   "id": "purple-4",
@@ -477,6 +500,7 @@
    "Earl Grey, Hot",
    "Make-It-So Tools",
    "Engage Energy"
-  ]
+  ],
+  "description": "Real length 3.66 m.\nSponsors:\nRiker's Trombone Jazz Club\nReplicator Snacks\nLightspeed Fuels\nCopilot Notes\nSixGear Transmissions\nEarl Grey, Hot\nMake-It-So Tools\nEngage Energy"
  }
 ]

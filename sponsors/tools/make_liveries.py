@@ -754,6 +754,27 @@ def bake_hex(c):
 RESERVED = {"flat-out-energy"}
 
 
+# the cars' descriptions in TTS start with the real length (as in the save)
+REAL_LENGTH = {"renault_5_turbo": "3.66", "lancia_abarth_037": "3.92"}
+
+
+def sponsors_in_order(lv):
+    """The livery's sponsors for the description: the hood (main), the side band (also on the rear
+    window), the rear side windows, then the front fenders and the collage on the back. Flat Out
+    Energy (rear bumper of every car) is left out."""
+    out = []
+    for slug in [lv["title"], lv["second"], lv["team"], *lv["stickers"], *lv["collage"]]:
+        if slug not in out and slug not in RESERVED:
+            out.append(slug)
+    return out
+
+
+def description(lv, names):
+    """The text for the car's Description in TTS: real length, then the sponsors, one per line."""
+    return "\n".join([f'Real length {REAL_LENGTH[lv["car"]]} m.', "Sponsors:"]
+                     + [names.get(slug, slug) for slug in sponsors_in_order(lv)])
+
+
 def texture_path(lv):
     return os.path.join(PAINTED, f'{lv["car"]}_{lv["id"].replace("-", "_")}.png')
 
@@ -805,10 +826,18 @@ def main():
                  "texture": "models/" + os.path.relpath(texture_path(lv), os.path.join(ROOT, "models")),
                  "sponsors": [names.get(slug, slug) for slug in
                               [lv["title"], lv["second"], lv["team"]] + lv["stickers"]],
-                 "collage": [names.get(slug, slug) for slug in lv["collage"]]}
+                 "collage": [names.get(slug, slug) for slug in lv["collage"]],
+                 "description": description(lv, names)}
                 for lv in liveries]
     with open(os.path.join(OUT, "liveries.json"), "w") as f:
         json.dump(manifest, f, indent=1, ensure_ascii=False)
+    # the descriptions, to paste into TTS
+    for car in {lv["car"] for lv in liveries}:
+        with open(os.path.join(PAINTED, f"{car}_descriptions.txt"), "w") as f:
+            f.write(f"# {CAR_NAMES[car]}: the cars' Description in TTS, per livery (tools/make_liveries.py)\n")
+            for lv in liveries:
+                if lv["car"] == car:
+                    f.write(f'\n## {os.path.basename(texture_path(lv))}\n{description(lv, names)}\n')
 
 
 if __name__ == "__main__":
