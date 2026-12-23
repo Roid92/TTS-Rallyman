@@ -76,6 +76,33 @@ CARS = {
         "top": {"roof": (240, 1215, 790, 1590), "hood": (940, 1162, 1290, 1638)},
         "rim": "#f2f2f2",
     },
+    # Coupe with a big rear wing: round lamps, mudflaps, the rear window seen from above, flat wheel
+    # discs. Right side: wheels (234, 314) and (1098, 314) r 110, arches from y ~ 192; sill to 372.
+    "lancia_abarth_037": {
+        "belt": 152, "sill": 372,
+        # low on the nose, level along the door, over the rear arch, then level round the rear corner
+        "swoosh": "M 1370 318 L 1215 318 C 1100 318 1060 282 985 282 L 570 282 C 450 282 410 244 350 216 "
+                  "C 310 198 285 192 234 192 C 180 192 160 205 110 205 L 0 205",
+        "swoosh_bottom": 380,
+        "back_wrap": {"band": (205, 228), "stripes_over": 158, "bottom": 275},
+        "front_line": 318, "wide_logos": True,
+        "spots": {"title": (450, 158, 890, 244), "second": (380, 288, 965, 370),
+                  "nose": (1206, 212, 1338, 284)},                # a common sticker ahead of the front wheel
+        "front": {"plate": None},
+        "back": {"plate": None, "bumper_banner": ("flat-out-energy", (1450, 690, 1968, 752)),
+                 "tail": [(1421, 627, 122, 44, "left"), (1877, 627, 122, 44, "right")], "tail_shares": (0.40, 0.42, 0.18),
+                 "wing": (1452, 518, 1964, 572),                  # the team sponsor on the wing's rear face
+                 "collage": [(1595, 580, 1825, 682)]},
+        "top": {"roof": (437, 1022, 748, 1346), "panel": (478, 1091, 718, 1276), "roof_from": 437,
+                "hood": (935, 935, 1330, 1430),
+                "wing": [(44, 930, 138, 1180), (44, 1190, 138, 1440)]},     # two more stickers on top of the wing
+        "mudflap": [(1396, 779, 1504, 823), (1916, 779, 2024, 823)],         # below the bumper, seen from behind
+        "rim": "#f2f2f2", "flat_rims": True, "own_bumper_sheet": True,
+        "side_window_logo": False, "grille": "two_part",
+        # the raised intakes behind the rear side windows, seen from above (right side; mirrored to
+        # the left): dark, with a thin line round them
+        "intakes": [(406, 1367), (388, 1399), (372, 1431), (356, 1460), (278, 1437), (178, 1396), (179, 1376), (301, 1371)],
+    },
 }
 
 # Colour schemes per car colour, 4 liveries each: (band, accent). The band is the swoosh along the
@@ -89,6 +116,7 @@ SCHEMES = {
     "Orange": [("#ffffff", "#1d1d3f"), ("#161616", "#ffffff"), ("#1d3557", "#ffffff"), ("#ffffff", "#161616")],
     "Purple": [("#ffffff", "#2b0a3d"), ("#161616", "#c0c0c0"), ("#f2b705", "#2b0a3d"), ("#ffffff", "#161616")],
 }
+INTAKE = "#15181b"
 INK = {"Yellow": "#161616"}                     # logos on the body; white on the other colours
 COLOURS = ["Red", "Yellow", "Blue", "Green", "Orange", "Purple"]
 # the common stickers on the front fenders (right, left), by the livery's number
@@ -209,6 +237,20 @@ def tight_logo(slug, box, white=True, rotate=0, fill=0.96, ink=None, crop=None):
     return f'<g transform="translate({cx:.1f} {cy:.1f}) rotate({rotate})">{src}</g>'
 
 
+def wide_logo(slug, box, white=True, fill=0.96, ink=None):
+    """The logo in a low, wide box: its icon as high as the box and the words as high next to it
+    (in the logo itself the words are much lower than the icon)."""
+    x0, y0, x1, y1 = box
+    (ix, iy, iw, ih), (wx, wy, ww, wh) = icon_box(slug), words_box(slug)
+    h = (y1 - y0) * fill
+    w_icon, gap = h * iw / ih, h * 0.06
+    w_words = min(x1 - x0 - w_icon - gap, h * ww / wh)
+    x = (x0 + x1 - w_icon - gap - w_words) / 2
+    return (tight_logo(slug, (x, y0, x + w_icon, y1), white=white, fill=1.0, ink=ink, crop=(ix, iy, iw, ih))
+            + tight_logo(slug, (x + w_icon + gap, y0, x + w_icon + gap + w_words, y1), white=white, fill=1.0, ink=ink,
+                         crop=(wx, wy, ww, wh)))
+
+
 def word_texts(slug):
     """The logo's words: (x, y, font size, text length) of its text lines with letters, right of
     the icon (x >= 120; letters or digits further left are part of the icon)."""
@@ -293,10 +335,10 @@ def light(shape, fill, ring="#3a3a3a"):
     return rect(x, y, w, h, ring, 'rx="6"') + rect(x + 5, y + 5, w - 10, h - 10, fill, 'rx="4"')
 
 
-def tail_light(x, y, w, h, edge):
+def tail_light(x, y, w, h, edge, shares=(0.34, 0.42, 0.24)):
     """A rear light: amber indicator at the car's edge, red stop/tail light, white reversing light
     toward the middle (dim, as when off), in a dark frame."""
-    parts = [(0.34, "#b8751e"), (0.42, "#9e1418"), (0.24, "#d2d0c6")]
+    parts = list(zip(shares, ("#b8751e", "#9e1418", "#d2d0c6")))
     if edge == "right":
         parts = parts[::-1]
     out = [rect(x, y, w, h, "#1a1a1a", 'rx="5"')]
@@ -409,14 +451,18 @@ def side_logos(car, lv, mirror_x=None):
     sp = car["spots"]
     out = []
     mirror = (lambda b: (2 * mirror_x - b[2], b[1], 2 * mirror_x - b[0], b[3])) if mirror_x is not None else (lambda b: b)
-    out.append(tight_logo(lv["title"], mirror(sp["title"]), ink=ink(lv)))
+    big = wide_logo if car.get("wide_logos") else tight_logo
+    out.append(big(lv["title"], mirror(sp["title"]), ink=ink(lv)))
     if not car.get("second_pad"):
         on_band = band_ink(lv)                     # None: the colour logo (on a white band)
-        out.append(tight_logo(lv["second"], mirror(sp["second"]), white=on_band is not None, fill=1.0, ink=on_band))
+        out.append(big(lv["second"], mirror(sp["second"]), white=on_band is not None, fill=1.0, ink=on_band))
     stickers = lv["stickers"]
     if "fender" in sp and stickers:                # right side: the first common sticker, left: the second
         slug = stickers[1 % len(stickers)] if mirror_x is not None else stickers[0]
         out.append(tight_logo(slug, mirror(sp["fender"]), ink=ink(lv)))
+    if "nose" in sp:
+        slug = stickers[1 % len(stickers)] if mirror_x is not None else stickers[0]
+        out.append(stacked(slug, mirror(sp["nose"]), ink=ink(lv)))
     if "team" in sp:
         out.append(tight_logo(lv["team"], mirror(sp["team"]), ink=ink(lv)))
     if car.get("second_pad"):
@@ -492,26 +538,41 @@ def material_shapes(model, material, fill):
     return "".join(poly(pts, fill, f'stroke="{fill}" stroke-width="1"') for pts, _, _ in model.sheet_tris(material=material))
 
 
-def bumper_banner(model, view, slug):
-    """A sponsor across the whole bumper: its icon, then its name in one line, in white."""
-    pieces = model.pieces(view, "bumper")
-    pts = pieces[0]                                  # the bumper's main bar
+def bumper_banner(model, view, slug, colour="#ffffff"):
+    """A sponsor across the whole bumper: its icon, then its name in one line."""
+    pts = model.pieces(view, "bumper")[0]            # the bumper's main bar
     x0, x1 = min(p[0] for p in pts), max(p[0] for p in pts)
     y0, y1 = min(p[1] for p in pts), max(p[1] for p in pts)
-    h = y1 - y0
     pad = (x1 - x0) * 0.08
+    return banner(slug, (x0 + pad, y0, x1 - pad, y1), colour)
+
+
+def banner(slug, box, colour="#ffffff", stretch=None):
+    """Icon and name in one line across a box; stretch: no wider letters than this (of their size)."""
+    x0, y0, x1, y1 = box
+    h = y1 - y0
     icon = h * 0.84
     iw = icon * 188 / 200
     name = sponsor_names().get(slug, slug).upper()
-    tx = x0 + pad + iw + h * 0.2
     size = h * 0.58
-    return (logo(slug, x0 + pad, y0 + (h - icon) / 2, iw, white=True, part="icon")
-            + f'<text x="{tx:.1f}" y="{y0 + h / 2 + size * 0.36:.1f}" font-size="{size:.1f}" {FONT} fill="#ffffff" '
-              f'textLength="{x1 - pad - tx:.1f}" lengthAdjust="spacingAndGlyphs">{name}</text>')
+    length = x1 - x0 - iw - h * 0.2
+    if stretch:
+        length = min(length, stretch * size * len(name))
+        x0 = (x0 + x1 - (iw + h * 0.2 + length)) / 2
+    tx = x0 + iw + h * 0.2
+    return (logo(slug, x0, y0 + (h - icon) / 2, iw, white=True, part="icon", ink=colour)
+            + f'<text x="{tx:.1f}" y="{y0 + h / 2 + size * 0.36:.1f}" font-size="{size:.1f}" {FONT} fill="{colour}" '
+              f'textLength="{length:.1f}" lengthAdjust="spacingAndGlyphs">{name}</text>')
 
 
-def livery_svg(lv, model):
-    """The body sheet: what the painted parts of the car (body, bumpers, sills, mirrors) show."""
+def spare_common(lv):
+    """The two common stickers that are not on this livery's front fenders."""
+    return [c for c in wrc_sections()["common"] if c not in RESERVED and c not in lv["stickers"]]
+
+
+def livery_svg(lv, model, bumpers=True):
+    """The body sheet: what the painted parts of the car (body, bumpers, sills, mirrors) show.
+    bumpers=False: without the bumpers' shapes, for a body that lies over them in a view."""
     car = CARS[lv["car"]]
     layout = model.layout
     tex, views = layout["tex"], layout["views"]
@@ -531,7 +592,11 @@ def livery_svg(lv, model):
         out.append(rect(fx, y, fw, 12, band_colour(lv)) + rect(fx, y - 9, fw, 7, lv["accent"]) + rect(fx, y + 14, fw, 3, lv["accent"]))
 
     # trim over its own shape
-    out.append(material_shapes(model, "bumper", lv.get("bumper", PLASTIC)))
+    if bumpers:
+        if car.get("own_bumper_sheet"):             # only the bumpers sample this sheet
+            out.append(rect(0, 0, tex, tex, lv.get("bumper", PLASTIC)))
+        else:
+            out.append(material_shapes(model, "bumper", lv.get("bumper", PLASTIC)))
     out.append(material_shapes(model, "sill", lv.get("sill", PLASTIC)))
 
     out.append(side_logos(car, lv))
@@ -546,7 +611,7 @@ def livery_svg(lv, model):
     # roof: stripes and a blank panel; the car's gear number is shown there by the mod's scripts
     rx0, ry0, rx1, ry1 = t["roof"]
     cy = (ry0 + ry1) / 2
-    tx0 = rx0 - 40                                  # from the spoiler: the tail below it stays plain
+    tx0 = t.get("roof_from", rx0 - 40)              # from the spoiler: the tail below it stays plain
     out.append(rect(tx0, cy - 22, rx1 - tx0, 44, lv["accent"]))
     out.append(rect(tx0, cy - 30, rx1 - tx0, 6, band_colour(lv)))
     out.append(rect(tx0, cy + 24, rx1 - tx0, 6, band_colour(lv)))
@@ -554,6 +619,9 @@ def livery_svg(lv, model):
     out.append(rect(tx0, cy + 36, rx1 - tx0, 4, lv["accent"]))
     pl, pw = (rx1 - rx0) * 0.62, (ry1 - ry0) * 0.7       # along the car, across it
     pcx = (rx0 + rx1) / 2
+    if "panel" in t:
+        px0, py0, px1, py1 = t["panel"]
+        pl, pw, pcx, cy = px1 - px0, py1 - py0, (px0 + px1) / 2, (py0 + py1) / 2
     out.append(rect(pcx - pl / 2, cy - pw / 2, pl, pw, "#ffffff",
                     f'rx="{pw * 0.1:.1f}" stroke="{panel_border(lv)}" stroke-width="{pw * 0.04:.1f}"'))
     if "rear" in t:
@@ -561,7 +629,7 @@ def livery_svg(lv, model):
 
     # the swoosh round the rear corners: band and pinstripes level from the edge, the stripes into
     # the tail light, the band under it to a point
-    if car.get("back_wrap"):
+    if car.get("back_wrap") and not (bumpers and car.get("own_bumper_sheet")):      # body only
         bw = car["back_wrap"]
         bx, by, bww, bh = views["back"]["rect"]
         dy = by - ry                                # right view y -> back view y (same scale)
@@ -571,6 +639,15 @@ def livery_svg(lv, model):
             def X(d):
                 return edge + sgn * d
             tail = min((abs(t[0] - edge), abs(t[0] + t[2] - edge)) for t in car["back"]["tail"])[0]
+            if "stripes_over" in bw:                # low lamps: the white fills the corner round them down to
+                low, slant = bw["bottom"] + dy, 0.5     # the bumper, the stripes run above; one slanted end
+                over = bw["stripes_over"]
+                out.append(poly([(X(-20), top), (X(over), top), (X(over + (low - top) * slant), low), (X(-20), low)], band_colour(lv)))
+                for off, w, col in ((11, 10, acc), (25, 4, band_colour(lv)), (33, 3, acc)):
+                    ends = [over - (off + d) * slant for d in (w / 2, -w / 2)]
+                    out.append(poly([(X(-20), top - off - w / 2), (X(ends[0]), top - off - w / 2),
+                                     (X(ends[1]), top - off + w / 2), (X(-20), top - off + w / 2)], col))
+                continue
             out.append(poly([(X(-20), top), (X(bw["tip"]), top), (X(bw["tip"] * 0.55), bot), (X(-20), bot)], band_colour(lv)))
             for off, w, col in ((11, 10, acc), (25, 4, band_colour(lv)), (33, 3, acc)):
                 x0, x1 = sorted((X(-20), X(tail + 6)))
@@ -580,7 +657,7 @@ def livery_svg(lv, model):
     for view in ("front", "back"):
         v = car[view]
         for x, y, w, h, edge in v.get("tail", []):
-            out.append(tail_light(x, y, w, h, edge))
+            out.append(tail_light(x, y, w, h, edge, v.get("tail_shares", (0.34, 0.42, 0.24))))
         if v.get("plate"):
             pcx, py, pw = v["plate"]
             slug = lv["title"] if view == "front" else lv["second"]
@@ -589,6 +666,14 @@ def livery_svg(lv, model):
             out.append(collage(v["collage"], lv["collage"], start=0 if view == "back" else 6))
         if v.get("bumper_sponsor"):
             out.append(bumper_banner(model, view, v["bumper_sponsor"]))
+        if v.get("bumper_banner"):
+            out.append(banner(*v["bumper_banner"], stretch=0.75))
+        if "wing" in v:
+            out.append(banner(lv["team"], v["wing"], ink(lv), stretch=0.8))
+    for box, slug in zip(t.get("wing", []), lv["collage"][1:]):       # on the wing, read from behind the car
+        x0, y0, x1, y1 = box
+        w = min(y1 - y0, (x1 - x0) / K)
+        out.append(pad_logo(slug, (x0 + x1 - w) / 2, (y0 + y1 - w * K) / 2, w, rotate=90, r=6))
     out.append("</svg>")
     return "\n".join(out)
 
@@ -628,8 +713,13 @@ def glass_svg(lv, model):
         y0, y1 = min(p[1] for p in pts), max(p[1] for p in pts)
         out.append(tight_logo(lv["second"], (x0 + (x1 - x0) * 0.15, y0 + (y1 - y0) * 0.1,
                                              x1 - (x1 - x0) * 0.15, y0 + (y1 - y0) * 0.55)))
+    else:                                           # a rear window lying flat: seen from above
+        pts = min(model.pieces("top", "glass"), key=lambda ps: sum(p[0] for p in ps) / len(ps))
+        x0, x1 = min(p[0] for p in pts), max(p[0] for p in pts)
+        y0, y1 = min(p[1] for p in pts), max(p[1] for p in pts)
+        out.append(tight_logo(lv["second"], (x0 + (x1 - x0) * 0.35, y0 + 20, x1 - (x1 - x0) * 0.08, y1 - 20), rotate=90))
     # rear side windows: team sponsor in white, inside the window behind the B-pillar
-    for view in ("right", "left"):
+    for view in ("right", "left") if CARS[lv["car"]].get("side_window_logo", True) else ():
         wins = [p for p in model.pieces(view, "glass")[:2]]
         if len(wins) < 2:
             continue
@@ -643,6 +733,28 @@ def glass_svg(lv, model):
         else:
             box = (x0 + (x1 - x0) * 0.04, y0 + (y1 - y0) * 0.3, x1 - (x1 - x0) * 0.2, y1 - (y1 - y0) * 0.06)
         out.append(tight_logo(lv["team"], box))
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def intake_svg(lv, model):
+    """The raised intakes behind the rear side windows: dark, with a thin accent line inside the edge."""
+    out = sheet_open(model.layout["tex"], INTAKE)
+    x, y, w, h = model.layout["views"]["top"]["rect"]
+    pts = CARS[lv["car"]]["intakes"]
+    for i, side in enumerate((pts, [(px, 2 * (y + h / 2) - py) for px, py in pts])):
+        shape = " ".join(f"{px:.1f},{py:.1f}" for px, py in side)
+        out.append(f'<clipPath id="in{i}"><polygon points="{shape}"/></clipPath>'
+                   + poly(side, INTAKE, f'stroke="{lv["accent"]}" stroke-width="11" clip-path="url(#in{i})"'))
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def mudflap_svg(lv, model):
+    """Mudflaps in the accent colour with a common sticker, seen from behind under the bumper."""
+    out = sheet_open(model.layout["tex"], lv["accent"])
+    for box in CARS[lv["car"]].get("mudflap", []):
+        out.append(tight_logo(spare_common(lv)[1], box, ink=contrast(lv["accent"])))
     out.append("</svg>")
     return "\n".join(out)
 
@@ -703,6 +815,29 @@ def radiator_grille(model, slats=7):
     return f
 
 
+def grille_svg(model):
+    """The Lancia's grille: black mesh in two chrome-framed halves that meet at a small shield."""
+    out = sheet_open(model.layout["tex"], "#0b0b0c")
+    x0, y0, x1, y1 = model.bbox("front", "radiator")
+    w, h, cx = x1 - x0, y1 - y0, (x0 + x1) / 2
+    step = 6
+    lines = "".join(f"M{x0 + i * step:.1f} {y0:.1f}V{y1:.1f}" for i in range(int(w / step) + 1))
+    lines += "".join(f"M{x0:.1f} {y0 + i * step:.1f}H{x1:.1f}" for i in range(int(h / step) + 1))
+    out.append(f'<path d="{lines}" stroke="#2e2e31" stroke-width="1.6"/>')
+    chrome, m = "#d9dcdf", 5
+    for s in (-1, 1):                               # outer end slightly slanted, inner end round the shield
+        half = [(cx + s * 15, y0 + m), (cx + s * (w / 2 - m), y0 + m), (cx + s * (w / 2 - m - 7), y1 - m),
+                (cx + s * 5, y1 - m), (cx + s * 5, y0 + h * 0.62), (cx + s * 15, y0 + h * 0.42)]
+        out.append(poly(half, "none", f'stroke="{chrome}" stroke-width="4.5" stroke-linejoin="round"'))
+    sw, sy, sh = 11, y0 + 3, h * 0.56
+    shield = (f"M{cx - sw:.1f} {sy:.1f}H{cx + sw:.1f}V{sy + sh * 0.55:.1f}"
+              f"Q{cx + sw:.1f} {sy + sh * 0.85:.1f} {cx:.1f} {sy + sh:.1f}"
+              f"Q{cx - sw:.1f} {sy + sh * 0.85:.1f} {cx - sw:.1f} {sy + sh * 0.55:.1f}Z")
+    out.append(f'<path d="{shield}" fill="#1c3f86" stroke="{chrome}" stroke-width="3.5" stroke-linejoin="round"/>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
 def mirror_glass(model):
     """Wing mirror glass: a silvery reflection, lighter at the top."""
     ys = [model.verts[i][1] for vi, _, m in model.faces if m == "mirror_glass" for i in vi] or [0, 1]
@@ -724,6 +859,25 @@ def rim_paint(model, colour):
         lo, hi = w["rim"][0], w["rim"][1]
         depth = (abs(p[0]) - lo) / ((hi - lo) or 1)
         return dark if depth < 0.25 else paint
+    return f
+
+
+def flat_rim_paint(model, colour, spokes=8):
+    """Wheels modelled as flat discs: spokes, lip and hub drawn in the car's colour, black between."""
+    wheels = model.wheels()
+    paint, dark, bolt = bytes(bake_hex(colour)), bytes((14, 14, 14)), bytes((40, 40, 42))
+
+    def f(p, n):
+        w = wheels[(p[0] > 0, p[2] > 0)]
+        dy, dz = p[1] - w["cy"], p[2] - w["cz"]
+        r = math.hypot(dy, dz) / ((w["rim"][3] - w["rim"][2]) / 2)
+        if r < 0.09:
+            return bolt
+        if r > 0.86 or r < 0.26:
+            return paint
+        a = (math.atan2(dy, dz) / (2 * math.pi) * spokes) % 1.0
+        half = (0.16 + 0.05 * r) / r * spokes / (4 * math.pi)            # near-constant width, a bit wider outside
+        return paint if min(a, 1 - a) < half else dark
     return f
 
 
@@ -762,10 +916,11 @@ REAL_LENGTH = {"renault_5_turbo": "3.66", "lancia_abarth_037": "3.92"}
 
 def sponsors_in_order(lv):
     """The livery's sponsors for the description: the hood (main), the side band (also on the rear
-    window), the rear side windows, then the front fenders and the collage on the back. Flat Out
-    Energy (rear bumper of every car) is left out."""
+    window), the team's (rear side windows or the wing), then the front fenders, the collage on the
+    back and the mudflaps. Flat Out Energy (rear bumper of every car) is left out."""
     out = []
-    for slug in [lv["title"], lv["second"], lv["team"], *lv["stickers"], *lv["collage"]]:
+    flaps = [spare_common(lv)[1]] if "mudflap" in CARS[lv["car"]] else []
+    for slug in [lv["title"], lv["second"], lv["team"], *lv["stickers"], *lv["collage"], *flaps]:
         if slug not in out and slug not in RESERVED:
             out.append(slug)
     return out
@@ -793,23 +948,38 @@ def check(liveries):
         assert not everyone - seen, f"{car}: sponsors not used: {sorted(everyone - seen)}"
 
 
+# liveries made per car: all 24 (None) or a trial
+MADE = {"renault_5_turbo": None, "lancia_abarth_037": None}
+
+
 def main():
     import bake_livery
-    liveries = make_liveries("renault_5_turbo")
-    check(liveries)
+    liveries = []
+    for car, ids in MADE.items():
+        made = [lv for lv in make_liveries(car) if ids is None or lv["id"] in ids]
+        if ids is None:
+            check(made)
+        liveries += made
     only = sys.argv[2:]                        # optional livery ids to (re)make, e.g. red-2
     size = int(sys.argv[1]) if len(sys.argv) > 1 else 2048
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(PAINTED, exist_ok=True)
     models = {}
     for lv in liveries:
-        if only and lv["id"] not in only:
+        if only and lv["id"] not in only and f'{lv["car"]}:{lv["id"]}' not in only:
             continue
         model = models.setdefault(lv["car"], bake_livery.Car(lv["car"]))
         base = os.path.join(OUT, f'{lv["id"]}.{lv["car"]}')
+        car = CARS[lv["car"]]
+        own = car.get("own_bumper_sheet")
         sheets = {}
-        for kind, svg in (("body", livery_svg(lv, model)), ("glass", glass_svg(lv, model)),
-                          ("windscreen", windscreen_svg(lv, model))):
+        for kind, svg in (("body", livery_svg(lv, model, bumpers=not own)), ("glass", glass_svg(lv, model)),
+                          ("windscreen", windscreen_svg(lv, model)), ("mudflap", mudflap_svg(lv, model) if "mudflap" in car else None),
+                          ("bumper", livery_svg(lv, model) if own else None),
+                          ("intake", intake_svg(lv, model) if "intakes" in car else None),
+                          ("radiator", grille_svg(model) if car.get("grille") else None)):
+            if svg is None:
+                continue
             with open(f"{base}.{kind}.svg", "w") as f:
                 f.write(svg)
             sheets[kind] = bake_livery.render_rgba(f"{base}.{kind}.svg")
@@ -817,8 +987,11 @@ def main():
         sources = {"body": body, "bumper": body, "sill": body, "mirrors": body,
                    "glass": ("sheet", sheets["glass"]), "windscreen": ("sheet", sheets["windscreen"]),
                    "light_front": ("flat", "#ffe58c"), "radiator": ("func", radiator_grille(model)), "mirror_glass": ("func", mirror_glass(model)),
-                   "wiper": ("flat", "#111111"), "tyre": ("func", tyre_tread(model)), "rim": ("func", rim_paint(model, PLAYER[lv["color"]])),
+                   "wiper": ("flat", "#111111"), "tyre": ("func", tyre_tread(model)), "rim": ("func", (flat_rim_paint if CARS[lv["car"]].get("flat_rims") else rim_paint)(model, PLAYER[lv["color"]])),
                    "bottom": ("flat", UNDER), "black": ("flat", PLASTIC)}
+        for kind in ("mudflap", "bumper", "radiator", "intake"):
+            if kind in sheets:
+                sources[kind] = ("sheet", sheets[kind])
         bake_livery.bake(model, sources, size, texture_path(lv))
         print("wrote", os.path.relpath(texture_path(lv), ROOT))
     names = sponsor_names()

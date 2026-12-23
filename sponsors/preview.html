@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ливрея — просмотр</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #221c19; color: #f0e8e0; font: 15px/1.4 system-ui, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .cap { position: fixed; left: 16px; right: 16px; top: 14px; pointer-events: none; text-shadow: 0 1px 3px #000; }
+  .cap b { font-size: 18px; }
+  .cap span { display: block; opacity: .75; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 16px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 0 12px; }
+  button { background: #3a302b; color: inherit; border: 1px solid #5a4a42; border-radius: 8px; padding: 9px 14px; font: inherit; cursor: pointer; }
+  button:hover, button[aria-pressed="true"] { background: #5a4a42; }
+</style>
+</head>
+<body>
+<!-- One car's liveries on the whole screen: preview.html?car=<model>[&id=<livery>] -->
+<canvas id="view"></canvas>
+<div class="cap"><b id="title">Загрузка…</b><span id="info"></span></div>
+<div class="bar" id="bar"></div>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from "three";
+import {OBJLoader} from "three/addons/loaders/OBJLoader.js";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+
+const $ = id => document.getElementById(id);
+const query = new URLSearchParams(location.search);
+const car = query.get("car") || "renault_5_turbo";
+
+const renderer = new THREE.WebGLRenderer({canvas: $("view"), antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x221c19);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x3a312b, 1.6));
+const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 100);
+// the light goes with the camera, so no side is ever in the dark
+const sun = new THREE.DirectionalLight(0xffffff, 2.0);
+sun.position.set(0.6, 1.2, 1);
+camera.add(sun);
+scene.add(camera);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.autoRotateSpeed = 1.2;
+
+const material = new THREE.MeshStandardMaterial({roughness: 0.45, metalness: 0.05});
+let r = 1, size = new THREE.Vector3(1, 1, 1);
+
+// cars face -Z; the car's right side is +X
+const VIEWS = {"Спереди": [0.75, 0.5, -1.5], "Сзади": [-0.75, 0.6, 1.5], "Справа": [2, 0.15, 0], "Слева": [-2, 0.15, 0],
+               "Сверху": [0, 2.1, 0.01]};
+function look(v) {
+  const k = Math.max(1, 1.25 / camera.aspect);         // further away on a narrow (phone) screen
+  camera.position.set(v[0] * r * k, v[1] * r * k, v[2] * r * k);
+  controls.target.set(0, size.y * 0.45, 0);
+  controls.update();
+}
+function button(text, onclick) {
+  const b = document.createElement("button");
+  b.textContent = text;
+  b.onclick = () => onclick(b);
+  $("bar").appendChild(b);
+  return b;
+}
+function spin(on) { controls.autoRotate = on; spinner.setAttribute("aria-pressed", on); }
+for (const [name, v] of Object.entries(VIEWS)) button(name, () => { spin(false); look(v); });
+const spinner = button("Вращать", () => spin(!controls.autoRotate));
+renderer.domElement.addEventListener("pointerdown", () => spin(false));
+
+function show(lv) {
+  $("title").textContent = `${lv.car_name} · ${lv.id}`;
+  $("info").textContent = lv.sponsors.concat(lv.collage).join(" · ");
+  new THREE.TextureLoader().load(lv.texture, map => {
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    if (material.map) material.map.dispose();
+    material.map = map;
+    material.needsUpdate = true;
+  }, undefined, () => { $("info").textContent = "Не удалось загрузить текстуру"; });
+}
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+}
+addEventListener("resize", resize);
+resize();
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+
+try {
+  const all = await (await fetch("liveries/liveries.json", {cache: "no-store"})).json();
+  const list = all.filter(lv => lv.car === car);
+  if (!list.length) throw new Error("нет ливрей для " + car);
+  const obj = await new OBJLoader().loadAsync(list[0].model);
+  obj.traverse(o => { if (o.isMesh) o.material = material; });
+  const bounds = new THREE.Box3().setFromObject(obj);
+  size = bounds.getSize(new THREE.Vector3());
+  const centre = bounds.getCenter(new THREE.Vector3());
+  obj.position.set(-centre.x, -bounds.min.y, -centre.z);
+  scene.add(obj);
+  r = Math.max(size.x, size.y, size.z);
+  look(VIEWS["Спереди"]);
+  spin(true);
+  if (list.length > 1) for (const lv of list) button(lv.id, () => show(lv));
+  show(list.find(lv => lv.id === query.get("id")) || list[0]);
+} catch (e) {
+  $("title").textContent = "Не удалось загрузить модель";
+  $("info").textContent = String(e.message || e);
+  console.error(e);
+}
+</script>
+</body>
+</html>

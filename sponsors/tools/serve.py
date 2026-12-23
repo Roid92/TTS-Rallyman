@@ -2,7 +2,8 @@
 """Serves the sponsors page: sponsors/ at /, and the repository's models/ at /models/ (read only).
 
 Only these two folders are reachable, so the rest of the repository (save, .env, ...) is not.
-Run: python3 sponsors/tools/serve.py [port]   (default 3000, all interfaces)
+Run: python3 sponsors/tools/serve.py [port] [page]   (default 3000, all interfaces; page: what "/"
+shows instead of index.html, e.g. "preview.html?car=lancia_abarth_037" for one car's liveries)
 """
 import functools
 import http.server
@@ -15,6 +16,16 @@ MODELS = os.path.join(os.path.dirname(SPONSORS), "models")
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
+    home = None
+
+    def do_GET(self):
+        if self.home and self.path.split("?", 1)[0] == "/":
+            self.send_response(302)
+            self.send_header("Location", "/" + self.home)
+            self.end_headers()
+            return
+        super().do_GET()
+
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
                       ".obj": "text/plain", ".md": "text/markdown; charset=utf-8", ".svg": "image/svg+xml"}
 
@@ -35,6 +46,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 3000
+    Handler.home = sys.argv[2] if len(sys.argv) > 2 else None
     handler = functools.partial(Handler, directory=SPONSORS)
     with http.server.ThreadingHTTPServer(("0.0.0.0", port), handler) as server:
         print(f"serving {SPONSORS} (+ /models/) on port {port}", flush=True)

@@ -502,5 +502,509 @@
    "Engage Energy"
   ],
   "description": "Real length 3.66 m.\nSponsors:\nRiker's Trombone Jazz Club\nReplicator Snacks\nLightspeed Fuels\nCopilot Notes\nSixGear Transmissions\nEarl Grey, Hot\nMake-It-So Tools\nEngage Energy"
+ },
+ {
+  "id": "red-1",
+  "color": "Red",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_red_1.png",
+  "sponsors": [
+   "Sparkly Eyes Optics",
+   "Staring Goat Dairy",
+   "Multipass Fuel Card",
+   "Hexa Maps",
+   "Gravelstone Brakes"
+  ],
+  "collage": [
+   "Cloud Burst Weather",
+   "New Earth Army Surplus",
+   "Wall Walk Climbing"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nSparkly Eyes Optics\nStaring Goat Dairy\nMultipass Fuel Card\nHexa Maps\nGravelstone Brakes\nCloud Burst Weather\nNew Earth Army Surplus\nWall Walk Climbing\nCopilot Notes"
+ },
+ {
+  "id": "red-2",
+  "color": "Red",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_red_2.png",
+  "sponsors": [
+   "Staring Goat Dairy",
+   "New Earth Army Surplus",
+   "Five Elements Lubricants",
+   "SixGear Transmissions",
+   "Copilot Notes"
+  ],
+  "collage": [
+   "Wall Walk Climbing",
+   "Remote View Cameras",
+   "Sparkly Eyes Optics"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nStaring Goat Dairy\nNew Earth Army Surplus\nFive Elements Lubricants\nSixGear Transmissions\nCopilot Notes\nWall Walk Climbing\nRemote View Cameras\nSparkly Eyes Optics\nGravelstone Brakes"
+ },
+ {
+  "id": "red-3",
+  "color": "Red",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_red_3.png",
+  "sponsors": [
+   "Cloud Burst Weather",
+   "Remote View Cameras",
+   "Flying Cab Co.",
+   "Gravelstone Brakes",
+   "Hexa Maps"
+  ],
+  "collage": [
+   "Sparkly Eyes Optics",
+   "Staring Goat Dairy",
+   "New Earth Army Surplus"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nCloud Burst Weather\nRemote View Cameras\nFlying Cab Co.\nGravelstone Brakes\nHexa Maps\nSparkly Eyes Optics\nStaring Goat Dairy\nNew Earth Army Surplus\nCopilot Notes"
+ },
+ {
+  "id": "red-4",
+  "color": "Red",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_red_4.png",
+  "sponsors": [
+   "New Earth Army Surplus",
+   "Staring Goat Dairy",
+   "Multipass Fuel Card",
+   "Copilot Notes",
+   "SixGear Transmissions"
+  ],
+  "collage": [
+   "Cloud Burst Weather",
+   "Wall Walk Climbing",
+   "Remote View Cameras"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nNew Earth Army Surplus\nStaring Goat Dairy\nMultipass Fuel Card\nCopilot Notes\nSixGear Transmissions\nCloud Burst Weather\nWall Walk Climbing\nRemote View Cameras\nGravelstone Brakes"
+ },
+ {
+  "id": "yellow-1",
+  "color": "Yellow",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_yellow_1.png",
+  "sponsors": [
+   "Picket Fence Construction",
+   "Rhod Radio",
+   "Multipass Fuel Card",
+   "Hexa Maps",
+   "Gravelstone Brakes"
+  ],
+  "collage": [
+   "Big Bada Boom Fireworks",
+   "Meat Popsicle Ice Cream",
+   "Chicken Good Grill"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nPicket Fence Construction\nRhod Radio\nMultipass Fuel Card\nHexa Maps\nGravelstone Brakes\nBig Bada Boom Fireworks\nMeat Popsicle Ice Cream\nChicken Good Grill\nCopilot Notes"
+ },
+ {
+  "id": "yellow-2",
+  "color": "Yellow",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_yellow_2.png",
+  "sponsors": [
+   "Rhod Radio",
+   "Meat Popsicle Ice Cream",
+   "Five Elements Lubricants",
+   "SixGear Transmissions",
+   "Copilot Notes"
+  ],
+  "collage": [
+   "Chicken Good Grill",
+   "Paradise Liner Cruises",
+   "Blue Diva Opera"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nRhod Radio\nMeat Popsicle Ice Cream\nFive Elements Lubricants\nSixGear Transmissions\nCopilot Notes\nChicken Good Grill\nParadise Liner Cruises\nBlue Diva Opera\nGravelstone Brakes"
+ },
+ {
+  "id": "yellow-3",
+  "color": "Yellow",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_yellow_3.png",
+  "sponsors": [
+   "Big Bada Boom Fireworks",
+   "Paradise Liner Cruises",
+   "Flying Cab Co.",
+   "Gravelstone Brakes",
+   "Hexa Maps"
+  ],
+  "collage": [
+   "Blue Diva Opera",
+   "Picket Fence Construction",
+   "Supergreen Energy"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nBig Bada Boom Fireworks\nParadise Liner Cruises\nFlying Cab Co.\nGravelstone Brakes\nHexa Maps\nBlue Diva Opera\nPicket Fence Construction\nSupergreen Energy\nCopilot Notes"
+ },
+ {
+  "id": "yellow-4",
+  "color": "Yellow",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_yellow_4.png",
+  "sponsors": [
+   "Meat Popsicle Ice Cream",
+   "Picket Fence Construction",
+   "Multipass Fuel Card",
+   "Copilot Notes",
+   "SixGear Transmissions"
+  ],
+  "collage": [
+   "Supergreen Energy",
+   "Rhod Radio",
+   "Big Bada Boom Fireworks"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nMeat Popsicle Ice Cream\nPicket Fence Construction\nMultipass Fuel Card\nCopilot Notes\nSixGear Transmissions\nSupergreen Energy\nRhod Radio\nBig Bada Boom Fireworks\nGravelstone Brakes"
+ },
+ {
+  "id": "blue-1",
+  "color": "Blue",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_blue_1.png",
+  "sponsors": [
+   "Island Daily Press",
+   "Kemp Typewriters",
+   "Multipass Fuel Card",
+   "Hexa Maps",
+   "Gravelstone Brakes"
+  ],
+  "collage": [
+   "Sala Photo Studio",
+   "Sanderson Island Estates",
+   "Last Seat Auto Repair"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nIsland Daily Press\nKemp Typewriters\nMultipass Fuel Card\nHexa Maps\nGravelstone Brakes\nSala Photo Studio\nSanderson Island Estates\nLast Seat Auto Repair\nCopilot Notes"
+ },
+ {
+  "id": "blue-2",
+  "color": "Blue",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_blue_2.png",
+  "sponsors": [
+   "Kemp Typewriters",
+   "Sanderson Island Estates",
+   "Five Elements Lubricants",
+   "SixGear Transmissions",
+   "Copilot Notes"
+  ],
+  "collage": [
+   "Last Seat Auto Repair",
+   "SafeAxle Insurance",
+   "Island Daily Press"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nKemp Typewriters\nSanderson Island Estates\nFive Elements Lubricants\nSixGear Transmissions\nCopilot Notes\nLast Seat Auto Repair\nSafeAxle Insurance\nIsland Daily Press\nGravelstone Brakes"
+ },
+ {
+  "id": "blue-3",
+  "color": "Blue",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_blue_3.png",
+  "sponsors": [
+   "Sala Photo Studio",
+   "SafeAxle Insurance",
+   "Flying Cab Co.",
+   "Gravelstone Brakes",
+   "Hexa Maps"
+  ],
+  "collage": [
+   "Island Daily Press",
+   "Kemp Typewriters",
+   "Sanderson Island Estates"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nSala Photo Studio\nSafeAxle Insurance\nFlying Cab Co.\nGravelstone Brakes\nHexa Maps\nIsland Daily Press\nKemp Typewriters\nSanderson Island Estates\nCopilot Notes"
+ },
+ {
+  "id": "blue-4",
+  "color": "Blue",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_blue_4.png",
+  "sponsors": [
+   "Sanderson Island Estates",
+   "Kemp Typewriters",
+   "Multipass Fuel Card",
+   "Copilot Notes",
+   "SixGear Transmissions"
+  ],
+  "collage": [
+   "Sala Photo Studio",
+   "Last Seat Auto Repair",
+   "SafeAxle Insurance"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nSanderson Island Estates\nKemp Typewriters\nMultipass Fuel Card\nCopilot Notes\nSixGear Transmissions\nSala Photo Studio\nLast Seat Auto Repair\nSafeAxle Insurance\nGravelstone Brakes"
+ },
+ {
+  "id": "green-1",
+  "color": "Green",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_green_1.png",
+  "sponsors": [
+   "Golden Toaster Appliances",
+   "So Say We All Insurance",
+   "Lightspeed Fuels",
+   "Hexa Maps",
+   "Gravelstone Brakes"
+  ],
+  "collage": [
+   "Caprica Coffee",
+   "Ambrosia Fizz",
+   "Pyramid League"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nGolden Toaster Appliances\nSo Say We All Insurance\nLightspeed Fuels\nHexa Maps\nGravelstone Brakes\nCaprica Coffee\nAmbrosia Fizz\nPyramid League\nCopilot Notes"
+ },
+ {
+  "id": "green-2",
+  "color": "Green",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_green_2.png",
+  "sponsors": [
+   "So Say We All Insurance",
+   "Ambrosia Fizz",
+   "Jump Drive Couriers",
+   "SixGear Transmissions",
+   "Copilot Notes"
+  ],
+  "collage": [
+   "Pyramid League",
+   "Halo Helmets",
+   "Golden Toaster Appliances"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nSo Say We All Insurance\nAmbrosia Fizz\nJump Drive Couriers\nSixGear Transmissions\nCopilot Notes\nPyramid League\nHalo Helmets\nGolden Toaster Appliances\nGravelstone Brakes"
+ },
+ {
+  "id": "green-3",
+  "color": "Green",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_green_3.png",
+  "sponsors": [
+   "Caprica Coffee",
+   "Halo Helmets",
+   "Hyperlane Navigation",
+   "Gravelstone Brakes",
+   "Hexa Maps"
+  ],
+  "collage": [
+   "Golden Toaster Appliances",
+   "So Say We All Insurance",
+   "Ambrosia Fizz"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nCaprica Coffee\nHalo Helmets\nHyperlane Navigation\nGravelstone Brakes\nHexa Maps\nGolden Toaster Appliances\nSo Say We All Insurance\nAmbrosia Fizz\nCopilot Notes"
+ },
+ {
+  "id": "green-4",
+  "color": "Green",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_green_4.png",
+  "sponsors": [
+   "Ambrosia Fizz",
+   "So Say We All Insurance",
+   "Lightspeed Fuels",
+   "Copilot Notes",
+   "SixGear Transmissions"
+  ],
+  "collage": [
+   "Caprica Coffee",
+   "Pyramid League",
+   "Halo Helmets"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nAmbrosia Fizz\nSo Say We All Insurance\nLightspeed Fuels\nCopilot Notes\nSixGear Transmissions\nCaprica Coffee\nPyramid League\nHalo Helmets\nGravelstone Brakes"
+ },
+ {
+  "id": "orange-1",
+  "color": "Orange",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_orange_1.png",
+  "sponsors": [
+   "Twelve Parsec Couriers",
+   "Never Tell Me The Odds Insurance",
+   "Lightspeed Fuels",
+   "Hexa Maps",
+   "Gravelstone Brakes"
+  ],
+  "collage": [
+   "Carbon Freeze Coolant",
+   "Hunk of Junk Salvage",
+   "Sabacc Night Card Club"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nTwelve Parsec Couriers\nNever Tell Me The Odds Insurance\nLightspeed Fuels\nHexa Maps\nGravelstone Brakes\nCarbon Freeze Coolant\nHunk of Junk Salvage\nSabacc Night Card Club\nCopilot Notes"
+ },
+ {
+  "id": "orange-2",
+  "color": "Orange",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_orange_2.png",
+  "sponsors": [
+   "Never Tell Me The Odds Insurance",
+   "Hunk of Junk Salvage",
+   "Jump Drive Couriers",
+   "SixGear Transmissions",
+   "Copilot Notes"
+  ],
+  "collage": [
+   "Sabacc Night Card Club",
+   "Bad Feeling Security",
+   "Fuzzball Pet Grooming"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nNever Tell Me The Odds Insurance\nHunk of Junk Salvage\nJump Drive Couriers\nSixGear Transmissions\nCopilot Notes\nSabacc Night Card Club\nBad Feeling Security\nFuzzball Pet Grooming\nGravelstone Brakes"
+ },
+ {
+  "id": "orange-3",
+  "color": "Orange",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_orange_3.png",
+  "sponsors": [
+   "Carbon Freeze Coolant",
+   "Bad Feeling Security",
+   "Hyperlane Navigation",
+   "Gravelstone Brakes",
+   "Hexa Maps"
+  ],
+  "collage": [
+   "Fuzzball Pet Grooming",
+   "Twelve Parsec Couriers",
+   "Never Tell Me The Odds Insurance"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nCarbon Freeze Coolant\nBad Feeling Security\nHyperlane Navigation\nGravelstone Brakes\nHexa Maps\nFuzzball Pet Grooming\nTwelve Parsec Couriers\nNever Tell Me The Odds Insurance\nCopilot Notes"
+ },
+ {
+  "id": "orange-4",
+  "color": "Orange",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_orange_4.png",
+  "sponsors": [
+   "Fuzzball Pet Grooming",
+   "Twelve Parsec Couriers",
+   "Lightspeed Fuels",
+   "Copilot Notes",
+   "SixGear Transmissions"
+  ],
+  "collage": [
+   "Never Tell Me The Odds Insurance",
+   "Carbon Freeze Coolant",
+   "Sabacc Night Card Club"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nFuzzball Pet Grooming\nTwelve Parsec Couriers\nLightspeed Fuels\nCopilot Notes\nSixGear Transmissions\nNever Tell Me The Odds Insurance\nCarbon Freeze Coolant\nSabacc Night Card Club\nGravelstone Brakes"
+ },
+ {
+  "id": "purple-1",
+  "color": "Purple",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_purple_1.png",
+  "sponsors": [
+   "Earl Grey, Hot",
+   "Make-It-So Tools",
+   "Lightspeed Fuels",
+   "Hexa Maps",
+   "Gravelstone Brakes"
+  ],
+  "collage": [
+   "Engage Energy",
+   "Number One Insurance",
+   "Ten Forward Lounge"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nEarl Grey, Hot\nMake-It-So Tools\nLightspeed Fuels\nHexa Maps\nGravelstone Brakes\nEngage Energy\nNumber One Insurance\nTen Forward Lounge\nCopilot Notes"
+ },
+ {
+  "id": "purple-2",
+  "color": "Purple",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_purple_2.png",
+  "sponsors": [
+   "Make-It-So Tools",
+   "Number One Insurance",
+   "Jump Drive Couriers",
+   "SixGear Transmissions",
+   "Copilot Notes"
+  ],
+  "collage": [
+   "Ten Forward Lounge",
+   "Holodeck Racing Sims",
+   "Riker's Trombone Jazz Club"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nMake-It-So Tools\nNumber One Insurance\nJump Drive Couriers\nSixGear Transmissions\nCopilot Notes\nTen Forward Lounge\nHolodeck Racing Sims\nRiker's Trombone Jazz Club\nGravelstone Brakes"
+ },
+ {
+  "id": "purple-3",
+  "color": "Purple",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_purple_3.png",
+  "sponsors": [
+   "Engage Energy",
+   "Holodeck Racing Sims",
+   "Hyperlane Navigation",
+   "Gravelstone Brakes",
+   "Hexa Maps"
+  ],
+  "collage": [
+   "Riker's Trombone Jazz Club",
+   "Replicator Snacks",
+   "Earl Grey, Hot"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nEngage Energy\nHolodeck Racing Sims\nHyperlane Navigation\nGravelstone Brakes\nHexa Maps\nRiker's Trombone Jazz Club\nReplicator Snacks\nEarl Grey, Hot\nCopilot Notes"
+ },
+ {
+  "id": "purple-4",
+  "color": "Purple",
+  "car": "lancia_abarth_037",
+  "car_name": "Lancia Abarth 037",
+  "model": "models/cars/painted/wrc/lancia_abarth_037.obj",
+  "texture": "models/cars/painted/wrc/lancia_abarth_037_purple_4.png",
+  "sponsors": [
+   "Riker's Trombone Jazz Club",
+   "Replicator Snacks",
+   "Lightspeed Fuels",
+   "Copilot Notes",
+   "SixGear Transmissions"
+  ],
+  "collage": [
+   "Earl Grey, Hot",
+   "Make-It-So Tools",
+   "Engage Energy"
+  ],
+  "description": "Real length 3.92 m.\nSponsors:\nRiker's Trombone Jazz Club\nReplicator Snacks\nLightspeed Fuels\nCopilot Notes\nSixGear Transmissions\nEarl Grey, Hot\nMake-It-So Tools\nEngage Energy\nGravelstone Brakes"
  }
 ]

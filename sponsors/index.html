@@ -84,6 +84,8 @@
   .cars > h2 { font-size: 26px; margin: 0 0 4px; }
   .cars > p { color: var(--dim); margin: 0 0 14px; }
   .car-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; }
+  #livery-cars { grid-template-columns: 1fr 1fr; }      /* the same livery on both cars, side by side */
+  @media (max-width: 700px) { #livery-cars { grid-template-columns: 1fr; } }
   .car { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
   .car canvas { display: block; width: 100%; height: 320px; cursor: grab; }
   .car canvas:active { cursor: grabbing; }
@@ -112,10 +114,11 @@
 <main>
   <section class="cars" id="cars">
     <h2>Ливреи</h2>
-    <p>Renault 5 Turbo. Крутить — мышью, приближать — колёсиком.</p>
+    <p>Слева Renault 5 Turbo, справа Lancia Abarth 037 с той же ливреей. Крутить — мышью, приближать — колёсиком.</p>
     <div class="downloads">
       <span>Модели для развёртки в Blender (OBJ, без UV):</span>
       <a class="btn" href="models/cars/not_painted/renault_5_turbo.obj" download>⬇ Renault 5 Turbo</a>
+      <a class="btn" href="models/cars/not_painted/lancia_abarth_037.obj" download>⬇ Lancia Abarth 037</a>
     </div>
     <div class="car-grid" id="livery-cars"></div>
   </section>
@@ -372,6 +375,9 @@ const seen = new IntersectionObserver(entries => {
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 fetch("liveries/liveries.json", {cache: "no-store"}).then(r => r.ok ? r.json() : []).then(list => {
   const grid = document.getElementById("livery-cars");
+  // pairs: each livery on the first car, then on the second
+  const ids = [...new Set(list.map(lv => lv.id))];
+  list = ids.flatMap(id => list.filter(lv => lv.id === id));
   for (const lv of list) {
     const box = document.createElement("div");
     box.className = "car";

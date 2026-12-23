@@ -20,6 +20,7 @@ local ROOF_GEAR_URL = "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/41b
 -- The top of the picture points to the bonnet (-Z), so the digit reads with the bonnet up.
 local ROOF_PANELS = {
     renault_5_turbo = {position = {0, 0.2577, 0.1962}, rotation = {86, 180, 0}, scale = {0.3180, 0.4131, 1}},
+    lancia_abarth_037 = {position = {0, 0.1610, 0.1184}, rotation = {88, 180, 0}, scale = {0.2337, 0.3032, 1}},
 }
 
 local shown = {}      -- colour -> gear shown now (nil = not known yet)

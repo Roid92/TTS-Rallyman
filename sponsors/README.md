@@ -25,7 +25,7 @@
 
 ## Ливреи
 
-- Правила рисунка (что согласовано по Рено) — `liveries/RULES.md`.
+- Правила рисунка (что согласовано по Рено, отличия Лянчи) — `liveries/RULES.md`.
 - Модели с UV-развёрткой из Blender — `models/cars/painted/wrc/<машина>.obj` + `.mtl` (материалы: body,
   glass, light_front, wiper, tyre, rim, black, bottom, sill, bumper, radiator, mirrors).
 - `tools/unwrap.py` — лист видов 2048×2048: правый и левый бок, верх (слева), перёд, зад, низ

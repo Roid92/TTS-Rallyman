@@ -1,0 +1,313 @@
+# Lancia Abarth 037: the cars' Description in TTS, per livery (tools/make_liveries.py)
+
+## lancia_abarth_037_red_1.png
+Real length 3.92 m.
+Sponsors:
+Sparkly Eyes Optics
+Staring Goat Dairy
+Multipass Fuel Card
+Hexa Maps
+Gravelstone Brakes
+Cloud Burst Weather
+New Earth Army Surplus
+Wall Walk Climbing
+Copilot Notes
+
+## lancia_abarth_037_red_2.png
+Real length 3.92 m.
+Sponsors:
+Staring Goat Dairy
+New Earth Army Surplus
+Five Elements Lubricants
+SixGear Transmissions
+Copilot Notes
+Wall Walk Climbing
+Remote View Cameras
+Sparkly Eyes Optics
+Gravelstone Brakes
+
+## lancia_abarth_037_red_3.png
+Real length 3.92 m.
+Sponsors:
+Cloud Burst Weather
+Remote View Cameras
+Flying Cab Co.
+Gravelstone Brakes
+Hexa Maps
+Sparkly Eyes Optics
+Staring Goat Dairy
+New Earth Army Surplus
+Copilot Notes
+
+## lancia_abarth_037_red_4.png
+Real length 3.92 m.
+Sponsors:
+New Earth Army Surplus
+Staring Goat Dairy
+Multipass Fuel Card
+Copilot Notes
+SixGear Transmissions
+Cloud Burst Weather
+Wall Walk Climbing
+Remote View Cameras
+Gravelstone Brakes
+
+## lancia_abarth_037_yellow_1.png
+Real length 3.92 m.
+Sponsors:
+Picket Fence Construction
+Rhod Radio
+Multipass Fuel Card
+Hexa Maps
+Gravelstone Brakes
+Big Bada Boom Fireworks
+Meat Popsicle Ice Cream
+Chicken Good Grill
+Copilot Notes
+
+## lancia_abarth_037_yellow_2.png
+Real length 3.92 m.
+Sponsors:
+Rhod Radio
+Meat Popsicle Ice Cream
+Five Elements Lubricants
+SixGear Transmissions
+Copilot Notes
+Chicken Good Grill
+Paradise Liner Cruises
+Blue Diva Opera
+Gravelstone Brakes
+
+## lancia_abarth_037_yellow_3.png
+Real length 3.92 m.
+Sponsors:
+Big Bada Boom Fireworks
+Paradise Liner Cruises
+Flying Cab Co.
+Gravelstone Brakes
+Hexa Maps
+Blue Diva Opera
+Picket Fence Construction
+Supergreen Energy
+Copilot Notes
+
+## lancia_abarth_037_yellow_4.png
+Real length 3.92 m.
+Sponsors:
+Meat Popsicle Ice Cream
+Picket Fence Construction
+Multipass Fuel Card
+Copilot Notes
+SixGear Transmissions
+Supergreen Energy
+Rhod Radio
+Big Bada Boom Fireworks
+Gravelstone Brakes
+
+## lancia_abarth_037_blue_1.png
+Real length 3.92 m.
+Sponsors:
+Island Daily Press
+Kemp Typewriters
+Multipass Fuel Card
+Hexa Maps
+Gravelstone Brakes
+Sala Photo Studio
+Sanderson Island Estates
+Last Seat Auto Repair
+Copilot Notes
+
+## lancia_abarth_037_blue_2.png
+Real length 3.92 m.
+Sponsors:
+Kemp Typewriters
+Sanderson Island Estates
+Five Elements Lubricants
+SixGear Transmissions
+Copilot Notes
+Last Seat Auto Repair
+SafeAxle Insurance
+Island Daily Press
+Gravelstone Brakes
+
+## lancia_abarth_037_blue_3.png
+Real length 3.92 m.
+Sponsors:
+Sala Photo Studio
+SafeAxle Insurance
+Flying Cab Co.
+Gravelstone Brakes
+Hexa Maps
+Island Daily Press
+Kemp Typewriters
+Sanderson Island Estates
+Copilot Notes
+
+## lancia_abarth_037_blue_4.png
+Real length 3.92 m.
+Sponsors:
+Sanderson Island Estates
+Kemp Typewriters
+Multipass Fuel Card
+Copilot Notes
+SixGear Transmissions
+Sala Photo Studio
+Last Seat Auto Repair
+SafeAxle Insurance
+Gravelstone Brakes
+
+## lancia_abarth_037_green_1.png
+Real length 3.92 m.
+Sponsors:
+Golden Toaster Appliances
+So Say We All Insurance
+Lightspeed Fuels
+Hexa Maps
+Gravelstone Brakes
+Caprica Coffee
+Ambrosia Fizz
+Pyramid League
+Copilot Notes
+
+## lancia_abarth_037_green_2.png
+Real length 3.92 m.
+Sponsors:
+So Say We All Insurance
+Ambrosia Fizz
+Jump Drive Couriers
+SixGear Transmissions
+Copilot Notes
+Pyramid League
+Halo Helmets
+Golden Toaster Appliances
+Gravelstone Brakes
+
+## lancia_abarth_037_green_3.png
+Real length 3.92 m.
+Sponsors:
+Caprica Coffee
+Halo Helmets
+Hyperlane Navigation
+Gravelstone Brakes
+Hexa Maps
+Golden Toaster Appliances
+So Say We All Insurance
+Ambrosia Fizz
+Copilot Notes
+
+## lancia_abarth_037_green_4.png
+Real length 3.92 m.
+Sponsors:
+Ambrosia Fizz
+So Say We All Insurance
+Lightspeed Fuels
+Copilot Notes
+SixGear Transmissions
+Caprica Coffee
+Pyramid League
+Halo Helmets
+Gravelstone Brakes
+
+## lancia_abarth_037_orange_1.png
+Real length 3.92 m.
+Sponsors:
+Twelve Parsec Couriers
+Never Tell Me The Odds Insurance
+Lightspeed Fuels
+Hexa Maps
+Gravelstone Brakes
+Carbon Freeze Coolant
+Hunk of Junk Salvage
+Sabacc Night Card Club
+Copilot Notes
+
+## lancia_abarth_037_orange_2.png
+Real length 3.92 m.
+Sponsors:
+Never Tell Me The Odds Insurance
+Hunk of Junk Salvage
+Jump Drive Couriers
+SixGear Transmissions
+Copilot Notes
+Sabacc Night Card Club
+Bad Feeling Security
+Fuzzball Pet Grooming
+Gravelstone Brakes
+
+## lancia_abarth_037_orange_3.png
+Real length 3.92 m.
+Sponsors:
+Carbon Freeze Coolant
+Bad Feeling Security
+Hyperlane Navigation
+Gravelstone Brakes
+Hexa Maps
+Fuzzball Pet Grooming
+Twelve Parsec Couriers
+Never Tell Me The Odds Insurance
+Copilot Notes
+
+## lancia_abarth_037_orange_4.png
+Real length 3.92 m.
+Sponsors:
+Fuzzball Pet Grooming
+Twelve Parsec Couriers
+Lightspeed Fuels
+Copilot Notes
+SixGear Transmissions
+Never Tell Me The Odds Insurance
+Carbon Freeze Coolant
+Sabacc Night Card Club
+Gravelstone Brakes
+
+## lancia_abarth_037_purple_1.png
+Real length 3.92 m.
+Sponsors:
+Earl Grey, Hot
+Make-It-So Tools
+Lightspeed Fuels
+Hexa Maps
+Gravelstone Brakes
+Engage Energy
+Number One Insurance
+Ten Forward Lounge
+Copilot Notes
+
+## lancia_abarth_037_purple_2.png
+Real length 3.92 m.
+Sponsors:
+Make-It-So Tools
+Number One Insurance
+Jump Drive Couriers
+SixGear Transmissions
+Copilot Notes
+Ten Forward Lounge
+Holodeck Racing Sims
+Riker's Trombone Jazz Club
+Gravelstone Brakes
+
+## lancia_abarth_037_purple_3.png
+Real length 3.92 m.
+Sponsors:
+Engage Energy
+Holodeck Racing Sims
+Hyperlane Navigation
+Gravelstone Brakes
+Hexa Maps
+Riker's Trombone Jazz Club
+Replicator Snacks
+Earl Grey, Hot
+Copilot Notes
+
+## lancia_abarth_037_purple_4.png
+Real length 3.92 m.
+Sponsors:
+Riker's Trombone Jazz Club
+Replicator Snacks
+Lightspeed Fuels
+Copilot Notes
+SixGear Transmissions
+Earl Grey, Hot
+Make-It-So Tools
+Engage Energy
+Gravelstone Brakes

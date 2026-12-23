@@ -33,6 +33,10 @@ GUIDE_COLOURS = {"body": "#c8c2bc", "glass": "#2b4a8a", "light_front": "#fff3a0"
                  "bumper": "#b02cb0", "radiator": "#c08020", "mirrors": "#30a0a0", "mirror_glass": "#a0c0e0", "black": "#000000"}
 
 
+# cars whose grooves show the paint of the wrong view (the R5 has none)
+FIX_GAPS = {"lancia_abarth_037"}
+
+
 def read_uv_obj(path):
     """-> verts, uvs, faces [(vertex idx x3, uv idx x3, material)] (fan-triangulated)."""
     verts, uvs, faces, mat = [], [], [], None
@@ -64,6 +68,8 @@ class Car:
         self.layout = unwrap.make_layout(bounds)
         self.views = [unwrap.view_of(unwrap.face_normal(*[self.verts[i] for i in vi])) for vi, _, _ in self.faces]
         self.fix_mirrors()
+        if car in FIX_GAPS:
+            self.fix_gaps()
         self.frames, self.special = {}, {}
         self.make_windscreen_frame()
 
@@ -115,6 +121,56 @@ class Car:
 
     def frame_tris(self, name):
         return [[self.frame_point(name, self.verts[i]) for i in self.faces[k][0]] for k in self.special if self.special[k] == name]
+
+    def fix_gaps(self):
+        """The narrow walls of grooves take the paint around them instead of the view they face: the
+        groove along the roof is painted from the top, the door gaps and the edges of the window
+        pillars from the side."""
+        (x0, x1), (y0, y1), (z0, z1) = ((min(v[i] for v in self.verts), max(v[i] for v in self.verts)) for i in range(3))
+        half, mid = (x1 - x0) / 2, (x0 + x1) / 2
+        # the intakes behind the rear side windows: small separate pieces between the window and the wing
+        for k in self.loose_pieces("body", 40):
+            vi, ti, _ = self.faces[k]
+            c = [sum(self.verts[i][j] for i in vi) / 3 for j in range(3)]
+            if (abs(c[0] - mid) / half > 0.5 and c[1] > y0 + (y1 - y0) * 0.66 and 0.7 < (c[2] - z0) / (z1 - z0) < 0.88
+                    and self.views[k] in ("top", "bottom")):
+                self.faces[k] = (vi, ti, "intake")
+        for k, (vi, _, m) in enumerate(self.faces):
+            if m not in ("body", "bumper"):
+                continue
+            c = [sum(self.verts[i][j] for i in vi) / 3 for j in range(3)]
+            out = (c[0] - mid) / half                                      # -1 .. 1 across the car
+            # ledges under the wing, or the wing's stickers would show on them
+            if self.views[k] == "top" and (z1 - z0) * 0.95 < c[2] - z0 and c[1] < y0 + (y1 - y0) * 0.69:
+                self.views[k] = "back"
+            if m != "body":
+                continue
+            if self.views[k] in ("right", "left") and abs(out) < 0.2:
+                self.views[k] = "top"
+            elif (self.views[k] in ("front", "back") and abs(out) > 0.5 and c[1] > y0 + (y1 - y0) * 0.6
+                  and 0.25 < (z1 - c[2]) / (z1 - z0) < 0.72):
+                self.views[k] = "right" if out > 0 else "left"
+            elif (self.views[k] in ("front", "back", "top", "bottom") and abs(out) > 0.8
+                  and 0.28 < (z1 - c[2]) / (z1 - z0) < 0.72 and c[1] < y0 + (y1 - y0) * 0.7):
+                self.views[k] = "right" if out > 0 else "left"
+
+    def loose_pieces(self, material, most):
+        """Faces of a material that belong to pieces (sharing vertices by position) of at most `most` faces."""
+        parent = {}
+
+        def find(a):
+            while parent.setdefault(a, a) != a:
+                a = parent[a]
+            return a
+        idx = [k for k, f in enumerate(self.faces) if f[2] == material]
+        for k in idx:
+            a, *rest = [self.verts[i] for i in self.faces[k][0]]
+            for b in rest:
+                parent[find(b)] = find(a)
+        groups = {}
+        for k in idx:
+            groups.setdefault(find(self.verts[self.faces[k][0][0]]), []).append(k)
+        return [k for g in groups.values() if len(g) <= most for k in g]
 
     def fix_mirrors(self):
         """Wing mirrors: whatever of a mirror faces backwards is its glass ("mirror_glass"), the rest
