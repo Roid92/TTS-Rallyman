@@ -101517,7 +101517,7 @@
       "Hands": false,
       "CustomMesh": {
         "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/painted/wrc/garage.obj",
-        "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/painted/wrc/garage_yellow.png",
+        "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/adec6b21c835b528fa60514f091f6af103ddef5e/models/garage/painted/wrc/garage_yellow.png",
         "NormalURL": "",
         "ColliderURL": "",
         "Convex": true,
