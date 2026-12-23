@@ -51,8 +51,24 @@ function is_gear_card(obj)
     return false
 end
 
+-- 1..6 for a Gear card, else nil.
+function gear_card_number(obj)
+    for gear, tag in ipairs(GEAR_TAGS) do
+        if obj.hasTag(tag) then return gear end
+    end
+    return nil
+end
+
 function is_used_spare_tire(obj)
     return obj ~= nil and obj.hasTag("Spare Tire Card") and obj.is_face_down == true
+end
+
+-- True while the hands may be half-way through a change: the player is dragging something or
+-- Take Gear is still moving cards between the hands.
+function hands_busy(color)
+    if gear_take_locked and gear_take_locked[color] then return true end
+    local ok, holding = pcall(function() return Player[color].getHoldingObjects() end)
+    return ok and type(holding) == "table" and #holding > 0
 end
 
 -- Before a new Gear card: moves the previous Gear card and a used Spare Tire from hand 1 to the

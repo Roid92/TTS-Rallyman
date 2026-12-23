@@ -189,6 +189,10 @@
   "ComponentTags": {
     "labels": [
       {
+        "displayed": "Painted Car",
+        "normalized": "painted car"
+      },
+      {
         "displayed": "Dice",
         "normalized": "dice"
       },
@@ -101265,7 +101269,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Red"
+            "Red",
+            "Painted Car"
           ]
         },
         {
@@ -101333,7 +101338,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Red"
+            "Red",
+            "Painted Car"
           ]
         },
         {
@@ -101401,7 +101407,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Red"
+            "Red",
+            "Painted Car"
           ]
         },
         {
@@ -101469,7 +101476,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Red"
+            "Red",
+            "Painted Car"
           ]
         }
       ]
@@ -101610,7 +101618,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Yellow"
+            "Yellow",
+            "Painted Car"
           ]
         },
         {
@@ -101678,7 +101687,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Yellow"
+            "Yellow",
+            "Painted Car"
           ]
         },
         {
@@ -101746,7 +101756,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Yellow"
+            "Yellow",
+            "Painted Car"
           ]
         },
         {
@@ -101814,7 +101825,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Yellow"
+            "Yellow",
+            "Painted Car"
           ]
         }
       ]
@@ -101955,7 +101967,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Blue"
+            "Blue",
+            "Painted Car"
           ]
         },
         {
@@ -102023,7 +102036,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Blue"
+            "Blue",
+            "Painted Car"
           ]
         },
         {
@@ -102091,7 +102105,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Blue"
+            "Blue",
+            "Painted Car"
           ]
         },
         {
@@ -102159,7 +102174,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Blue"
+            "Blue",
+            "Painted Car"
           ]
         }
       ]
@@ -102300,7 +102316,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Green"
+            "Green",
+            "Painted Car"
           ]
         },
         {
@@ -102368,7 +102385,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Green"
+            "Green",
+            "Painted Car"
           ]
         },
         {
@@ -102436,7 +102454,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Green"
+            "Green",
+            "Painted Car"
           ]
         },
         {
@@ -102504,7 +102523,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Green"
+            "Green",
+            "Painted Car"
           ]
         }
       ]
@@ -102645,7 +102665,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Orange"
+            "Orange",
+            "Painted Car"
           ]
         },
         {
@@ -102713,7 +102734,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Orange"
+            "Orange",
+            "Painted Car"
           ]
         },
         {
@@ -102781,7 +102803,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Orange"
+            "Orange",
+            "Painted Car"
           ]
         },
         {
@@ -102849,7 +102872,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Orange"
+            "Orange",
+            "Painted Car"
           ]
         }
       ]
@@ -102990,7 +103014,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Purple"
+            "Purple",
+            "Painted Car"
           ]
         },
         {
@@ -103058,7 +103083,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Purple"
+            "Purple",
+            "Painted Car"
           ]
         },
         {
@@ -103126,7 +103152,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Purple"
+            "Purple",
+            "Painted Car"
           ]
         },
         {
@@ -103194,7 +103221,8 @@
           "LuaScriptState": "",
           "XmlUI": "",
           "Tags": [
-            "Purple"
+            "Purple",
+            "Painted Car"
           ]
         }
       ]

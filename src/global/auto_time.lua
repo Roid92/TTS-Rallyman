@@ -30,14 +30,6 @@ local function hand_signature(color)
     return table.concat(parts, ",")
 end
 
--- True while the hands may be half-way through a change: the player is dragging something or
--- Take Gear is still moving cards between the hands.
-local function hands_busy(color)
-    if gear_take_locked and gear_take_locked[color] then return true end
-    local ok, holding = pcall(function() return Player[color].getHoldingObjects() end)
-    return ok and type(holding) == "table" and #holding > 0
-end
-
 local function holds_gear_card(color)
     for _, which in ipairs({"first", "second"}) do
         for _, obj in ipairs(hand_objects(color, which)) do
