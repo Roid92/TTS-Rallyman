@@ -101479,6 +101479,282 @@
             "Red",
             "Painted Car"
           ]
+        },
+        {
+          "GUID": "d9be44",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -34.6796,
+            "posY": 1.142,
+            "posZ": -27.9659,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nSparkly Eyes Optics\nStaring Goat Dairy\nMultipass Fuel Card\nHexa Maps\nGravelstone Brakes\nCloud Burst Weather\nNew Earth Army Surplus\nWall Walk Climbing\nCopilot Notes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_red_1.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Red",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "fa3c3a",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -34.6796,
+            "posY": 1.142,
+            "posZ": -27.9659,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nStaring Goat Dairy\nNew Earth Army Surplus\nFive Elements Lubricants\nSixGear Transmissions\nCopilot Notes\nWall Walk Climbing\nRemote View Cameras\nSparkly Eyes Optics\nGravelstone Brakes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_red_2.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Red",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "070d47",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -34.6796,
+            "posY": 1.142,
+            "posZ": -27.9659,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nCloud Burst Weather\nRemote View Cameras\nFlying Cab Co.\nGravelstone Brakes\nHexa Maps\nSparkly Eyes Optics\nStaring Goat Dairy\nNew Earth Army Surplus\nCopilot Notes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_red_3.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Red",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "bddb43",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -34.6796,
+            "posY": 1.142,
+            "posZ": -27.9659,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nNew Earth Army Surplus\nStaring Goat Dairy\nMultipass Fuel Card\nCopilot Notes\nSixGear Transmissions\nCloud Burst Weather\nWall Walk Climbing\nRemote View Cameras\nGravelstone Brakes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_red_4.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Red",
+            "Painted Car"
+          ]
         }
       ]
     },
@@ -101804,6 +102080,282 @@
           "CustomMesh": {
             "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
             "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_yellow_4.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Yellow",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "f083d1",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -19.7484,
+            "posY": 1.142,
+            "posZ": -27.3865,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nPicket Fence Construction\nRhod Radio\nMultipass Fuel Card\nHexa Maps\nGravelstone Brakes\nBig Bada Boom Fireworks\nMeat Popsicle Ice Cream\nChicken Good Grill\nCopilot Notes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_yellow_1.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Yellow",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "242eb5",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -19.7484,
+            "posY": 1.142,
+            "posZ": -27.3865,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nRhod Radio\nMeat Popsicle Ice Cream\nFive Elements Lubricants\nSixGear Transmissions\nCopilot Notes\nChicken Good Grill\nParadise Liner Cruises\nBlue Diva Opera\nGravelstone Brakes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_yellow_2.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Yellow",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "3e3061",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -19.7484,
+            "posY": 1.142,
+            "posZ": -27.3865,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nBig Bada Boom Fireworks\nParadise Liner Cruises\nFlying Cab Co.\nGravelstone Brakes\nHexa Maps\nBlue Diva Opera\nPicket Fence Construction\nSupergreen Energy\nCopilot Notes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_yellow_3.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Yellow",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "ca934c",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -19.7484,
+            "posY": 1.142,
+            "posZ": -27.3865,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nMeat Popsicle Ice Cream\nPicket Fence Construction\nMultipass Fuel Card\nCopilot Notes\nSixGear Transmissions\nSupergreen Energy\nRhod Radio\nBig Bada Boom Fireworks\nGravelstone Brakes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_yellow_4.png",
             "NormalURL": "",
             "ColliderURL": "",
             "Convex": true,
@@ -102177,6 +102729,282 @@
             "Blue",
             "Painted Car"
           ]
+        },
+        {
+          "GUID": "f0f349",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -4.1533,
+            "posY": 1.142,
+            "posZ": -27.6538,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nIsland Daily Press\nKemp Typewriters\nMultipass Fuel Card\nHexa Maps\nGravelstone Brakes\nSala Photo Studio\nSanderson Island Estates\nLast Seat Auto Repair\nCopilot Notes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_blue_1.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Blue",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "bb4a53",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -4.1533,
+            "posY": 1.142,
+            "posZ": -27.6538,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nKemp Typewriters\nSanderson Island Estates\nFive Elements Lubricants\nSixGear Transmissions\nCopilot Notes\nLast Seat Auto Repair\nSafeAxle Insurance\nIsland Daily Press\nGravelstone Brakes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_blue_2.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Blue",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "a88f32",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -4.1533,
+            "posY": 1.142,
+            "posZ": -27.6538,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nSala Photo Studio\nSafeAxle Insurance\nFlying Cab Co.\nGravelstone Brakes\nHexa Maps\nIsland Daily Press\nKemp Typewriters\nSanderson Island Estates\nCopilot Notes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_blue_3.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Blue",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "1499e5",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -4.1533,
+            "posY": 1.142,
+            "posZ": -27.6538,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nSanderson Island Estates\nKemp Typewriters\nMultipass Fuel Card\nCopilot Notes\nSixGear Transmissions\nSala Photo Studio\nLast Seat Auto Repair\nSafeAxle Insurance\nGravelstone Brakes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_blue_4.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Blue",
+            "Painted Car"
+          ]
         }
       ]
     },
@@ -102502,6 +103330,282 @@
           "CustomMesh": {
             "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
             "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_green_4.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Green",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "2f5db9",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 11.4826,
+            "posY": 1.142,
+            "posZ": -27.4986,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nGolden Toaster Appliances\nSo Say We All Insurance\nLightspeed Fuels\nHexa Maps\nGravelstone Brakes\nCaprica Coffee\nAmbrosia Fizz\nPyramid League\nCopilot Notes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_green_1.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Green",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "866ef1",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 11.4826,
+            "posY": 1.142,
+            "posZ": -27.4986,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nSo Say We All Insurance\nAmbrosia Fizz\nJump Drive Couriers\nSixGear Transmissions\nCopilot Notes\nPyramid League\nHalo Helmets\nGolden Toaster Appliances\nGravelstone Brakes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_green_2.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Green",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "3a5bfc",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 11.4826,
+            "posY": 1.142,
+            "posZ": -27.4986,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nCaprica Coffee\nHalo Helmets\nHyperlane Navigation\nGravelstone Brakes\nHexa Maps\nGolden Toaster Appliances\nSo Say We All Insurance\nAmbrosia Fizz\nCopilot Notes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_green_3.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Green",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "cdcf72",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 11.4826,
+            "posY": 1.142,
+            "posZ": -27.4986,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nAmbrosia Fizz\nSo Say We All Insurance\nLightspeed Fuels\nCopilot Notes\nSixGear Transmissions\nCaprica Coffee\nPyramid League\nHalo Helmets\nGravelstone Brakes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_green_4.png",
             "NormalURL": "",
             "ColliderURL": "",
             "Convex": true,
@@ -102875,6 +103979,282 @@
             "Orange",
             "Painted Car"
           ]
+        },
+        {
+          "GUID": "a11a80",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 26.8504,
+            "posY": 1.142,
+            "posZ": -27.5466,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nTwelve Parsec Couriers\nNever Tell Me The Odds Insurance\nLightspeed Fuels\nHexa Maps\nGravelstone Brakes\nCarbon Freeze Coolant\nHunk of Junk Salvage\nSabacc Night Card Club\nCopilot Notes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_orange_1.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Orange",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "c5d4a9",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 26.8504,
+            "posY": 1.142,
+            "posZ": -27.5466,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nNever Tell Me The Odds Insurance\nHunk of Junk Salvage\nJump Drive Couriers\nSixGear Transmissions\nCopilot Notes\nSabacc Night Card Club\nBad Feeling Security\nFuzzball Pet Grooming\nGravelstone Brakes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_orange_2.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Orange",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "74f7ae",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 26.8504,
+            "posY": 1.142,
+            "posZ": -27.5466,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nCarbon Freeze Coolant\nBad Feeling Security\nHyperlane Navigation\nGravelstone Brakes\nHexa Maps\nFuzzball Pet Grooming\nTwelve Parsec Couriers\nNever Tell Me The Odds Insurance\nCopilot Notes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_orange_3.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Orange",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "924451",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 26.8504,
+            "posY": 1.142,
+            "posZ": -27.5466,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nFuzzball Pet Grooming\nTwelve Parsec Couriers\nLightspeed Fuels\nCopilot Notes\nSixGear Transmissions\nNever Tell Me The Odds Insurance\nCarbon Freeze Coolant\nSabacc Night Card Club\nGravelstone Brakes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_orange_4.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Orange",
+            "Painted Car"
+          ]
         }
       ]
     },
@@ -103200,6 +104580,282 @@
           "CustomMesh": {
             "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
             "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_purple_4.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Purple",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "dd39fe",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 42.214,
+            "posY": 1.142,
+            "posZ": -27.7143,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nEarl Grey, Hot\nMake-It-So Tools\nLightspeed Fuels\nHexa Maps\nGravelstone Brakes\nEngage Energy\nNumber One Insurance\nTen Forward Lounge\nCopilot Notes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_purple_1.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Purple",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "1c40e8",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 42.214,
+            "posY": 1.142,
+            "posZ": -27.7143,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nMake-It-So Tools\nNumber One Insurance\nJump Drive Couriers\nSixGear Transmissions\nCopilot Notes\nTen Forward Lounge\nHolodeck Racing Sims\nRiker's Trombone Jazz Club\nGravelstone Brakes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_purple_2.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Purple",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "c12ae1",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 42.214,
+            "posY": 1.142,
+            "posZ": -27.7143,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nEngage Energy\nHolodeck Racing Sims\nHyperlane Navigation\nGravelstone Brakes\nHexa Maps\nRiker's Trombone Jazz Club\nReplicator Snacks\nEarl Grey, Hot\nCopilot Notes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_purple_3.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Purple",
+            "Painted Car"
+          ]
+        },
+        {
+          "GUID": "874168",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 42.214,
+            "posY": 1.142,
+            "posZ": -27.7143,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Lancia Abarth 037",
+          "Description": "Real length 3.92 m.\nSponsors:\nRiker's Trombone Jazz Club\nReplicator Snacks\nLightspeed Fuels\nCopilot Notes\nSixGear Transmissions\nEarl Grey, Hot\nMake-It-So Tools\nEngage Energy\nGravelstone Brakes",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2350ec3dc3ee2aa61486b06697ebdb89ed2974ee/models/cars/painted/wrc/lancia_abarth_037_purple_4.png",
             "NormalURL": "",
             "ColliderURL": "",
             "Convex": true,
