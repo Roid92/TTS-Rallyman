@@ -13698,7 +13698,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/b23804da611c793eb35f5d157c593541cbc300e0/models/garage/not_painted/garage.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/not_painted/garage.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -14859,7 +14859,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/b23804da611c793eb35f5d157c593541cbc300e0/models/garage/not_painted/garage.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/not_painted/garage.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -16020,7 +16020,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/b23804da611c793eb35f5d157c593541cbc300e0/models/garage/not_painted/garage.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/not_painted/garage.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -17181,7 +17181,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/b23804da611c793eb35f5d157c593541cbc300e0/models/garage/not_painted/garage.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/not_painted/garage.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -18342,7 +18342,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/b23804da611c793eb35f5d157c593541cbc300e0/models/garage/not_painted/garage.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/not_painted/garage.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -19503,7 +19503,7 @@
       "HideWhenFaceDown": false,
       "Hands": false,
       "CustomMesh": {
-        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/b23804da611c793eb35f5d157c593541cbc300e0/models/garage/not_painted/garage.obj",
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/not_painted/garage.obj",
         "DiffuseURL": "",
         "NormalURL": "",
         "ColliderURL": "",
@@ -101128,6 +101128,2076 @@
       "LuaScript": "-- Bundled by luabundle {\"rootModuleName\":\"Settings.3a22c8.lua\",\"version\":\"1.6.0\"}\nlocal __bundle_require, __bundle_loaded, __bundle_register, __bundle_modules = (function(superRequire)\n\tlocal loadingPlaceholder = {[{}] = true}\n\n\tlocal register\n\tlocal modules = {}\n\n\tlocal require\n\tlocal loaded = {}\n\n\tregister = function(name, body)\n\t\tif not modules[name] then\n\t\t\tmodules[name] = body\n\t\tend\n\tend\n\n\trequire = function(name)\n\t\tlocal loadedModule = loaded[name]\n\n\t\tif loadedModule then\n\t\t\tif loadedModule == loadingPlaceholder then\n\t\t\t\treturn nil\n\t\t\tend\n\t\telse\n\t\t\tif not modules[name] then\n\t\t\t\tif not superRequire then\n\t\t\t\t\tlocal identifier = type(name) == 'string' and '\\\"' .. name .. '\\\"' or tostring(name)\n\t\t\t\t\terror('Tried to require ' .. identifier .. ', but no such module has been registered')\n\t\t\t\telse\n\t\t\t\t\treturn superRequire(name)\n\t\t\t\tend\n\t\t\tend\n\n\t\t\tloaded[name] = loadingPlaceholder\n\t\t\tloadedModule = modules[name](require, loaded, register, modules)\n\t\t\tloaded[name] = loadedModule\n\t\tend\n\n\t\treturn loadedModule\n\tend\n\n\treturn require, loaded, register, modules\nend)(nil)\n__bundle_register(\"Settings.3a22c8.lua\", function(require, _LOADED, __bundle_register, __bundle_modules)\nrequire(\"src/objects/settings_panel\")\r\n\nend)\n__bundle_register(\"src/objects/settings_panel\", function(require, _LOADED, __bundle_register, __bundle_modules)\n-- Settings panel object (\"Settings\", GUID 3a22c8): ON/OFF switches for optional mod features.\r\n-- The settings themselves live in the Global script (src/global/settings.lua); this object\r\n-- only draws one row per setting and forwards clicks to Global.\r\n\r\nlocal ON_COLOR = \"#31b32b\"\r\nlocal OFF_COLOR = \"#606060\"\r\nlocal ROW_HEIGHT = 110\r\nlocal TITLE_HEIGHT = 110\r\n\r\nlocal function xml_escape(text)\r\n    return (tostring(text):gsub(\"&\", \"&amp;\"):gsub(\"<\", \"&lt;\"):gsub(\">\", \"&gt;\"):gsub('\"', \"&quot;\"))\r\nend\r\n\r\nlocal function toggle_id(key) return \"setting_\" .. key end\r\n\r\n-- A switch: coloured track with a white knob (right = ON, left = OFF). Both are XML Buttons so\r\n-- they get the rounded corners of TTS buttons. The corner size of a TTS button is fixed, so the\r\n-- switch is drawn SWITCH_SCALE times smaller and scaled up: the corners grow with it.\r\n-- The track takes the click; the knob, drawn on top, ignores the mouse.\r\nlocal SWITCH_SCALE = 3\r\nlocal SWITCH_WIDTH, SWITCH_HEIGHT, KNOB_SIZE, KNOB_GAP = 96, 51, 42, 4.5 -- size on the panel\r\n\r\nlocal function switch_xml(setting)\r\n    local id = toggle_id(setting.key)\r\n    local on = setting.value\r\n    local k = SWITCH_SCALE\r\n    return string.format([[\r\n        <Panel id=\"%s_switch\" preferredWidth=\"%d\" preferredHeight=\"%d\" color=\"#00000000\" raycastTarget=\"false\">\r\n            <Panel width=\"%g\" height=\"%g\" scale=\"%d %d\" color=\"#00000000\" raycastTarget=\"false\">\r\n                <Button id=\"%s\" onClick=\"settings_panel_toggle\" width=\"%g\" height=\"%g\" color=\"%s\"></Button>\r\n                <Button id=\"%s_knob\" rectAlignment=\"%s\" width=\"%g\" height=\"%g\" offsetXY=\"%g 0\" color=\"#FFFFFF\" raycastTarget=\"false\"></Button>\r\n            </Panel>\r\n        </Panel>]], id, SWITCH_WIDTH, SWITCH_HEIGHT,\r\n        SWITCH_WIDTH / k, SWITCH_HEIGHT / k, k, k,\r\n        id, SWITCH_WIDTH / k, SWITCH_HEIGHT / k, on and ON_COLOR or OFF_COLOR,\r\n        id, on and \"MiddleRight\" or \"MiddleLeft\", KNOB_SIZE / k, KNOB_SIZE / k, (on and -KNOB_GAP or KNOB_GAP) / k)\r\nend\r\n\r\nlocal function row_xml(setting)\r\n    return string.format([[\r\n    <HorizontalLayout minHeight=\"%d\" spacing=\"12\" padding=\"24,24,12,12\" color=\"#404040\" childAlignment=\"MiddleLeft\" childForceExpandWidth=\"false\" childForceExpandHeight=\"false\">\r\n        <Text flexibleWidth=\"1\" fontSize=\"36\" color=\"#FFFFFF\" alignment=\"MiddleLeft\">%s</Text>\r\n%s\r\n    </HorizontalLayout>\r\n]], ROW_HEIGHT - 10, xml_escape(setting.label), switch_xml(setting))\r\nend\r\n\r\nlocal function build_ui()\r\n    local settings = Global.call(\"settings_list\") or {}\r\n    local rows = {}\r\n    for _, setting in ipairs(settings) do rows[#rows + 1] = row_xml(setting) end\r\n    self.UI.setXml(string.format([[\r\n<Panel scale=\"0.144,0.357\" width=\"660\" height=\"%d\" position=\"0,0,-51\" color=\"#000000\">\r\n<VerticalLayout childForceExpandHeight=\"false\" spacing=\"10\">\r\n    <Text minHeight=\"%d\" fontSize=\"56\" color=\"#FFFFFF\">Settings</Text>\r\n%s</VerticalLayout>\r\n</Panel>]], TITLE_HEIGHT + ROW_HEIGHT * #settings, TITLE_HEIGHT, table.concat(rows)))\r\nend\r\n\r\n-- Redraws the panel so every switch shows the current state (caption ON/OFF and its colour).\r\nfunction settings_panel_refresh()\r\n    build_ui()\r\nend\r\n\r\n-- XML onClick handler of a switch: id is \"setting_<key>\"; a click flips the setting.\r\nfunction settings_panel_toggle(player, value, id)\r\n    local key = tostring(id or \"\"):match(\"^setting_(.+)$\")\r\n    if key == nil then return end\r\n    for _, setting in ipairs(Global.call(\"settings_list\") or {}) do\r\n        if setting.key == key then\r\n            Global.call(\"settings_set\", {key = key, value = not setting.value, color = player.color})\r\n            settings_panel_refresh()\r\n            return\r\n        end\r\n    end\r\nend\r\n\r\nfunction onLoad()\r\n    -- Wait a few frames so the Global script has restored saved settings first.\r\n    Wait.frames(build_ui, 10)\r\nend\r\n\nend)\nreturn __bundle_require(\"Settings.3a22c8.lua\")",
       "LuaScriptState": "",
       "XmlUI": "<!-- UI is built by src/objects/settings_panel.lua -->\r\n"
+    },
+    {
+      "GUID": "946ff4",
+      "Name": "Custom_Model_Bag",
+      "Transform": {
+        "posX": -34.6796,
+        "posY": 1.142,
+        "posZ": -27.9659,
+        "rotX": 0.0,
+        "rotY": 180.0,
+        "rotZ": 0.0,
+        "scaleX": 0.75,
+        "scaleY": 0.75,
+        "scaleZ": 0.75
+      },
+      "Nickname": "Red WRC Garage",
+      "Description": "Red's 4 WRC cars",
+      "GMNotes": "",
+      "AltLookAngle": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "ColorDiffuse": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0
+      },
+      "LayoutGroupSortIndex": 0,
+      "Value": 0,
+      "Locked": true,
+      "Grid": false,
+      "Snap": true,
+      "IgnoreFoW": false,
+      "MeasureMovement": false,
+      "DragSelectable": true,
+      "Autoraise": true,
+      "Sticky": false,
+      "Tooltip": true,
+      "GridProjection": false,
+      "HideWhenFaceDown": false,
+      "Hands": false,
+      "CustomMesh": {
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/painted/wrc/garage.obj",
+        "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/painted/wrc/garage_red.png",
+        "NormalURL": "",
+        "ColliderURL": "",
+        "Convex": true,
+        "MaterialIndex": 0,
+        "TypeIndex": 6,
+        "CustomShader": {
+          "SpecularColor": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "SpecularIntensity": 0.2,
+          "SpecularSharpness": 4.0,
+          "FresnelStrength": 0.4
+        },
+        "CastShadows": true
+      },
+      "LuaScript": "",
+      "LuaScriptState": "",
+      "XmlUI": "",
+      "Tags": [
+        "Red"
+      ],
+      "Bag": {
+        "Order": 0
+      },
+      "ContainedObjects": [
+        {
+          "GUID": "2ac727",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -34.6796,
+            "posY": 1.142,
+            "posZ": -27.9659,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nSparkly Eyes Optics\nStaring Goat Dairy\nMultipass Fuel Card\nHexa Maps\nGravelstone Brakes\nCloud Burst Weather\nNew Earth Army Surplus\nWall Walk Climbing",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_red_1.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Red"
+          ]
+        },
+        {
+          "GUID": "08be43",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -34.6796,
+            "posY": 1.142,
+            "posZ": -27.9659,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nStaring Goat Dairy\nNew Earth Army Surplus\nFive Elements Lubricants\nSixGear Transmissions\nCopilot Notes\nWall Walk Climbing\nRemote View Cameras\nSparkly Eyes Optics",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_red_2.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Red"
+          ]
+        },
+        {
+          "GUID": "9d0d89",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -34.6796,
+            "posY": 1.142,
+            "posZ": -27.9659,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nCloud Burst Weather\nRemote View Cameras\nFlying Cab Co.\nGravelstone Brakes\nHexa Maps\nSparkly Eyes Optics\nStaring Goat Dairy\nNew Earth Army Surplus",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_red_3.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Red"
+          ]
+        },
+        {
+          "GUID": "d8f56b",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -34.6796,
+            "posY": 1.142,
+            "posZ": -27.9659,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nNew Earth Army Surplus\nStaring Goat Dairy\nMultipass Fuel Card\nCopilot Notes\nSixGear Transmissions\nCloud Burst Weather\nWall Walk Climbing\nRemote View Cameras",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_red_4.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Red"
+          ]
+        }
+      ]
+    },
+    {
+      "GUID": "c22489",
+      "Name": "Custom_Model_Bag",
+      "Transform": {
+        "posX": -19.7484,
+        "posY": 1.142,
+        "posZ": -27.3865,
+        "rotX": 0.0,
+        "rotY": 180.0,
+        "rotZ": 0.0,
+        "scaleX": 0.75,
+        "scaleY": 0.75,
+        "scaleZ": 0.75
+      },
+      "Nickname": "Yellow WRC Garage",
+      "Description": "Yellow's 4 WRC cars",
+      "GMNotes": "",
+      "AltLookAngle": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "ColorDiffuse": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0
+      },
+      "LayoutGroupSortIndex": 0,
+      "Value": 0,
+      "Locked": true,
+      "Grid": false,
+      "Snap": true,
+      "IgnoreFoW": false,
+      "MeasureMovement": false,
+      "DragSelectable": true,
+      "Autoraise": true,
+      "Sticky": false,
+      "Tooltip": true,
+      "GridProjection": false,
+      "HideWhenFaceDown": false,
+      "Hands": false,
+      "CustomMesh": {
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/painted/wrc/garage.obj",
+        "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/painted/wrc/garage_yellow.png",
+        "NormalURL": "",
+        "ColliderURL": "",
+        "Convex": true,
+        "MaterialIndex": 0,
+        "TypeIndex": 6,
+        "CustomShader": {
+          "SpecularColor": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "SpecularIntensity": 0.2,
+          "SpecularSharpness": 4.0,
+          "FresnelStrength": 0.4
+        },
+        "CastShadows": true
+      },
+      "LuaScript": "",
+      "LuaScriptState": "",
+      "XmlUI": "",
+      "Tags": [
+        "Yellow"
+      ],
+      "Bag": {
+        "Order": 0
+      },
+      "ContainedObjects": [
+        {
+          "GUID": "b7563d",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -19.7484,
+            "posY": 1.142,
+            "posZ": -27.3865,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nSupergreen Energy\nRhod Radio\nMultipass Fuel Card\nHexa Maps\nGravelstone Brakes\nBig Bada Boom Fireworks\nMeat Popsicle Ice Cream\nChicken Good Grill",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_yellow_1.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Yellow"
+          ]
+        },
+        {
+          "GUID": "42b711",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -19.7484,
+            "posY": 1.142,
+            "posZ": -27.3865,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nRhod Radio\nMeat Popsicle Ice Cream\nFive Elements Lubricants\nSixGear Transmissions\nCopilot Notes\nChicken Good Grill\nParadise Liner Cruises\nBlue Diva Opera",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_yellow_2.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Yellow"
+          ]
+        },
+        {
+          "GUID": "624d73",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -19.7484,
+            "posY": 1.142,
+            "posZ": -27.3865,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nBig Bada Boom Fireworks\nParadise Liner Cruises\nFlying Cab Co.\nGravelstone Brakes\nHexa Maps\nBlue Diva Opera\nPicket Fence Construction\nSupergreen Energy",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_yellow_3.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Yellow"
+          ]
+        },
+        {
+          "GUID": "88e649",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -19.7484,
+            "posY": 1.142,
+            "posZ": -27.3865,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nMeat Popsicle Ice Cream\nPicket Fence Construction\nMultipass Fuel Card\nCopilot Notes\nSixGear Transmissions\nSupergreen Energy\nRhod Radio\nBig Bada Boom Fireworks",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_yellow_4.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Yellow"
+          ]
+        }
+      ]
+    },
+    {
+      "GUID": "e39f25",
+      "Name": "Custom_Model_Bag",
+      "Transform": {
+        "posX": -4.1533,
+        "posY": 1.142,
+        "posZ": -27.6538,
+        "rotX": 0.0,
+        "rotY": 180.0,
+        "rotZ": 0.0,
+        "scaleX": 0.75,
+        "scaleY": 0.75,
+        "scaleZ": 0.75
+      },
+      "Nickname": "Blue WRC Garage",
+      "Description": "Blue's 4 WRC cars",
+      "GMNotes": "",
+      "AltLookAngle": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "ColorDiffuse": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0
+      },
+      "LayoutGroupSortIndex": 0,
+      "Value": 0,
+      "Locked": true,
+      "Grid": false,
+      "Snap": true,
+      "IgnoreFoW": false,
+      "MeasureMovement": false,
+      "DragSelectable": true,
+      "Autoraise": true,
+      "Sticky": false,
+      "Tooltip": true,
+      "GridProjection": false,
+      "HideWhenFaceDown": false,
+      "Hands": false,
+      "CustomMesh": {
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/painted/wrc/garage.obj",
+        "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/painted/wrc/garage_blue.png",
+        "NormalURL": "",
+        "ColliderURL": "",
+        "Convex": true,
+        "MaterialIndex": 0,
+        "TypeIndex": 6,
+        "CustomShader": {
+          "SpecularColor": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "SpecularIntensity": 0.2,
+          "SpecularSharpness": 4.0,
+          "FresnelStrength": 0.4
+        },
+        "CastShadows": true
+      },
+      "LuaScript": "",
+      "LuaScriptState": "",
+      "XmlUI": "",
+      "Tags": [
+        "Blue"
+      ],
+      "Bag": {
+        "Order": 0
+      },
+      "ContainedObjects": [
+        {
+          "GUID": "0734f7",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -4.1533,
+            "posY": 1.142,
+            "posZ": -27.6538,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nIsland Daily Press\nKemp Typewriters\nMultipass Fuel Card\nHexa Maps\nGravelstone Brakes\nSala Photo Studio\nSanderson Island Estates\nLast Seat Auto Repair",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_blue_1.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Blue"
+          ]
+        },
+        {
+          "GUID": "712c0b",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -4.1533,
+            "posY": 1.142,
+            "posZ": -27.6538,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nKemp Typewriters\nSanderson Island Estates\nFive Elements Lubricants\nSixGear Transmissions\nCopilot Notes\nLast Seat Auto Repair\nSafeAxle Insurance\nIsland Daily Press",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_blue_2.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Blue"
+          ]
+        },
+        {
+          "GUID": "e8fa14",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -4.1533,
+            "posY": 1.142,
+            "posZ": -27.6538,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nSala Photo Studio\nSafeAxle Insurance\nFlying Cab Co.\nGravelstone Brakes\nHexa Maps\nIsland Daily Press\nKemp Typewriters\nSanderson Island Estates",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_blue_3.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Blue"
+          ]
+        },
+        {
+          "GUID": "0cae41",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": -4.1533,
+            "posY": 1.142,
+            "posZ": -27.6538,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nSanderson Island Estates\nKemp Typewriters\nMultipass Fuel Card\nCopilot Notes\nSixGear Transmissions\nSala Photo Studio\nLast Seat Auto Repair\nSafeAxle Insurance",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_blue_4.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Blue"
+          ]
+        }
+      ]
+    },
+    {
+      "GUID": "36387e",
+      "Name": "Custom_Model_Bag",
+      "Transform": {
+        "posX": 11.4826,
+        "posY": 1.142,
+        "posZ": -27.4986,
+        "rotX": 0.0,
+        "rotY": 180.0,
+        "rotZ": 0.0,
+        "scaleX": 0.75,
+        "scaleY": 0.75,
+        "scaleZ": 0.75
+      },
+      "Nickname": "Green WRC Garage",
+      "Description": "Green's 4 WRC cars",
+      "GMNotes": "",
+      "AltLookAngle": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "ColorDiffuse": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0
+      },
+      "LayoutGroupSortIndex": 0,
+      "Value": 0,
+      "Locked": true,
+      "Grid": false,
+      "Snap": true,
+      "IgnoreFoW": false,
+      "MeasureMovement": false,
+      "DragSelectable": true,
+      "Autoraise": true,
+      "Sticky": false,
+      "Tooltip": true,
+      "GridProjection": false,
+      "HideWhenFaceDown": false,
+      "Hands": false,
+      "CustomMesh": {
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/painted/wrc/garage.obj",
+        "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/painted/wrc/garage_green.png",
+        "NormalURL": "",
+        "ColliderURL": "",
+        "Convex": true,
+        "MaterialIndex": 0,
+        "TypeIndex": 6,
+        "CustomShader": {
+          "SpecularColor": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "SpecularIntensity": 0.2,
+          "SpecularSharpness": 4.0,
+          "FresnelStrength": 0.4
+        },
+        "CastShadows": true
+      },
+      "LuaScript": "",
+      "LuaScriptState": "",
+      "XmlUI": "",
+      "Tags": [
+        "Green"
+      ],
+      "Bag": {
+        "Order": 0
+      },
+      "ContainedObjects": [
+        {
+          "GUID": "2bea94",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 11.4826,
+            "posY": 1.142,
+            "posZ": -27.4986,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nGolden Toaster Appliances\nSo Say We All Insurance\nLightspeed Fuels\nHexa Maps\nGravelstone Brakes\nCaprica Coffee\nAmbrosia Fizz\nPyramid League",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_green_1.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Green"
+          ]
+        },
+        {
+          "GUID": "ff196d",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 11.4826,
+            "posY": 1.142,
+            "posZ": -27.4986,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nSo Say We All Insurance\nAmbrosia Fizz\nJump Drive Couriers\nSixGear Transmissions\nCopilot Notes\nPyramid League\nHalo Helmets\nGolden Toaster Appliances",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_green_2.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Green"
+          ]
+        },
+        {
+          "GUID": "d7addd",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 11.4826,
+            "posY": 1.142,
+            "posZ": -27.4986,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nCaprica Coffee\nHalo Helmets\nHyperlane Navigation\nGravelstone Brakes\nHexa Maps\nGolden Toaster Appliances\nSo Say We All Insurance\nAmbrosia Fizz",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_green_3.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Green"
+          ]
+        },
+        {
+          "GUID": "0a0654",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 11.4826,
+            "posY": 1.142,
+            "posZ": -27.4986,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nAmbrosia Fizz\nSo Say We All Insurance\nLightspeed Fuels\nCopilot Notes\nSixGear Transmissions\nCaprica Coffee\nPyramid League\nHalo Helmets",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_green_4.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Green"
+          ]
+        }
+      ]
+    },
+    {
+      "GUID": "dcd289",
+      "Name": "Custom_Model_Bag",
+      "Transform": {
+        "posX": 26.8504,
+        "posY": 1.142,
+        "posZ": -27.5466,
+        "rotX": 0.0,
+        "rotY": 180.0,
+        "rotZ": 0.0,
+        "scaleX": 0.75,
+        "scaleY": 0.75,
+        "scaleZ": 0.75
+      },
+      "Nickname": "Orange WRC Garage",
+      "Description": "Orange's 4 WRC cars",
+      "GMNotes": "",
+      "AltLookAngle": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "ColorDiffuse": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0
+      },
+      "LayoutGroupSortIndex": 0,
+      "Value": 0,
+      "Locked": true,
+      "Grid": false,
+      "Snap": true,
+      "IgnoreFoW": false,
+      "MeasureMovement": false,
+      "DragSelectable": true,
+      "Autoraise": true,
+      "Sticky": false,
+      "Tooltip": true,
+      "GridProjection": false,
+      "HideWhenFaceDown": false,
+      "Hands": false,
+      "CustomMesh": {
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/painted/wrc/garage.obj",
+        "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/painted/wrc/garage_orange.png",
+        "NormalURL": "",
+        "ColliderURL": "",
+        "Convex": true,
+        "MaterialIndex": 0,
+        "TypeIndex": 6,
+        "CustomShader": {
+          "SpecularColor": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "SpecularIntensity": 0.2,
+          "SpecularSharpness": 4.0,
+          "FresnelStrength": 0.4
+        },
+        "CastShadows": true
+      },
+      "LuaScript": "",
+      "LuaScriptState": "",
+      "XmlUI": "",
+      "Tags": [
+        "Orange"
+      ],
+      "Bag": {
+        "Order": 0
+      },
+      "ContainedObjects": [
+        {
+          "GUID": "b7ce5e",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 26.8504,
+            "posY": 1.142,
+            "posZ": -27.5466,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nTwelve Parsec Couriers\nNever Tell Me The Odds Insurance\nLightspeed Fuels\nHexa Maps\nGravelstone Brakes\nCarbon Freeze Coolant\nHunk of Junk Salvage\nSabacc Night Card Club",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_orange_1.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Orange"
+          ]
+        },
+        {
+          "GUID": "1d77c9",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 26.8504,
+            "posY": 1.142,
+            "posZ": -27.5466,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nNever Tell Me The Odds Insurance\nHunk of Junk Salvage\nJump Drive Couriers\nSixGear Transmissions\nCopilot Notes\nSabacc Night Card Club\nBad Feeling Security\nFuzzball Pet Grooming",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_orange_2.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Orange"
+          ]
+        },
+        {
+          "GUID": "6947e8",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 26.8504,
+            "posY": 1.142,
+            "posZ": -27.5466,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nCarbon Freeze Coolant\nBad Feeling Security\nHyperlane Navigation\nGravelstone Brakes\nHexa Maps\nFuzzball Pet Grooming\nTwelve Parsec Couriers\nNever Tell Me The Odds Insurance",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_orange_3.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Orange"
+          ]
+        },
+        {
+          "GUID": "12141c",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 26.8504,
+            "posY": 1.142,
+            "posZ": -27.5466,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nFuzzball Pet Grooming\nTwelve Parsec Couriers\nLightspeed Fuels\nCopilot Notes\nSixGear Transmissions\nNever Tell Me The Odds Insurance\nCarbon Freeze Coolant\nSabacc Night Card Club",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_orange_4.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Orange"
+          ]
+        }
+      ]
+    },
+    {
+      "GUID": "bcfb6a",
+      "Name": "Custom_Model_Bag",
+      "Transform": {
+        "posX": 42.214,
+        "posY": 1.142,
+        "posZ": -27.7143,
+        "rotX": 0.0,
+        "rotY": 180.0,
+        "rotZ": 0.0,
+        "scaleX": 0.75,
+        "scaleY": 0.75,
+        "scaleZ": 0.75
+      },
+      "Nickname": "Purple WRC Garage",
+      "Description": "Purple's 4 WRC cars",
+      "GMNotes": "",
+      "AltLookAngle": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "ColorDiffuse": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0
+      },
+      "LayoutGroupSortIndex": 0,
+      "Value": 0,
+      "Locked": true,
+      "Grid": false,
+      "Snap": true,
+      "IgnoreFoW": false,
+      "MeasureMovement": false,
+      "DragSelectable": true,
+      "Autoraise": true,
+      "Sticky": false,
+      "Tooltip": true,
+      "GridProjection": false,
+      "HideWhenFaceDown": false,
+      "Hands": false,
+      "CustomMesh": {
+        "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/painted/wrc/garage.obj",
+        "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/22e0a311246415b9f540586b1dc03e6f4aedf157/models/garage/painted/wrc/garage_purple.png",
+        "NormalURL": "",
+        "ColliderURL": "",
+        "Convex": true,
+        "MaterialIndex": 0,
+        "TypeIndex": 6,
+        "CustomShader": {
+          "SpecularColor": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "SpecularIntensity": 0.2,
+          "SpecularSharpness": 4.0,
+          "FresnelStrength": 0.4
+        },
+        "CastShadows": true
+      },
+      "LuaScript": "",
+      "LuaScriptState": "",
+      "XmlUI": "",
+      "Tags": [
+        "Purple"
+      ],
+      "Bag": {
+        "Order": 0
+      },
+      "ContainedObjects": [
+        {
+          "GUID": "58074a",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 42.214,
+            "posY": 1.142,
+            "posZ": -27.7143,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nEarl Grey, Hot\nMake-It-So Tools\nLightspeed Fuels\nHexa Maps\nGravelstone Brakes\nEngage Energy\nNumber One Insurance\nTen Forward Lounge",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_purple_1.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Purple"
+          ]
+        },
+        {
+          "GUID": "6e9d7c",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 42.214,
+            "posY": 1.142,
+            "posZ": -27.7143,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nMake-It-So Tools\nNumber One Insurance\nJump Drive Couriers\nSixGear Transmissions\nCopilot Notes\nTen Forward Lounge\nHolodeck Racing Sims\nRiker's Trombone Jazz Club",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_purple_2.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Purple"
+          ]
+        },
+        {
+          "GUID": "b9bff0",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 42.214,
+            "posY": 1.142,
+            "posZ": -27.7143,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nEngage Energy\nHolodeck Racing Sims\nHyperlane Navigation\nGravelstone Brakes\nHexa Maps\nRiker's Trombone Jazz Club\nReplicator Snacks\nEarl Grey, Hot",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_purple_3.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Purple"
+          ]
+        },
+        {
+          "GUID": "bcc41f",
+          "Name": "Custom_Model",
+          "Transform": {
+            "posX": 42.214,
+            "posY": 1.142,
+            "posZ": -27.7143,
+            "rotX": 0.0,
+            "rotY": 180.0,
+            "rotZ": 0.0,
+            "scaleX": 0.75,
+            "scaleY": 0.75,
+            "scaleZ": 0.75
+          },
+          "Nickname": "Renault 5 Turbo",
+          "Description": "Real length 3.66 m.\nSponsors:\nRiker's Trombone Jazz Club\nReplicator Snacks\nLightspeed Fuels\nCopilot Notes\nSixGear Transmissions\nEarl Grey, Hot\nMake-It-So Tools\nEngage Energy",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": false,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": false,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": false,
+          "Hands": false,
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_purple_4.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 0,
+            "TypeIndex": 1,
+            "CustomShader": {
+              "SpecularColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0
+              },
+              "SpecularIntensity": 0.2,
+              "SpecularSharpness": 4.0,
+              "FresnelStrength": 0.4
+            },
+            "CastShadows": true
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": "",
+          "Tags": [
+            "Purple"
+          ]
+        }
+      ]
     }
   ]
 }
