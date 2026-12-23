@@ -16,6 +16,8 @@
     --text: #f0ebe6; --dim: #a89f99; --accent: #c86f1e;
     --Red: #DA1A18; --Yellow: #E7E52C; --Blue: #1F87FF; --Green: #31B32B; --Orange: #F4641D; --Purple: #A020F0;
   }
+  html { scroll-behavior: smooth; }
+  section { scroll-margin-top: 64px; }      /* clear of the sticky nav */
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
          font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -206,7 +208,8 @@ function render(data) {
     out.push(`<section class="team common" id="common"><h2>Общие наклейки <small>на всех машинах</small></h2>
       <div class="grid">${data.common.map(s => sponsorCard(s, "accent")).join("")}</div></section>`);
   }
-  nav.unshift(`<a href="#cars"><i style="background: var(--dim)"></i>Машины</a>`);
+  nav.unshift(`<a href="#cars"><i style="background: var(--dim)"></i>Машины</a>`,
+              `<a href="#garages"><i style="background: var(--accent)"></i>Гаражи</a>`);
   document.getElementById("nav").innerHTML = nav.join("");
   document.getElementById("main").innerHTML = out.join("");
   loadLogos();

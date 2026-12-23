@@ -268,7 +268,7 @@ def garage_svg(lv):
 
 
 # hand-picked sponsors for the door; each swaps places with the colour's first one
-TITLES = {"Yellow": "rhod-radio", "Blue": "sala-photo-studio", "Purple": "make-it-so-tools"}
+TITLES = {"Yellow": "picket-fence-construction", "Blue": "sala-photo-studio", "Purple": "make-it-so-tools"}
 
 
 def garage(colour):
