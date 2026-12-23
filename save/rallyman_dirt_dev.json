@@ -101560,7 +101560,7 @@
             "scaleZ": 0.75
           },
           "Nickname": "Renault 5 Turbo",
-          "Description": "Real length 3.66 m.\nSponsors:\nSupergreen Energy\nRhod Radio\nMultipass Fuel Card\nHexa Maps\nGravelstone Brakes\nBig Bada Boom Fireworks\nMeat Popsicle Ice Cream\nChicken Good Grill",
+          "Description": "Real length 3.66 m.\nSponsors:\nPicket Fence Construction\nRhod Radio\nMultipass Fuel Card\nHexa Maps\nGravelstone Brakes\nBig Bada Boom Fireworks\nMeat Popsicle Ice Cream\nChicken Good Grill",
           "GMNotes": "",
           "AltLookAngle": {
             "x": 0.0,
@@ -101588,7 +101588,7 @@
           "Hands": false,
           "CustomMesh": {
             "MeshURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo.obj",
-            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/4ba47885b046562cce4b2941dfea502cea4e1e67/models/cars/painted/wrc/renault_5_turbo_yellow_1.png",
+            "DiffuseURL": "https://raw.githubusercontent.com/Roid92/TTS-Rallyman/2cf9ffaf4e59eb1365ee61d01188077d0fd92636/models/cars/painted/wrc/renault_5_turbo_yellow_1.png",
             "NormalURL": "",
             "ColliderURL": "",
             "Convex": true,
