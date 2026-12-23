@@ -97,6 +97,7 @@ FENDER_PAIRS = [(0, 2), (1, 3), (2, 0), (3, 1)]
 
 # hand-picked changes to the generated liveries: id -> fields
 OVERRIDES = {
+    "yellow-1": {"title": "picket-fence-construction"},
     "purple-4": {"title": "rikers-trombone-jazz-club"},
     "orange-4": {"title": "fuzzball-pet-grooming"},
 }
