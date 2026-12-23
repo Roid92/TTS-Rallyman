@@ -66,7 +66,7 @@ The Settings board on the table has a switch for each optional feature. Any play
 Quickly swap player colors. Handy when one player drives several cars. Spectators and the Game Master can use it to sit on a free color.
 
 [h2]Changelog (vs. the original mod)[/h2]
-[b]WRC Liveries, Painted Garages, Gear on the Roof, Stage Times, TTS 2.0 Fixes (Dec 2026)[/b]
+[b]WRC Liveries, Painted Garages, Gear on the Roof, Stage Times, TTS 2.0 Fixes (Dec 23, 2026)[/b]
 [list]
 [*]24 Renault 5 Turbos and 24 Lancia Abarth 037s with WRC liveries, 4 of each for every player color, in painted team garages.
 [*]Painted cars on the track show their current gear on the roof. Can be turned off in Settings.
@@ -89,7 +89,7 @@ Quickly swap player colors. Handy when one player drives several cars. Spectator
 [/list]
 [b]WRC Championship Selector, Rekee.net Fixes (Dec 6, 2026)[/b]
 [list]
-[*]Stage Selector: 8 rounds, 3 stages each, based on the community roadbooks from RALLYMAN Tracks & Road-Books.
+[*]Stage Selector: 8 rounds, 3 stages each, based on the community roadbooks from RALLYMAN Tracks & Road-Books. Missing expansion tiles are replaced with equivalents.
 [*]Rekee.net import: correct rows and rotation, every copy and both sides of a tile, .rtg and JSON formats.
 [/list]
 
