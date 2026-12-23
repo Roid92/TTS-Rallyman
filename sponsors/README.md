@@ -43,5 +43,8 @@
 - Рисунок бока задаётся на правом боку и зеркалится на левый; логотипы ставятся на каждый бок
   отдельно, чтобы текст читался.
 - Готовые модели с ливреями для TTS — `models/cars/painted/wrc/`.
+- `tools/make_roof_gear.py` — табло передач 0–6 для крыш раскрашенных машин (стиль карточек Gear):
+  `models/cars/painted/roof_gear/<n>.png`. Накладывает их `src/global/roof_gear.lua`; для новой модели
+  машины туда нужно добавить место таблички (`ROOF_PANELS`), а машине в сейве — тег `Painted Car`.
 - `tools/make_garages.py` — гаражи игроков в стиле WRC: сам делает UV (все грани плоские), пишет
   `models/garage/painted/wrc/garage.obj`, `garage_<цвет>.png` и `liveries/garages.json` для страницы.
