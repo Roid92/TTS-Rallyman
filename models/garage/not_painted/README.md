@@ -7,3 +7,5 @@
 - The floor slab's bottom is at y = −0.360, so its top is level with the cars' wheels.
 - In the save each player has a garage painted in their colour, set up as a bag with that player's 16 cars inside (alphabetical).
 - TTS caches models: load it from a commit-pinned raw URL (`raw.githubusercontent.com/Roid92/TTS-Rallyman/<sha>/models/garage/not_painted/garage.obj`).
+- 2026-12-23: the two gable triangles were inside out (the wall looked sunken under the roof); fixed. Saves pinned to older commits still load the old model.
+- Painted version with UVs: `models/garage/painted/wrc/`.

@@ -1,0 +1,50 @@
+[
+ {
+  "color": "Red",
+  "team": "Multipass Racing",
+  "driver": "BOB WILTON",
+  "title": "Sparkly Eyes Optics",
+  "model": "models/garage/painted/wrc/garage.obj",
+  "texture": "models/garage/painted/wrc/garage_red.png"
+ },
+ {
+  "color": "Yellow",
+  "team": "Multipass Racing",
+  "driver": "KORBEN DALLAS",
+  "title": "Rhod Radio",
+  "model": "models/garage/painted/wrc/garage.obj",
+  "texture": "models/garage/painted/wrc/garage_yellow.png"
+ },
+ {
+  "color": "Blue",
+  "team": "Multipass Racing",
+  "driver": "PAUL KEMP",
+  "title": "Sala Photo Studio",
+  "model": "models/garage/painted/wrc/garage.obj",
+  "texture": "models/garage/painted/wrc/garage_blue.png"
+ },
+ {
+  "color": "Green",
+  "team": "Hyperdrive Rally Team",
+  "driver": "SHARON VALERII",
+  "title": "Golden Toaster Appliances",
+  "model": "models/garage/painted/wrc/garage.obj",
+  "texture": "models/garage/painted/wrc/garage_green.png"
+ },
+ {
+  "color": "Orange",
+  "team": "Hyperdrive Rally Team",
+  "driver": "HAN SOLO",
+  "title": "Twelve Parsec Couriers",
+  "model": "models/garage/painted/wrc/garage.obj",
+  "texture": "models/garage/painted/wrc/garage_orange.png"
+ },
+ {
+  "color": "Purple",
+  "team": "Hyperdrive Rally Team",
+  "driver": "WILLIAM RIKER",
+  "title": "Make-It-So Tools",
+  "model": "models/garage/painted/wrc/garage.obj",
+  "texture": "models/garage/painted/wrc/garage_purple.png"
+ }
+]

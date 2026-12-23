@@ -185,10 +185,11 @@ def recolour(src, ink):
     return head + sep + body.replace('fill="white"', f'fill="{ink}"').replace('fill="#ffffff"', f'fill="{ink}"')
 
 
-def tight_logo(slug, box, white=True, rotate=0, fill=0.96, ink=None):
+def tight_logo(slug, box, white=True, rotate=0, fill=0.96, ink=None, crop=None):
     """A logo cropped to its drawn part, as large as fits the box (x0, y0, x1, y1), centred.
-    rotate=+-90 turns it (then its width runs along the box's height)."""
-    vx, vy, vw, vh = content_box(slug)
+    rotate=+-90 turns it (then its width runs along the box's height). crop: another part of the
+    480x200 canvas instead."""
+    vx, vy, vw, vh = crop or content_box(slug)
     x0, y0, x1, y1 = box
     bw, bh = (x1 - x0, y1 - y0) if rotate % 180 == 0 else (y1 - y0, x1 - x0)
     w = min(bw * fill, bh * fill * vw / vh)
