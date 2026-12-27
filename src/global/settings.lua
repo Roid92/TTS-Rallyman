@@ -9,6 +9,7 @@ SETTINGS_DEFS = {
     {key = "flat_out_seconds", label = "Flat Out seconds button", default = true},
     {key = "auto_time",        label = "Auto time update",        default = true},
     {key = "roof_gear",        label = "Gear on roof (painted cars)", default = true},
+    {key = "soft_tires",       label = "Soft tires wear marker",  default = true},
 }
 
 local settings_values = {}
