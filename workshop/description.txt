@@ -20,7 +20,7 @@ Next to it is a second garage, painted as the service bay of a rally team. It ho
 
 [h2]During the Race[/h2]
 [list]
-[*][b]Tires & Dashboard:[/b] the R6 dashboard is in the player area. Press 1-5 or right click to change tires. Other dashboards are in the player box next to the garage.
+[*][b]Tires & Dashboard:[/b] the R6 dashboard is in the player area. Press 1-5 or right click to change tires. Other dashboards are in the player box next to the garage. On soft tires the Wear Marker (T1-T6) is placed and changed automatically after each turn.
 [*][b]Take Gear:[/b] click Take above a Gear deck to take a Time card (right click for a Loss of Control). The card is dealt straight into your current hand, time side up.
 [*][b]Take Seconds:[/b] after a Flat Out roll, click the "Take N seconds" button that appears above the dice in your color. You can also hover over a Second tokens bag and press 1 (or 2, 3, 4 for several tokens).
 [*][b]Update Time:[/b] the button above each player box adds up the Time cards and Second tokens in both hands of that color. Any player can click any color; the result is announced in chat and saved with the game. Right click to clear. With "Auto time update" on, the time also updates by itself whenever the cards or tokens in a hand change, including a card flipped in the hand.
@@ -31,7 +31,7 @@ Next to it is a second garage, painted as the service bay of a rally team. It ho
 [list]
 [*][b]Current hand[/b] (front): your current Gear card, SISU, the Spare Tire card and your Second tokens.
 [*][b]Second hand[/b] (behind it): your earlier Gear cards and a used Spare Tire card.
-[*]When you take a new Gear card, the previous one (and a flipped, used Spare Tire card) moves to the second hand automatically. If your current hand holds 2 or more Gear cards, no card is dealt until you move the extra ones. Quick repeated clicks on Take wait until your previous card has moved.
+[*]When you take a new Gear card, the previous one (and a flipped, used Spare Tire card) moves to the second hand automatically. If your current hand holds 2 or more Gear cards, no card is dealt until you move the extra ones.
 [*]Tire change turn: you take no Gear card, just flip the Spare Tire card in your current hand. It moves to the second hand with your next Gear card.
 [/list]
 
@@ -60,32 +60,32 @@ The Settings board on the table has a switch for each optional feature. Any play
 [*][b]Flat Out seconds button:[/b] the "Take N seconds" button after a Flat Out roll (on by default).
 [*][b]Auto time update:[/b] player times update by themselves when their hands change, announced in chat (on by default).
 [*][b]Gear on roof (painted cars):[/b] cars with WRC liveries show their current gear on the roof while they stand on a track tile (on by default).
+[*][b]Soft tires wear marker:[/b] the marker follows the number of Gear cards in both hands (on by default).
 [/list]
 
 [h2]Super Swapper[/h2]
 Quickly swap player colors. Handy when one player drives several cars. Spectators and the Game Master can use it to sit on a free color.
 
 [h2]Changelog (vs. the original mod)[/h2]
+[b]Soft Tires Wear Marker (Dec 27, 2026)[/b]
+[list]
+[*]The Wear Marker on soft tire dashboards changes by itself; chat tells when the limit changes.
+[/list]
 [b]WRC Liveries, Painted Garages, Gear on the Roof, Stage Times, TTS 2.0 Fixes (Dec 23, 2026)[/b]
 [list]
 [*]24 Renault 5 Turbos and 24 Lancia Abarth 037s with WRC liveries, 4 of each for every player color, in painted team garages.
-[*]Painted cars on the track show their current gear on the roof. Can be turned off in Settings.
-[*]Stage times panel with the gaps between players and a copy window for a championship sheet.
-[*]Take and Update Time buttons fitted to Tabletop Simulator 2.0, which draws them larger.
+[*]Painted cars on the track show their current gear on the roof.
+[*]Stage times panel with gaps and a copy window for a championship sheet.
+[*]Take and Update Time buttons fitted to Tabletop Simulator 2.0.
 [*]Super Swapper works for spectators and the Game Master.
 [/list]
-[b]Auto Time Update, Cars and Garages (Dec 12, 2026)[/b]
+[b]Auto Time, Garages, Settings, Dice, Two Hands (Dec 12, 2026)[/b]
 [list]
 [*]Player times update by themselves; negative times are shown.
 [*]A garage with 16 cars in each player's color replaces the old car figures.
-[/list]
-[b]Settings, Dice, Two Hands and Multiplayer Fixes (Dec 12, 2026)[/b]
-[list]
 [*]Settings board.
 [*]Rolled dice go back to their spots; "Take N seconds" button after a Flat Out roll.
-[*]Update Time for any color, counts both hands.
-[*]Second hand per player for earlier Gear cards.
-[*]Built tracks line up with the table grid; table buttons work for players who join later.
+[*]Second hand per player for earlier Gear cards; Update Time counts both hands.
 [/list]
 [b]WRC Championship Selector, Rekee.net Fixes (Dec 6, 2026)[/b]
 [list]

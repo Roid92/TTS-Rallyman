@@ -1,0 +1,6 @@
+New Feature: Automatic Wear Marker for Soft Tires
+• Soft Tires Wear Marker: When your dashboard is switched to soft tires, the Wear Marker is now placed on the dashed outline by itself and changed after each turn, from T1 to T6. After T6 it is removed and the limit printed on the dashboard applies. It works for all dashboards with soft tires (R4, R5, R6 and GT).
+• How it counts: The mod counts the Gear cards in both hands of your color: no cards is T1, one card is T2 and so on. A flipped (used) Spare Tire card also counts as a turn. Remove all these cards from your hands and the marker starts again from T1. Switch back to normal tires and the marker returns to its place next to the dashboard.
+• Chat: A message appears only when the Loss of Control limit changes, e.g. "Red's soft tires: Loss of Control limit is now 3 (T5)".
+• Can be turned off in Settings ("Soft tires wear marker", on by default) if you prefer to move the markers by hand.
+• Please note: If you fit new soft tires in the middle of a stage, the marker still counts all Gear cards in your hands. To start from T1 as the rules say, turn the setting off and move the marker by hand.
